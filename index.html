@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบสารสนเทศและรายชื่อรุ่น</title>
+    <!-- ฟอนต์ภาษาไทย Prompt -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Prompt', sans-serif;
+        }
+        body {
+            background-color: #07192f; /* สีพื้นหลังน้ำเงินเข้ม */
+            color: #ffffff;
+        }
+        /* ส่วนหัว (Hero Banner) */
+        .hero {
+            position: relative;
+            background: linear-gradient(115deg, #ffffff 62%, #d9e2ec 62.2%);
+            color: #0f2537;
+            padding: 50px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .hero-text {
+            max-width: 600px;
+        }
+        .hero-text h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #52606d;
+            margin-bottom: 25px;
+        }
+        .btn-main {
+            display: inline-block;
+            background-color: #1c8588; /* สีปุ่มเขียวอมฟ้า */
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-main:hover {
+            background-color: #146669;
+        }
+        .hero-logo img {
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: #fff;
+            padding: 5px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ส่วนแสดงการ์ดเมนู */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+        }
+        .section-header small {
+            color: #9fb3c8;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .section-header h2 {
+            font-size: 1.5rem;
+        }
+        .badge {
+            background-color: #102a43;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #bcccdc;
+        }
+
+        /* ตารางการ์ด (Grid) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: #0d2542;
+            border: 1px solid #1f3b5c;
+            border-radius: 16px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #ffffff;
+            transition: transform 0.2s, border-color 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #2cb1bc;
+        }
+        .card-img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            background-color: #163354;
+        }
+        .card-footer {
+            padding: 15px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #0b1e36;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .card-footer span.icon {
+            color: #829ab1;
+            font-size: 1.1rem;
+        }
+
+        /* ปรับหน้าจอมือถือ */
+        @media (max-width: 768px) {
+            .hero {
+                background: #ffffff;
+                text-align: center;
+                justify-content: center;
+            }
+            .hero-text h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ส่วนแบนเนอร์ด้านบน -->
+    <header class="hero">
+        <div class="hero-text">
+            <h1>ระบบสารสนเทศทำเนียบรุ่น และรายชื่อประจำห้อง</h1>
+            <p>หน่วยงาน / รุ่นของคุณ (แก้ไขข้อความตรงนี้ได้)</p>
+            <a href="#menu-section" class="btn-main">เลือกดูระบบทั้งหมด</a>
+        </div>
+        <div class="hero-logo">
+            <!-- เปลี่ยนชื่อไฟล์โลโก้ตรง src="logo.png" -->
+            <img src="https://placeholder.com" alt="โลโก้หน่วยงาน">
+        </div>
+    </header>
+
+    <!-- 2. ส่วนรายการการ์ดเมนู -->
+    <main class="container" id="menu-section">
+        <div class="section-header">
+            <div>
+                <small>ระบบที่ให้บริการ</small>
+                <h2>เลือกระบบที่ต้องการใช้งาน</h2>
+            </div>
+            <div class="badge">ทั้งหมด 6 รายการ</div>
+        </div>
+
+        <div class="grid">
+            <!-- การ์ดที่ 1 -->
+            <a href="ใส่ลิงก์ฟอร์มลงข้อมูลตรงนี้" target="_blank" class="card">
+                <img src="https://placeholder.com้อมูล" alt="ลงข้อมูล" class="card-img">
+                <div class="card-footer">
+                    <span>ระบบลงข้อมูลรายชื่อ</span>
+                    <span class="icon">↗</span>
+                </div>
+            </a>
+
+            <!-- การ์ดที่ 2 : ห้อง 1 -->
+            <a href="ใส่ลิงก์รายชื่อ_ห้อง1_ตรงนี้" target="_blank" class="card">
+                <img src="https://placeholder.com้อง+1" alt="ห้อง 1" class="card-img">
+                <div class="card-footer">
+                    <span>ทำเนียบรายชื่อ (ห้อง 1)</span>
+                    <span class="icon">↗</span>
+                </div>
+            </a>
+
+            <!-- การ์ดที่ 3 : ห้อง 2 -->
+            <a href="ใส่ลิงก์รายชื่อ_ห้อง2_ตรงนี้" target="_blank" class="card">
+                <img src="https://placeholder.com้อง+2" alt="ห้อง 2" class="card-img">
+                <div class="card-footer">
+                    <span>ทำเนียบรายชื่อ (ห้อง 2)</span>
+                    <span class="icon">↗</span>
+                </div>
+            </a>
+
+            <!-- การ์ดที่ 4 : ห้อง 3 -->
+            <a href="ใส่ลิงก์รายชื่อ_ห้อง3_ตรงนี้" target="_blank" class="card">
+                <img src="https://placeholder.com้อง+3" alt="ห้อง 3" class="card-img">
+                <div class="card-footer">
+                    <span>ทำเนียบรายชื่อ (ห้อง 3)</span>
+                    <span class="icon">↗</span>
+                </div>
+            </a>
+
+            <!-- การ์ดที่ 5 : ห้อง 4 -->
+            <a href="ใส่ลิงก์รายชื่อ_ห้อง4_ตรงนี้" target="_blank" class="card">
+                <img src="https://placeholder.com้อง+4" alt="ห้อง 4" class="card-img">
+                <div class="card-footer">
+                    <span>ทำเนียบรายชื่อ (ห้อง 4)</span>
+                    <span class="icon">↗</span>
+                </div>
+            </a>
+
+            <!-- การ์ดที่ 6 : คลังภาพ -->
+            <a href="ใส่ลิงก์อัลบั้มรูปตรงนี้" target="_blank" class="card">
+                <img src="https://placeholder.comังภาพ" alt="คลังภาพ" class="card-img">
+                <div class="card-footer">
+                    <span>คลังภาพกิจกรรม</span>
+                    <span class="icon">↗</span>
+                </div>
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>
