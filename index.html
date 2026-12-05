@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ทำเนียบรายชื่อประจำห้อง</title>
-    <!-- ฟอนต์ภาษาไทย Prompt -->
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * {
@@ -14,7 +13,7 @@
             font-family: 'Prompt', sans-serif;
         }
         body {
-            background-color: #07192f; /* สีพื้นหลังน้ำเงินเข้ม */
+            background-color: #07192f;
             color: #ffffff;
         }
         /* ส่วนหัว (Hero Banner) */
@@ -45,7 +44,7 @@
         }
         .btn-main {
             display: inline-block;
-            background-color: #1c8588; /* สีปุ่มเขียวอมฟ้า */
+            background-color: #1c8588;
             color: #ffffff;
             padding: 10px 24px;
             border-radius: 8px;
@@ -94,7 +93,7 @@
             color: #bcccdc;
         }
 
-        /* ตารางการ์ด (Grid) ปรับให้เรียง 4 ช่องพอดี */
+        /* ตารางการ์ด 4 ช่อง (ห้อง 1 - 4) */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -135,7 +134,6 @@
             font-size: 1.1rem;
         }
 
-        /* ปรับหน้าจอมือถือ */
         @media (max-width: 768px) {
             .hero {
                 background: #ffffff;
@@ -150,7 +148,7 @@
 </head>
 <body>
 
-    <!-- 1. ส่วนแบนเนอร์ด้านบน -->
+    <!-- ส่วนแบนเนอร์ด้านบน -->
     <header class="hero">
         <div class="hero-text">
             <h1>ทำเนียบรายชื่อประจำห้อง</h1>
@@ -158,12 +156,11 @@
             <a href="#menu-section" class="btn-main">เลือกดูรายชื่อแต่ละห้อง</a>
         </div>
         <div class="hero-logo">
-            <!-- เปลี่ยนชื่อไฟล์โลโก้ตรง src="logo.png" -->
             <img src="https://placeholder.com" alt="โลโก้หน่วยงาน">
         </div>
     </header>
 
-    <!-- 2. ส่วนรายการการ์ดห้อง 1 - 4 -->
+    <!-- ส่วนรายการการ์ด ห้อง 1 - ห้อง 4 -->
     <main class="container" id="menu-section">
         <div class="section-header">
             <div>
@@ -174,7 +171,7 @@
         </div>
 
         <div class="grid">
-            <!-- การ์ดที่ 1 : ห้อง 1 -->
+            <!-- ห้อง 1 -->
             <a href="ใส่ลิงก์รายชื่อ_ห้อง1_ตรงนี้" target="_blank" class="card">
                 <img src="https://placeholder.com้อง+1" alt="ห้อง 1" class="card-img">
                 <div class="card-footer">
@@ -183,7 +180,7 @@
                 </div>
             </a>
 
-            <!-- การ์ดที่ 2 : ห้อง 2 -->
+            <!-- ห้อง 2 -->
             <a href="ใส่ลิงก์รายชื่อ_ห้อง2_ตรงนี้" target="_blank" class="card">
                 <img src="https://placeholder.com้อง+2" alt="ห้อง 2" class="card-img">
                 <div class="card-footer">
@@ -192,7 +189,7 @@
                 </div>
             </a>
 
-            <!-- การ์ดที่ 3 : ห้อง 3 -->
+            <!-- ห้อง 3 -->
             <a href="ใส่ลิงก์รายชื่อ_ห้อง3_ตรงนี้" target="_blank" class="card">
                 <img src="https://placeholder.com้อง+3" alt="ห้อง 3" class="card-img">
                 <div class="card-footer">
@@ -201,7 +198,7 @@
                 </div>
             </a>
 
-            <!-- การ์ดที่ 4 : ห้อง 4 -->
+            <!-- ห้อง 4 -->
             <a href="ใส่ลิงก์รายชื่อ_ห้อง4_ตรงนี้" target="_blank" class="card">
                 <img src="https://placeholder.com้อง+4" alt="ห้อง 4" class="card-img">
                 <div class="card-footer">
