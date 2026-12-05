@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบสารสนเทศและรายชื่อรุ่น</title>
+    <title>ทำเนียบรายชื่อประจำห้อง</title>
     <!-- ฟอนต์ภาษาไทย Prompt -->
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
@@ -94,10 +94,10 @@
             color: #bcccdc;
         }
 
-        /* ตารางการ์ด (Grid) */
+        /* ตารางการ์ด (Grid) ปรับให้เรียง 4 ช่องพอดี */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
         }
         .card {
@@ -153,9 +153,9 @@
     <!-- 1. ส่วนแบนเนอร์ด้านบน -->
     <header class="hero">
         <div class="hero-text">
-            <h1>ระบบสารสนเทศทำเนียบรุ่น และรายชื่อประจำห้อง</h1>
+            <h1>ทำเนียบรายชื่อประจำห้อง</h1>
             <p>หน่วยงาน / รุ่นของคุณ (แก้ไขข้อความตรงนี้ได้)</p>
-            <a href="#menu-section" class="btn-main">เลือกดูระบบทั้งหมด</a>
+            <a href="#menu-section" class="btn-main">เลือกดูรายชื่อแต่ละห้อง</a>
         </div>
         <div class="hero-logo">
             <!-- เปลี่ยนชื่อไฟล์โลโก้ตรง src="logo.png" -->
@@ -163,27 +163,18 @@
         </div>
     </header>
 
-    <!-- 2. ส่วนรายการการ์ดเมนู -->
+    <!-- 2. ส่วนรายการการ์ดห้อง 1 - 4 -->
     <main class="container" id="menu-section">
         <div class="section-header">
             <div>
-                <small>ระบบที่ให้บริการ</small>
-                <h2>เลือกระบบที่ต้องการใช้งาน</h2>
+                <small>ข้อมูลรายชื่อ</small>
+                <h2>เลือกห้องเรียนที่ต้องการดูรายชื่อ</h2>
             </div>
-            <div class="badge">ทั้งหมด 6 รายการ</div>
+            <div class="badge">ทั้งหมด 4 ห้อง</div>
         </div>
 
         <div class="grid">
-            <!-- การ์ดที่ 1 -->
-            <a href="ใส่ลิงก์ฟอร์มลงข้อมูลตรงนี้" target="_blank" class="card">
-                <img src="https://placeholder.com้อมูล" alt="ลงข้อมูล" class="card-img">
-                <div class="card-footer">
-                    <span>ระบบลงข้อมูลรายชื่อ</span>
-                    <span class="icon">↗</span>
-                </div>
-            </a>
-
-            <!-- การ์ดที่ 2 : ห้อง 1 -->
+            <!-- การ์ดที่ 1 : ห้อง 1 -->
             <a href="ใส่ลิงก์รายชื่อ_ห้อง1_ตรงนี้" target="_blank" class="card">
                 <img src="https://placeholder.com้อง+1" alt="ห้อง 1" class="card-img">
                 <div class="card-footer">
@@ -192,7 +183,7 @@
                 </div>
             </a>
 
-            <!-- การ์ดที่ 3 : ห้อง 2 -->
+            <!-- การ์ดที่ 2 : ห้อง 2 -->
             <a href="ใส่ลิงก์รายชื่อ_ห้อง2_ตรงนี้" target="_blank" class="card">
                 <img src="https://placeholder.com้อง+2" alt="ห้อง 2" class="card-img">
                 <div class="card-footer">
@@ -201,7 +192,7 @@
                 </div>
             </a>
 
-            <!-- การ์ดที่ 4 : ห้อง 3 -->
+            <!-- การ์ดที่ 3 : ห้อง 3 -->
             <a href="ใส่ลิงก์รายชื่อ_ห้อง3_ตรงนี้" target="_blank" class="card">
                 <img src="https://placeholder.com้อง+3" alt="ห้อง 3" class="card-img">
                 <div class="card-footer">
@@ -210,20 +201,11 @@
                 </div>
             </a>
 
-            <!-- การ์ดที่ 5 : ห้อง 4 -->
+            <!-- การ์ดที่ 4 : ห้อง 4 -->
             <a href="ใส่ลิงก์รายชื่อ_ห้อง4_ตรงนี้" target="_blank" class="card">
                 <img src="https://placeholder.com้อง+4" alt="ห้อง 4" class="card-img">
                 <div class="card-footer">
                     <span>ทำเนียบรายชื่อ (ห้อง 4)</span>
-                    <span class="icon">↗</span>
-                </div>
-            </a>
-
-            <!-- การ์ดที่ 6 : คลังภาพ -->
-            <a href="ใส่ลิงก์อัลบั้มรูปตรงนี้" target="_blank" class="card">
-                <img src="https://placeholder.comังภาพ" alt="คลังภาพ" class="card-img">
-                <div class="card-footer">
-                    <span>คลังภาพกิจกรรม</span>
                     <span class="icon">↗</span>
                 </div>
             </a>
