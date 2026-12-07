@@ -109,7 +109,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
 
-        /* ================= ส่วนที่ 2: หน้าปกหลัก ================= */
+        /* ================= ส่วนที่ 2: หน้าปกหลัก (โชว์ปุ่มสีทองและตราสมอต้นฉบับ 100%) ================= */
         .hero-container {
             position: relative;
             width: 100%;
@@ -168,58 +168,29 @@
             background-color: rgba(255, 230, 128, 0.55);
         }
 
-        /* ปุ่มเข้าสู่เว็บไซต์สีทอง + ตราราชนาวี (เหมือนต้นฉบับ 100% และปิดปลายรองเท้ามิด) */
-        .gold-enter-btn {
+        /* พื้นที่กดโปร่งใส 100% วางทับปุ่มสีทองและตราสมอต้นฉบับในรูป (ไม่ซ้อนทับสี) */
+        .transparent-enter-area {
             position: absolute;
-            bottom: 10.6%;
+            bottom: 10.5%;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 25;
-            background: linear-gradient(90deg, #c99b26 0%, #f5d365 45%, #d4af37 80%, #b58918 100%);
-            border: 2.5px solid #ffea85;
+            width: 340px;
+            height: 85px;
             border-radius: 50px;
-            padding: 14px 42px 14px 58px;
-            color: #161d29;
-            text-decoration: none;
-            font-size: 1.65rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85), inset 0 2px 4px rgba(255, 255, 255, 0.65);
-            transition: transform 0.2s ease, filter 0.2s ease;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-        }
-
-        .gold-enter-btn:hover, .gold-enter-btn:active {
-            transform: translateX(-50%) scale(1.04);
-            filter: brightness(1.06);
-        }
-
-        /* ไอคอนสมอเรือราชนาวีด้านขวาในปุ่มทอง */
-        .navy-emblem {
-            width: 34px;
-            height: 38px;
-            fill: #9e730a;
-            filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.6));
-            flex-shrink: 0;
+            cursor: pointer;
+            z-index: 30;
+            background: transparent;
+            display: block;
         }
 
         @media (max-width: 600px) {
             .top-nav-wrapper { top: 4.5%; right: 2%; }
             .top-nav-inner { padding: 10px 55px; gap: 14px; }
             .top-nav-inner a { font-size: 0.85rem; }
-            .gold-enter-btn {
+            .transparent-enter-area {
                 bottom: 11%;
-                padding: 11px 30px 11px 42px;
-                font-size: 1.3rem;
-                gap: 10px;
-            }
-            .navy-emblem {
-                width: 26px;
-                height: 30px;
+                width: 260px;
+                height: 65px;
             }
         }
     </style>
@@ -240,7 +211,7 @@
         </div>
     </div>
 
-    <!-- หน้าปกหลัก -->
+    <!-- หน้าปกหลัก (โชว์ปุ่มสีทองและตราสมอเรือจากรูปต้นฉบับ 100% ไม่มีรอยซ้อน) -->
     <div class="hero-container">
         <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
 
@@ -255,20 +226,8 @@
             </nav>
         </div>
 
-        <!-- ปุ่มเข้าสู่เว็บไซต์สีทอง + ตราราชนาวี -->
-        <a href="directory.html" class="gold-enter-btn">
-            <span>เข้าสู่เว็บไซต์</span>
-            <!-- ตราสัญลักษณ์สมอเรือราชนาวี -->
-            <svg class="navy-emblem" viewBox="0 0 64 74" xmlns="http://w3.org">
-                <path d="M32 2 L35 9 L39 9 L36 14 L41 18 L23 18 L28 14 L25 9 L29 9 Z"/>
-                <circle cx="32" cy="24" r="5" fill="none" stroke="#9e730a" stroke-width="3.5"/>
-                <rect x="29.5" y="28" width="5" height="34"/>
-                <rect x="20" y="34" width="24" height="4.5" rx="2"/>
-                <path d="M12 46 C12 60, 22 68, 32 68 C42 68, 52 60, 52 46 L47 48 C47 57, 40 62, 32 62 C24 62, 17 57, 17 48 Z"/>
-                <polygon points="10,48 16,41 20,49"/>
-                <polygon points="54,48 48,41 44,49"/>
-            </svg>
-        </a>
+        <!-- พื้นที่กดโปร่งใส วางทับปุ่มสีทองและตราสมอเรือต้นฉบับในรูป -->
+        <a href="directory.html" class="transparent-enter-area" title="เข้าสู่เว็บไซต์"></a>
     </div>
 
     <script>
