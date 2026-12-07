@@ -44,7 +44,7 @@
             z-index: 1;
         }
 
-        /* เลเยอร์แสงนวลบางๆ ทับภาพทหาร */
+        /* เลเยอร์ปรับแสงให้นุ่มนวล */
         .soldiers-tint {
             position: absolute;
             top: 0;
@@ -61,7 +61,7 @@
             pointer-events: none;
         }
 
-        /* 2. ภาพแถบด้านบน (ซ้าย: ธงพริ้วไหว, ขวา: เรือรบ) */
+        /* 2. แถบด้านบน (ซ้าย: ธงพริ้วไหว, ขวา: เรือรบ) */
         .top-banner-split {
             position: absolute;
             top: 0;
@@ -75,24 +75,30 @@
             overflow: hidden;
         }
 
-        /* กล่องธงราชนาวีแบบเคลื่อนไหวพริ้วไสว */
+        /* กล่องธงราชนาวีแบบพริ้วไหว */
         .waving-flag-box {
             position: relative;
             width: 50%;
             height: 100%;
-            display: flex;
             overflow: hidden;
             opacity: 0.85;
-            background-color: #1a2a40;
         }
 
         .flag-slice {
-            height: 108%;
-            margin-top: -2%;
-            background-image: url('รูปธงราชนาวี.jpeg');
-            background-repeat: no-repeat;
+            position: absolute;
+            top: -3%;
+            height: 106%;
+            overflow: hidden;
             animation: flagWave 2.8s ease-in-out infinite;
             will-change: transform;
+        }
+
+        .flag-slice img {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            object-fit: cover;
+            max-width: none;
         }
 
         /* แสงเงาคลื่นลมวิ่งผ่านผืนธง */
@@ -113,6 +119,7 @@
             );
             animation: windShadow 3.5s linear infinite;
             pointer-events: none;
+            z-index: 5;
         }
 
         @keyframes flagWave {
@@ -316,5 +323,3 @@
                         </linearGradient>
                     </defs>
                     <polygon points="22,2 298,2 318,30 298,58 22,58 2,30" fill="url(#navyGrad1)" stroke="url(#goldGrad1)" stroke-width="3"/>
-                    <polygon points="25,6 295,6 312,30 295,54 25,54 8,30" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.8"/>
-                    <polygon points="10,30 16,25 22,30 16,35" fill="#ffd700"/>
