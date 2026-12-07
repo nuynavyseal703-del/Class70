@@ -4,10 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    
     <style>
         * {
             margin: 0;
@@ -16,261 +12,96 @@
         }
 
         body {
-            font-family: 'Sarabun', sans-serif;
-            color: #ffffff;
             background-color: #0b192c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100dvh;
             overflow: hidden;
         }
 
-        .hero-container {
+        /* กล่องคุมสัดส่วนให้ตรงกับภาพ Canva เป๊ะๆ เพื่อให้ปุ่มโปร่งใสไม่คลาดเคลื่อน */
+        .canvas-wrapper {
             position: relative;
-            width: 100vw;
-            height: 100dvh;
-            overflow: hidden;
+            width: 100%;
+            max-width: 1400px;
+            aspect-ratio: 1024 / 683; /* สัดส่วนตามภาพ Canva ของคุณ */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
         }
 
-        /* 1. ภาพพื้นหลังหลัก (รูปแถวทหาร) */
-        .bg-soldiers {
-            position: absolute;
-            top: 0;
-            left: 0;
+        .cover-image {
             width: 100%;
             height: 100%;
+            display: block;
             object-fit: cover;
-            object-position: center 48%;
-            z-index: 1;
         }
 
-        /* เลเยอร์แสงนวลบางๆ ทับภาพทหาร ให้ตัวหนังสือเด่น */
-        .soldiers-tint {
+        /* ปุ่มโปร่งใสสำหรับกดคลิกทับตำแหน่งในรูปภาพ */
+        .hotspot {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                180deg, 
-                rgba(255, 255, 255, 0.22) 0%, 
-                rgba(255, 255, 255, 0.32) 55%, 
-                rgba(25, 40, 60, 0.35) 100%
-            );
-            z-index: 2;
-            pointer-events: none;
+            display: block;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: background-color 0.2s ease, transform 0.2s ease;
         }
 
-        /* 2. แถบด้านบน (ซ้าย: ธงราชนาวีภาพนิ่ง, ขวา: เรือรบ) */
-        .top-banner-split {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 36%;
-            display: flex;
-            z-index: 3;
-            pointer-events: none;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+        /* เอฟเฟกต์เรืองแสงบางๆ เวลาเอาเมาส์ชี้หรือแตะ */
+        .hotspot:hover {
+            background-color: rgba(255, 255, 255, 0.15);
         }
 
-        .top-banner-split img {
-            width: 50%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.85;
+        /* ตำแหน่งเมนู: หน้าแรก */
+        .link-home {
+            top: 11.5%;
+            left: 61.5%;
+            width: 10.5%;
+            height: 6%;
         }
 
-        /* 3. แถบด้านบน: โลโก้ และ เมนู */
-        .navbar {
-            position: absolute;
-            top: 18px;
-            left: 25px;
-            right: 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            z-index: 10;
+        /* ตำแหน่งเมนู: เกี่ยวกับ */
+        .link-about {
+            top: 11.5%;
+            left: 73.5%;
+            width: 11%;
+            height: 6%;
         }
 
-        .logo-box img {
-            width: 115px;
-            height: 115px;
-            object-fit: contain;
-            background-color: #ffffff;
-            border-radius: 50%;
-            border: 3px solid #d4af37;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+        /* ตำแหน่งเมนู: อื่นๆ */
+        .link-others {
+            top: 11.5%;
+            left: 86%;
+            width: 8%;
+            height: 6%;
         }
 
-        /* กรอบเมนูมุมขวาบน ทรง 6 เหลี่ยมขอบทอง */
-        .nav-outer {
-            background: linear-gradient(90deg, #aa7c11, #ffe066, #aa7c11);
-            padding: 3px;
-            clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0% 50%);
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+        /* ตำแหน่งปุ่มสีทอง: เข้าสู่เว็บไซต์ */
+        .link-enter {
+            top: 72.5%;
+            left: 33.8%;
+            width: 31.8%;
+            height: 10.5%;
+            border-radius: 50px;
         }
 
-        .nav-inner {
-            background: linear-gradient(180deg, #224b82 0%, #0d2240 100%);
-            padding: 9px 38px;
-            display: flex;
-            gap: 24px;
-            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
-        }
-
-        .nav-inner a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 1.15rem;
-            font-weight: 700;
-            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85);
-            transition: color 0.2s ease;
-        }
-
-        .nav-inner a:hover {
-            color: #ffd700;
-        }
-
-        /* 4. ข้อความหลักตรงกลาง (พาดทับแถวหน้าสุดพอดี) */
-        .center-content {
-            position: absolute;
-            top: 52%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 100%;
-            text-align: center;
-            z-index: 10;
-        }
-
-        .main-title {
-            font-family: 'Sarabun', sans-serif;
-            font-size: clamp(2.1rem, 6.8vw, 5.8rem);
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.18;
-            white-space: nowrap;
-            -webkit-text-stroke: 3px #9c7216;
-            paint-order: stroke fill;
-            text-shadow: 
-                0px 4px 8px rgba(0, 0, 0, 0.85),
-                0px 0px 22px rgba(184, 134, 11, 0.75);
-        }
-
-        /* 5. ปุ่มเข้าสู่เว็บไซต์ด้านล่าง ลอยเด่นเหนือขอบล่างแน่นอน */
-        .bottom-action {
-            position: absolute;
-            bottom: 45px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            text-align: center;
-            z-index: 10;
-        }
-
-        .btn-outer {
-            display: inline-block;
-            background: linear-gradient(90deg, #aa7c11, #ffea85, #aa7c11);
-            padding: 3.5px;
-            clip-path: polygon(24px 0%, calc(100% - 24px) 0%, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0% 50%);
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
-            transition: transform 0.25s ease, filter 0.25s ease;
-        }
-
-        .btn-outer:hover {
-            transform: translateY(-3px) scale(1.03);
-            filter: drop-shadow(0 8px 18px rgba(212, 175, 55, 0.85));
-        }
-
-        .enter-btn {
-            display: inline-block;
-            background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
-            color: #ffffff;
-            font-size: 1.45rem;
-            font-weight: 700;
-            text-decoration: none;
-            padding: 12px 68px;
-            clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0% 50%);
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
-            transition: color 0.25s ease;
-        }
-
-        .enter-btn:hover {
-            color: #ffe680;
-        }
-
-        /* แถบตกแต่งสีน้ำเงินขอบทองด้านล่าง */
-        .bottom-bar {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 14px;
-            background: linear-gradient(90deg, #0d2240 0%, #1b4278 50%, #0d2240 100%);
-            border-top: 3px solid #d4af37;
-            z-index: 5;
-            pointer-events: none;
-        }
-
-        @media (max-width: 768px) {
-            .navbar { top: 15px; left: 12px; right: 12px; }
-            .top-banner-split { height: 32%; }
-            .logo-box img { width: 75px; height: 75px; }
-            .nav-inner { padding: 7px 24px; gap: 14px; }
-            .nav-inner a { font-size: 0.95rem; }
-            .main-title { 
-                font-size: 7.4vw;
-                -webkit-text-stroke: 1.8px #9c7216; 
-            }
-            .bottom-action { bottom: 38px; }
-            .enter-btn { padding: 10px 46px; font-size: 1.15rem; }
+        .link-enter:hover {
+            background-color: rgba(255, 235, 130, 0.25);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
         }
     </style>
 </head>
 <body>
 
-    <div class="hero-container">
-        
-        <!-- 1. พื้นหลังรูปแถวทหาร + เลเยอร์แสงนวล -->
-        <img src="รูปแถวทหาร.jpeg" alt="ภาพรวมทหารยืนแถว" class="bg-soldiers">
-        <div class="soldiers-tint"></div>
+    <div class="canvas-wrapper">
+        <!-- เปลี่ยนชื่อไฟล์ตรงนี้ให้ตรงกับรูปที่คุณอัปโหลด (เช่น หน้าปก.png หรือ หน้าปก.jpg) -->
+        <img src="หน้าปก.png" alt="ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐" class="cover-image">
 
-        <!-- 2. แถบภาพซ้อนด้านบน (ธงราชนาวีภาพนิ่ง + เรือรบ) -->
-        <div class="top-banner-split">
-            <img src="รูปธงราชนาวี.jpeg" alt="ธงราชนาวี">
-            <img src="รูปเรือรบ.jpeg" alt="เรือรบ">
-        </div>
+        <!-- พื้นที่กดคลิกทับเมนูด้านบน -->
+        <a href="index.html" class="hotspot link-home" title="หน้าแรก"></a>
+        <a href="about.html" class="hotspot link-about" title="เกี่ยวกับ"></a>
+        <a href="others.html" class="hotspot link-others" title="อื่นๆ"></a>
 
-        <!-- 3. โลโก้ซ้ายบน และ เมนูป้ายขอบทองขวาบน -->
-        <header class="navbar">
-            <div class="logo-box">
-                <img src="โลโกตราโรงเรียน.jpeg" alt="ตราโรงเรียนพันจ่า">
-            </div>
-            
-            <div class="nav-outer">
-                <nav class="nav-inner">
-                    <a href="#home">หน้าแรก</a>
-                    <a href="#about">เกี่ยวกับ</a>
-                    <a href="#others">อื่นๆ</a>
-                </nav>
-            </div>
-        </header>
-
-        <!-- 4. ข้อความหลักตรงกลาง -->
-        <main class="center-content">
-            <h1 class="main-title">
-                ทำเนียบรุ่นพันจ่านักเรียน<br>
-                ประจำปี ๒๕๗๐
-            </h1>
-        </main>
-
-        <!-- 5. ปุ่มเข้าสู่เว็บไซต์ด้านล่าง -->
-        <footer class="bottom-action">
-            <div class="btn-outer">
-                <a href="directory.html" class="enter-btn">เข้าสู่เว็บไซต์</a>
-            </div>
-        </footer>
-
-        <!-- 6. แถบขอบทองด้านล่าง -->
-        <div class="bottom-bar"></div>
-
+        <!-- พื้นที่กดคลิกทับปุ่ม เข้าสู่เว็บไซต์ -->
+        <a href="directory.html" class="hotspot link-enter" title="เข้าสู่เว็บไซต์"></a>
     </div>
 
 </body>
