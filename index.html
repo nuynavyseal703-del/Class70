@@ -109,21 +109,12 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
 
-        /* ================= ส่วนที่ 2: หน้าปกหลัก (ไม่ซ้อนทับรูป) ================= */
+        /* ================= ส่วนที่ 2: หน้าปกหลัก ================= */
         .hero-container {
             position: relative;
             width: 100%;
             height: 100%;
             background: #09172b;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .cover-wrapper {
-            position: relative;
-            width: 100%;
-            height: 100%;
         }
 
         .bg-cover {
@@ -134,53 +125,56 @@
             display: block;
         }
 
-        /* พื้นที่กดลิงก์แบบโปร่งใส วางทับปุ่มสีทอง "เข้าสู่เว็บไซต์" ในรูปพอดี */
+        /* พื้นที่กดลิงก์โปร่งใส ทับปุ่มสีทอง "เข้าสู่เว็บไซต์" ตรงกลางล่าง */
         .hotspot-enter {
             position: absolute;
-            bottom: 8%;
+            bottom: 7%;
             left: 50%;
             transform: translateX(-50%);
-            width: 260px;
-            height: 65px;
+            width: 300px;
+            height: 80px;
             border-radius: 50px;
             cursor: pointer;
-            z-index: 10;
-            background: transparent;
+            z-index: 20;
+            display: block;
         }
 
-        /* พื้นที่กดเมนูมุมขวาบนในรูป */
+        /* พื้นที่กดเมนูมุมขวาบนในรูป (หน้าแรก / เกี่ยวกับ / อื่นๆ) */
         .hotspot-menu {
             position: absolute;
-            top: 2.5%;
-            right: 4%;
-            width: 340px;
-            height: 55px;
+            top: 2%;
+            right: 2%;
+            width: 400px;
+            height: 70px;
             display: flex;
-            z-index: 10;
+            z-index: 20;
         }
 
         .hotspot-menu a {
             flex: 1;
             height: 100%;
             cursor: pointer;
+            display: block;
         }
 
         @media (max-width: 600px) {
             .hotspot-enter {
-                bottom: 9%;
-                width: 210px;
-                height: 55px;
+                bottom: 8%;
+                width: 240px;
+                height: 65px;
             }
             .hotspot-menu {
-                width: 240px;
-                height: 45px;
+                top: 1.5%;
+                right: 2%;
+                width: 260px;
+                height: 55px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- ป๊อปอัป (กดปุ่มไหนก็ปิดทันที) -->
+    <!-- ป๊อปอัป -->
     <div id="welcomePopup">
         <div class="popup-box">
             <div class="popup-top">
@@ -194,21 +188,19 @@
         </div>
     </div>
 
-    <!-- หน้าปกหลัก (โชว์รูป หน้าปก.png แบบเต็มๆ ไม่มีปุ่มมาบังซ้อน) -->
+    <!-- หน้าปกหลัก -->
     <div class="hero-container">
-        <div class="cover-wrapper">
-            <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
+        <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
 
-            <!-- จุดกดเมนูมุมขวาบน (หน้าแรก / เกี่ยวกับ / อื่นๆ) -->
-            <div class="hotspot-menu">
-                <a href="index.html" title="หน้าแรก"></a>
-                <a href="#about" title="เกี่ยวกับ"></a>
-                <a href="#others" title="อื่นๆ"></a>
-            </div>
-
-            <!-- จุดกดทับปุ่มสีทอง "เข้าสู่เว็บไซต์" ในรูป -->
-            <a href="directory.html" class="hotspot-enter" title="เข้าสู่เว็บไซต์"></a>
+        <!-- จุดกดเมนูมุมขวาบน -->
+        <div class="hotspot-menu">
+            <a href="index.html" title="หน้าแรก"></a>
+            <a href="about.html" title="เกี่ยวกับ"></a>
+            <a href="others.html" title="อื่นๆ"></a>
         </div>
+
+        <!-- จุดกดทับปุ่มสีทอง "เข้าสู่เว็บไซต์" -->
+        <a href="directory.html" class="hotspot-enter" title="เข้าสู่เว็บไซต์"></a>
     </div>
 
     <script>
