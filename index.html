@@ -109,7 +109,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
 
-        /* ================= ส่วนที่ 2: หน้าปกหลัก (ใช้ไฟล์ รูปภาพหน้าปก.png) ================= */
+        /* ================= ส่วนที่ 2: หน้าปกหลัก ================= */
         .hero-container {
             position: relative;
             width: 100%;
@@ -125,28 +125,28 @@
             display: block;
         }
 
-        /* กรอบเมนูมุมขวาบน */
-        .top-nav-wrapper {
+        /* กรอบเมนูขอบทองเส้นเดียวคมๆ (ขยายครอบปิดขอบซ้อน 2 ชั้นในรูปจนมิด) */
+        .single-border-nav {
             position: absolute;
-            top: 4.5%;
-            right: 2.2%;
-            z-index: 25;
+            top: 4.1%;
+            right: 1.9%;
+            z-index: 30;
             background: linear-gradient(90deg, #aa7c11, #ffe680, #d4af37, #aa7c11);
-            padding: 2.5px;
+            padding: 2.5px; /* เส้นทองเส้นเดียวคมชัด */
             clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
-            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
         }
 
-        .top-nav-inner {
+        .single-border-nav-inner {
             background: linear-gradient(180deg, #1b3d6d 0%, #09172b 100%);
-            padding: 13px 115px;
+            padding: 15px 122px; /* ปิดทับกรอบเดิมทั้งหมดจนเหลือขอบทองแค่เส้นเดียว */
             display: flex;
             align-items: center;
             gap: 28px;
-            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+            clip-path: polygon(16.5px 0%, calc(100% - 16.5px) 0%, 100% 50%, calc(100% - 16.5px) 100%, 16.5px 100%, 0% 50%);
         }
 
-        .top-nav-inner a {
+        .single-border-nav-inner a {
             color: #ffffff;
             text-decoration: none;
             font-size: 1rem;
@@ -157,7 +157,7 @@
             white-space: nowrap;
         }
 
-        .top-nav-inner a:hover, .top-nav-inner a:active {
+        .single-border-nav-inner a:hover, .single-border-nav-inner a:active {
             color: #ffe680;
             transform: scale(1.05);
         }
@@ -168,7 +168,7 @@
             background-color: rgba(255, 230, 128, 0.55);
         }
 
-        /* พื้นที่กดโปร่งใส 100% วางทับปุ่มสีทองและตราสมอต้นฉบับในรูป */
+        /* พื้นที่กดโปร่งใส ทับปุ่มสีทองและตราสมอต้นฉบับในรูป */
         .transparent-enter-area {
             position: absolute;
             bottom: 10.5%;
@@ -184,9 +184,9 @@
         }
 
         @media (max-width: 600px) {
-            .top-nav-wrapper { top: 4.5%; right: 2%; }
-            .top-nav-inner { padding: 10px 55px; gap: 14px; }
-            .top-nav-inner a { font-size: 0.85rem; }
+            .single-border-nav { top: 4.2%; right: 1.8%; padding: 2px; }
+            .single-border-nav-inner { padding: 11px 58px; gap: 14px; }
+            .single-border-nav-inner a { font-size: 0.85rem; }
             .transparent-enter-area {
                 bottom: 11%;
                 width: 260px;
@@ -215,9 +215,9 @@
     <div class="hero-container">
         <img src="รูปภาพหน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
 
-        <!-- กรอบเมนูมุมขวาบน -->
-        <div class="top-nav-wrapper">
-            <nav class="top-nav-inner">
+        <!-- กรอบเมนูขอบทองเส้นเดียวคมๆ -->
+        <div class="single-border-nav">
+            <nav class="single-border-nav-inner">
                 <a href="index.html">หน้าแรก</a>
                 <span class="nav-divider"></span>
                 <a href="about.html">เกี่ยวกับ</a>
