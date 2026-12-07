@@ -22,7 +22,7 @@
             overflow: hidden;
         }
 
-        /* คอนเทนเนอร์หลัก */
+        /* คอนเทนเนอร์หลักเต็มหน้าจอ */
         .hero-container {
             position: relative;
             width: 100vw;
@@ -33,7 +33,7 @@
             padding: 25px 40px;
         }
 
-        /* เลเยอร์ 1: ภาพพื้นหลังหลัก (รูปทหารยืนแถว) */
+        /* 1. ภาพพื้นหลังหลัก (รูปแถวทหาร) */
         .bg-soldiers {
             position: absolute;
             top: 0;
@@ -41,30 +41,30 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center 65%;
             z-index: 1;
-            filter: brightness(0.85);
+            filter: brightness(0.9);
         }
 
-        /* เลเยอร์ 2: ภาพซ้อนด้านบน (ธงชาติซ้าย + เรือรบขวา) */
+        /* 2. ภาพซ้อนด้านบน (รูปธงราชนาวีซ้าย + รูปเรือรบขวา) */
         .top-overlay-images {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 42%; /* ความสูงของภาพซ้อนด้านบน */
+            height: 45%;
             display: flex;
             z-index: 2;
             pointer-events: none;
-            /* ทำให้ขอบล่างค่อยๆ จางกลืนไปกับรูปทหาร */
-            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 60%, rgba(0,0,0,0) 100%);
-            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 60%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 55%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 55%, rgba(0,0,0,0) 100%);
         }
 
         .top-overlay-images img {
             width: 50%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.65; /* ปรับความโปร่งใสให้กลืนกัน */
+            opacity: 0.72;
         }
 
         /* แถบเมนูและโลโก้ด้านบนสุด */
@@ -77,19 +77,20 @@
             z-index: 10;
         }
 
-        /* โลโก้มุมซ้ายบน */
+        /* 3. โลโก้มุมซ้ายบน (โลโกตราโรงเรียน) */
         .logo-box img {
-            width: 105px;
-            height: 105px;
-            object-fit: cover;
-            border-radius: 50%; /* ทำให้โลโก้เป็นวงกลมเนียนๆ */
-            border: 2px solid #d4af37;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 50%;
+            border: 3px solid #d4af37;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
         }
 
         /* กรอบเมนูมุมขวาบน */
         .nav-menu {
-            background: linear-gradient(180deg, rgba(16, 42, 76, 0.85) 0%, rgba(9, 25, 48, 0.9) 100%);
+            background: linear-gradient(180deg, rgba(16, 42, 76, 0.88) 0%, rgba(9, 25, 48, 0.92) 100%);
             border: 2px solid #d4af37;
             border-radius: 30px;
             padding: 10px 30px;
@@ -115,7 +116,7 @@
             position: relative;
             text-align: center;
             z-index: 10;
-            margin-top: -20px;
+            margin-top: -10px;
         }
 
         .main-title {
@@ -126,8 +127,8 @@
             line-height: 1.35;
             -webkit-text-stroke: 2px #b8860b;
             text-shadow: 
-                0px 4px 12px rgba(0, 0, 0, 0.9),
-                0px 0px 25px rgba(212, 175, 55, 0.7);
+                0px 4px 12px rgba(0, 0, 0, 0.95),
+                0px 0px 25px rgba(212, 175, 55, 0.8);
         }
 
         /* ปุ่มเข้าสู่เว็บไซต์ด้านล่าง */
@@ -158,9 +159,10 @@
             transform: translateY(-3px);
         }
 
+        /* รองรับหน้าจอมือถือ */
         @media (max-width: 768px) {
             .hero-container { padding: 15px 20px; }
-            .logo-box img { width: 70px; height: 70px; }
+            .logo-box img { width: 75px; height: 75px; }
             .nav-menu { padding: 8px 18px; gap: 15px; }
             .nav-menu a { font-size: 0.95rem; }
             .main-title { -webkit-text-stroke: 1px #b8860b; }
@@ -172,19 +174,19 @@
 
     <div class="hero-container">
         
-        <!-- 1. รูปทหารยืนแถว (พื้นหลังเต็มจอ) -->
-        <img src="IMG_2246.jpeg" alt="ภาพรวมทหารยืนแถว" class="bg-soldiers">
+        <!-- 1. ภาพพื้นหลังหลัก -->
+        <img src="รูปแถวทหาร.jpeg" alt="ภาพรวมทหารยืนแถว" class="bg-soldiers">
 
-        <!-- 2. รูปธงชาติ (ซ้าย) และ รูปเรือรบ (ขวา) ซ้อนด้านบน -->
+        <!-- 2. ภาพซ้อนด้านบน (ซ้าย: ธงราชนาวี, ขวา: เรือรบ) -->
         <div class="top-overlay-images">
-            <img src="IMG_2554.jpeg" alt="ธงราชนาวี">
-            <img src="IMG_2555.jpeg" alt="เรือรบ">
+            <img src="รูปธงราชนาวี.jpeg" alt="ธงราชนาวี">
+            <img src="รูปเรือรบ.jpeg" alt="เรือรบ">
         </div>
 
         <!-- 3. โลโก้มุมซ้ายบน และ แถบเมนู -->
         <header class="navbar">
             <div class="logo-box">
-                <img src="IMG_2593.jpeg" alt="ตราโรงเรียนพันจ่า">
+                <img src="โลโกตราโรงเรียน.jpeg" alt="ตราโรงเรียนพันจ่า">
             </div>
             
             <nav class="nav-menu">
@@ -194,7 +196,7 @@
             </nav>
         </header>
 
-        <!-- ข้อความตรงกลาง -->
+        <!-- ข้อความหลักตรงกลาง -->
         <main class="center-content">
             <h1 class="main-title">
                 ทำเนียบรุ่นพันจ่านักเรียน<br>
@@ -202,7 +204,7 @@
             </h1>
         </main>
 
-        <!-- ปุ่มกดด้านล่าง -->
+        <!-- ปุ่มเข้าสู่เว็บไซต์ด้านล่าง -->
         <footer class="bottom-action">
             <a href="directory.html" class="enter-btn">เข้าสู่เว็บไซต์</a>
         </footer>
