@@ -49,7 +49,6 @@
             pointer-events: none;
         }
 
-        /* แอนิเมชันตอนเด้งขึ้นมา */
         @keyframes modalPopIn {
             0% {
                 opacity: 0;
@@ -285,15 +284,16 @@
 </head>
 <body>
 
-    <!-- =========================================
-         ส่วนที่ 1: ป๊อปอัปเด้งขึ้นอันดับแรก
-         ========================================= -->
+    <!-- ส่วนที่ 1: ป๊อปอัปเด้งขึ้นอันดับแรก (ใช้ไฟล์ รูปป๊อกอัป.jpeg) -->
     <div class="popup-overlay" id="welcomePopup">
         <div class="popup-gold-frame">
-            <!-- ปุ่มกากบาทสีแดงขอบทอง -->
             <button class="close-x-btn" onclick="closePopup()" title="ปิดหน้าต่าง">✕</button>
             
             <div class="popup-card">
                 <div class="popup-header">เครื่องหมายพรรค - เหล่า ทหารเรือ</div>
                 
                 <div class="popup-img-wrapper">
+                    <img src="รูปป๊อกอัป.jpeg" alt="เครื่องหมายพรรคเหล่า" class="popup-img">
+                </div>
+                
+                <div class="popup-btn-outer">
