@@ -2,7 +2,8 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ตั้งค่าให้รองรับหน้าจอมือถือ iPhone, Samsung, iPad และคอมพิวเตอร์ทุกรุ่น -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -13,6 +14,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         html, body {
@@ -25,31 +27,31 @@
         }
 
         /* =========================================
-           ส่วนที่ 1: ป๊อปอัปเด้งขึ้นอันดับแรก (รูปป๊อกอัป.jpeg)
+           ส่วนที่ 1: ป๊อปอัปเด้งขึ้นอันดับแรก (รองรับทุกหน้าจอ)
            ========================================= */
         .popup-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
-            background: rgba(4, 10, 20, 0.92);
+            background: radial-gradient(circle at center, rgba(16, 37, 66, 0.88) 0%, rgba(4, 10, 20, 0.96) 100%);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            padding: 16px;
+            padding: 20px;
         }
 
         .popup-gold-frame {
             position: relative;
-            max-width: 420px;
-            width: 90%;
+            width: 100%;
+            max-width: 430px; /* ขนาดมาตรฐานบนคอมและแท็บเล็ต */
             background: linear-gradient(135deg, #aa7c11 0%, #ffe680 35%, #d4af37 65%, #8c6208 100%);
             padding: 3.5px;
             border-radius: 16px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.35);
         }
 
         .popup-card {
@@ -58,10 +60,14 @@
             padding: 12px 14px 16px 14px;
             text-align: center;
             border: 1px solid rgba(255, 230, 128, 0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .popup-header {
-            font-size: 1.15rem;
+            width: 100%;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
             font-weight: 800;
             color: #ffe680;
             margin-bottom: 10px;
@@ -70,17 +76,18 @@
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
         }
 
+        /* ปุ่มกากบาทสีแดงขอบทอง */
         .close-x-btn {
             position: absolute;
-            top: -15px;
-            right: -15px;
-            width: 42px;
-            height: 42px;
+            top: -14px;
+            right: -14px;
+            width: 40px;
+            height: 40px;
             background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
             color: #ffffff;
             border: 2.5px solid #ffe680;
             border-radius: 50%;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
@@ -88,8 +95,14 @@
             justify-content: center;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
             z-index: 30;
+            transition: transform 0.2s ease;
         }
 
+        .close-x-btn:hover, .close-x-btn:active {
+            transform: scale(1.1);
+        }
+
+        /* กล่องรูปป๊อปอัป (คำนวณความสูงอัตโนมัติไม่ให้ล้นจอทุกเครื่อง) */
         .popup-img-wrapper {
             width: 100%;
             border-radius: 10px;
@@ -100,27 +113,34 @@
 
         .popup-img {
             width: 100%;
-            max-height: 52vh;
+            max-height: calc(100vh - 190px); /* เว้นพื้นที่ให้หัวข้อและปุ่มล่างเสมอ */
             object-fit: contain;
             display: block;
             margin: 0 auto;
         }
 
+        /* ปุ่มเข้าสู่เว็บไซต์ด้านล่างป๊อปอัป */
         .popup-btn-outer {
             display: inline-block;
             margin-top: 14px;
             background: linear-gradient(90deg, #aa7c11, #ffea85, #aa7c11);
             padding: 3px;
             clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
+            transition: transform 0.2s ease;
+        }
+
+        .popup-btn-outer:hover, .popup-btn-outer:active {
+            transform: scale(1.04);
         }
 
         .popup-enter-btn {
             background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
             color: #ffffff;
             border: none;
-            padding: 10px 50px;
+            padding: 10px 48px;
             font-family: 'Sarabun', sans-serif;
-            font-size: 1.2rem;
+            font-size: clamp(1.05rem, 2.5vw, 1.2rem);
             font-weight: 800;
             cursor: pointer;
             clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
@@ -128,19 +148,21 @@
         }
 
         /* =========================================
-           ส่วนที่ 2: หน้าปกอันดับที่สอง (หน้าปก.png)
+           ส่วนที่ 2: หน้าปกอันดับที่สอง (รองรับทุกอุปกรณ์)
            ========================================= */
         .hero-container {
             position: relative;
             width: 100%;
             height: 100%;
             background: linear-gradient(180deg, #1b3d6d 0%, #09172b 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .bg-cover {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -148,42 +170,49 @@
             z-index: 1;
         }
 
+        /* แถบเมนูด้านบนขวา */
         .navbar {
-            position: absolute;
-            top: 20px;
-            right: 25px;
+            position: relative;
+            width: 100%;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: flex-end;
             z-index: 10;
         }
 
         .nav-outer {
             background: linear-gradient(90deg, #aa7c11, #ffe066, #aa7c11);
             padding: 3px;
-            clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0% 50%);
+            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
             filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
         }
 
         .nav-inner {
             background: linear-gradient(180deg, #224b82 0%, #0d2240 100%);
-            padding: 9px 38px;
+            padding: 8px 34px;
             display: flex;
-            gap: 24px;
-            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+            gap: 22px;
+            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
         }
 
         .nav-inner a {
             color: #ffffff;
             text-decoration: none;
-            font-size: 1.15rem;
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
             font-weight: 700;
             text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85);
+            white-space: nowrap;
         }
 
+        .nav-inner a:hover {
+            color: #ffd700;
+        }
+
+        /* ปุ่มเข้าสู่เว็บไซต์ด้านล่าง */
         .bottom-action {
-            position: absolute;
-            bottom: 45px;
-            left: 50%;
-            transform: translateX(-50%);
+            position: relative;
             width: 100%;
+            padding-bottom: 42px;
             text-align: center;
             z-index: 10;
         }
@@ -192,29 +221,54 @@
             display: inline-block;
             background: linear-gradient(90deg, #aa7c11, #ffea85, #aa7c11);
             padding: 3.5px;
-            clip-path: polygon(24px 0%, calc(100% - 24px) 0%, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0% 50%);
+            clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0% 50%);
             filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+            transition: transform 0.25s ease;
+        }
+
+        .btn-outer:hover, .btn-outer:active {
+            transform: scale(1.04);
         }
 
         .enter-btn {
             display: inline-block;
             background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
             color: #ffffff;
-            font-size: 1.45rem;
+            font-size: clamp(1.15rem, 2.5vw, 1.45rem);
             font-weight: 700;
             text-decoration: none;
-            padding: 12px 68px;
-            clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0% 50%);
+            padding: 12px 64px;
+            clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0% 50%);
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+            white-space: nowrap;
+        }
+
+        /* =========================================
+           การปรับแต่งเฉพาะสำหรับหน้าจอมือถือ (iPhone / Samsung)
+           ========================================= */
+        @media (max-width: 600px) {
+            .popup-overlay { padding: 14px; }
+            .popup-gold-frame { max-width: 92vw; }
+            .close-x-btn { width: 36px; height: 36px; font-size: 1.15rem; top: -12px; right: -10px; }
+            .popup-img { max-height: calc(100vh - 175px); }
+            .popup-enter-btn { padding: 9px 40px; }
+
+            .navbar {
+                padding: 14px 12px;
+                justify-content: center; /* จัดเมนูให้อยู่กึ่งกลางบนจอมือถือ */
+            }
+            .nav-inner { padding: 7px 26px; gap: 16px; }
+            .bottom-action { padding-bottom: 34px; }
+            .enter-btn { padding: 11px 50px; }
         }
     </style>
 </head>
 <body>
 
     <!-- ส่วนที่ 1: ป๊อปอัป (รูปป๊อกอัป.jpeg) -->
-    <div class="popup-overlay" id="welcomePopup">
+    <div class="popup-overlay" id="welcomePopup" onclick="closePopupBg(event)">
         <div class="popup-gold-frame">
-            <button type="button" class="close-x-btn" onclick="closePopup()">✕</button>
+            <button type="button" class="close-x-btn" onclick="closePopup()" aria-label="ปิดหน้าต่าง">✕</button>
             
             <div class="popup-card">
                 <div class="popup-header">เครื่องหมายพรรค - เหล่า ทหารเรือ</div>
@@ -225,37 +279,3 @@
                 
                 <div class="popup-btn-outer">
                     <button type="button" class="popup-enter-btn" onclick="closePopup()">เข้าสู่เว็บไซต์</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ส่วนที่ 2: หน้าปกหลัก (หน้าปก.png) -->
-    <div class="hero-container">
-        <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
-
-        <header class="navbar">
-            <div class="nav-outer">
-                <nav class="nav-inner">
-                    <a href="#home">หน้าแรก</a>
-                    <a href="#about">เกี่ยวกับ</a>
-                    <a href="#others">อื่นๆ</a>
-                </nav>
-            </div>
-        </header>
-
-        <footer class="bottom-action">
-            <div class="btn-outer">
-                <a href="directory.html" class="enter-btn">เข้าสู่เว็บไซต์</a>
-            </div>
-        </footer>
-    </div>
-
-    <script>
-        function closePopup() {
-            document.getElementById('welcomePopup').style.display = 'none';
-        }
-    </script>
-
-</body>
-</html>
