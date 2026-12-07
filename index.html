@@ -1,468 +1,195 @@
-ได้เลยครับ นี่คือโค้ดฉบับสมบูรณ์แบบ ไฟล์เดียว (index.html) ที่รวม HTML, CSS และ JavaScript ไว้ด้วยกันทั้งหมด คุณสามารถนำไปวางใน GitHub Repository แล้วเปิดใช้งาน GitHub Pages ได้ทันที โดยแก้ทุกอย่าง (ข้อความ รูปภาพ เมนู ลิงก์ และสี) ได้ตรงส่วน SITE_CONFIG ในไฟล์นี้เลยครับ:
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Kanit:wght@300;400;600;700&family=Noto+Serif+Thai:wght@500;700;900&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --navy-dark: #092544;
-      --navy-mid: #14497d;
-      --gold-light: #f6e08d;
-      --gold-mid: #d4af37;
-      --gold-dark: #8a661c;
-      --crimson-dark: #5c0f18;
-      --title-color: #fff6dc;
-      --title-stroke: #7a581c;
-      --band-bg: rgba(255, 255, 255, 0.42);
-      --grid-opacity: 0.14;
-      --font-display: 'Noto Serif Thai', serif;
-      --font-ui: 'Kanit', sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- แก้ไขชื่อแท็บเว็บไซต์ตรงนี้ -->
+    <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
+    
+    <!-- นำเข้าฟอนต์ภาษาไทย (Srisakdi / Charm / Sarabun จาก Google Fonts) -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    <style>
+        /* ตั้งค่าพื้นฐาน */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      font-family: var(--font-ui);
-      background-color: #1c2836;
-      color: #ffffff;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+        body, html {
+            height: 100%;
+            font-family: 'Sarabun', sans-serif;
+            overflow-x: hidden;
+        }
 
-    .hero-wrapper {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      background: #22303f;
-    }
+        /* พื้นหลังหลักของหน้าเว็บ */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            /* แก้ไขลิงก์รูปพื้นหลังตรงนี้ (ใส่ชื่อไฟล์รูปที่อัปโหลดขึ้น GitHub เช่น url('bg.jpg')) */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)), 
+                              url('https://unsplash.com');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 40px;
+        }
 
-    /* พื้นหลังหลัก (รูปหมู่) */
-    .bg-main {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center bottom;
-      background-repeat: no-repeat;
-      z-index: 1;
-    }
+        /* ส่วนหัว (โลโก้ซ้าย + เมนูขวา) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            z-index: 10;
+        }
 
-    /* พื้นหลังด้านบน (ซ้าย: ธง / ขวา: เรือรบ) */
-    .bg-top-collage {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 44%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      z-index: 2;
-      pointer-events: none;
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0) 100%);
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 55%, rgba(0, 0, 0, 0) 100%);
-    }
+        /* โลโก้มุมซ้ายบน */
+        .logo img {
+            width: 100px;
+            height: auto;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+        }
 
-    .bg-top-left,
-    .bg-top-right {
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0.78;
-    }
+        /* แถบเมนูมุมขวาบน (ทรงป้ายสีน้ำเงินขอบทอง) */
+        .nav-menu {
+            background: linear-gradient(180deg, #1b365d 0%, #0d1b2a 100%);
+            border: 2px solid #d4af37;
+            border-radius: 30px;
+            padding: 10px 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            display: flex;
+            gap: 25px;
+        }
 
-    /* ลายตารางทแยง */
-    .bg-grid-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      opacity: var(--grid-opacity);
-      background-image:
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0.55) 1px, transparent 1px, transparent 90px),
-        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0.55) 1px, transparent 1px, transparent 90px);
-    }
+        .nav-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Charm', cursive;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+            transition: color 0.3s, transform 0.2s;
+        }
 
-    .bg-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      background: linear-gradient(to bottom, rgba(10, 22, 36, 0.28) 0%, rgba(10, 22, 36, 0.05) 38%, rgba(10, 22, 36, 0.35) 100%);
-    }
+        .nav-menu a:hover {
+            color: #ffd700;
+            transform: scale(1.05);
+        }
 
-    /* ส่วนหัว: โลโก้ + เมนู */
-    .top-header {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      padding: 18px 28px;
-      gap: 16px;
-    }
+        /* ข้อความหลักตรงกลางหน้าจอ */
+        .center-content {
+            text-align: center;
+            z-index: 10;
+            margin: auto 0;
+        }
 
-    .logo-container {
-      width: clamp(72px, 9vw, 112px);
-      height: clamp(72px, 9vw, 112px);
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold-mid), var(--gold-dark));
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      flex-shrink: 0;
-      overflow: hidden;
-      background-color: var(--navy-dark);
-    }
+        .main-title {
+            font-size: clamp(2.5rem, 6vw, 5.5rem);
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.2;
+            /* สร้างขอบตัวอักษรสีทอง/น้ำตาล และเงาตามต้นฉบับ */
+            -webkit-text-stroke: 2px #8a6d3b;
+            text-shadow: 
+                0px 4px 10px rgba(0, 0, 0, 0.7),
+                2px 2px 0px #5c4318;
+            letter-spacing: 2px;
+        }
 
-    .logo-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
+        /* ปุ่ม "เข้าสู่เว็บไซต์" ด้านล่าง */
+        .footer-action {
+            text-align: center;
+            margin-bottom: 30px;
+            z-index: 10;
+        }
 
-    .nav-pill-border {
-      margin-top: 8px;
-      padding: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-mid), var(--gold-dark));
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-    }
+        .enter-btn {
+            display: inline-block;
+            background: linear-gradient(180deg, #1b365d 0%, #0a1526 100%);
+            color: #ffffff;
+            font-family: 'Charm', cursive;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 12px 50px;
+            border: 3px solid #d4af37;
+            border-radius: 35px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
 
-    .nav-pill {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 6px 22px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy-dark) 100%);
-    }
+        .enter-btn:hover {
+            background: linear-gradient(180deg, #274c82 0%, #132642 100%);
+            color: #ffd700;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+        }
 
-    .nav-link {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-      font-weight: 500;
-      padding: 4px 14px;
-      border-radius: 999px;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--gold-light);
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    /* ส่วนกลาง: หัวข้อ + ปุ่มเข้าสู่เว็บไซต์ */
-    .center-stage {
-      position: relative;
-      z-index: 10;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 0 40px;
-    }
-
-    .title-band {
-      width: 100%;
-      background: var(--band-bg);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      padding: clamp(22px, 4vw, 42px) 20px;
-      text-align: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 5.2vw, 4.4rem);
-      font-weight: 900;
-      line-height: 1.25;
-      color: var(--title-color);
-      -webkit-text-stroke: 1.5px var(--title-stroke);
-      text-shadow:
-        0 2px 0 var(--title-stroke),
-        0 4px 10px rgba(0, 0, 0, 0.45),
-        0 0 24px rgba(212, 175, 55, 0.35);
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-
-    .hero-subtitle {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 4.6vw, 3.9rem);
-      font-weight: 800;
-      line-height: 1.25;
-      color: var(--title-color);
-      -webkit-text-stroke: 1.5px var(--title-stroke);
-      text-shadow:
-        0 2px 0 var(--title-stroke),
-        0 4px 10px rgba(0, 0, 0, 0.45),
-        0 0 24px rgba(212, 175, 55, 0.35);
-      letter-spacing: 0.03em;
-    }
-
-    .cta-container {
-      margin-top: clamp(28px, 4vw, 44px);
-    }
-
-    .cta-outer {
-      display: inline-block;
-      padding: 2.5px;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-mid), var(--gold-dark));
-      clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%);
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .cta-outer:hover {
-      transform: translateY(-2px) scale(1.03);
-      filter: drop-shadow(0 12px 22px rgba(212, 175, 55, 0.4));
-    }
-
-    .cta-inner {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 46px;
-      background: linear-gradient(180deg, var(--navy-mid) 0%, var(--navy-dark) 100%);
-      color: #ffffff;
-      text-decoration: none;
-      font-family: var(--font-display);
-      font-size: clamp(1.1rem, 1.8vw, 1.4rem);
-      font-weight: 700;
-      clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%);
-      letter-spacing: 0.03em;
-    }
-
-    /* ลวดลายตกแต่งด้านล่าง */
-    .bottom-ornaments {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      height: 70px;
-      pointer-events: none;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .corner-left,
-    .corner-right {
-      position: absolute;
-      bottom: 0;
-      width: clamp(120px, 18vw, 240px);
-      height: auto;
-    }
-
-    .corner-left { left: 0; }
-    .corner-right { right: 0; transform: scaleX(-1); }
-
-    .center-divider {
-      width: min(520px, 60vw);
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 640px) {
-      .top-header { padding: 12px 14px; }
-      .nav-pill { padding: 4px 10px; }
-      .nav-link { padding: 4px 8px; font-size: 0.85rem; }
-      .cta-inner { padding: 10px 32px; }
-    }
-  </style>
+        /* ปรับการแสดงผลบนมือถือ */
+        @media (max-width: 768px) {
+            .hero-container {
+                padding: 15px 20px;
+            }
+            .logo img {
+                width: 70px;
+            }
+            .nav-menu {
+                padding: 8px 18px;
+                gap: 15px;
+            }
+            .nav-menu a {
+                font-size: 1.1rem;
+            }
+            .main-title {
+                -webkit-text-stroke: 1px #8a6d3b;
+            }
+            .enter-btn {
+                font-size: 1.4rem;
+                padding: 10px 35px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="hero-wrapper">
-    <div class="bg-main" id="bgMain"></div>
-    <div class="bg-top-collage">
-      <div class="bg-top-left" id="bgTopLeft"></div>
-      <div class="bg-top-right" id="bgTopRight"></div>
-    </div>
-    <div class="bg-grid-overlay"></div>
-    <div class="bg-vignette"></div>
 
-    <header class="top-header">
-      <div class="logo-container">
-        <img id="logoImg" alt="โลโก้หน่วยงาน" />
-      </div>
-      <div class="nav-pill-border">
-        <nav class="nav-pill" id="navMenu" aria-label="เมนูหลัก"></nav>
-      </div>
-    </header>
+    <div class="hero-container">
+        <!-- ส่วนหัว -->
+        <header>
+            <div class="logo">
+                <!-- แก้ไขไฟล์รูปโลโก้มุมซ้ายบนตรงนี้ -->
+                <img src="https://wikimedia.org" alt="โลโก้หน่วยงาน">
+            </div>
 
-    <main class="center-stage">
-      <div class="title-band">
-        <h1 class="hero-title" id="heroTitle"></h1>
-        <p class="hero-subtitle" id="heroSubtitle"></p>
-      </div>
-      <div class="cta-container">
-        <div class="cta-outer">
-          <a class="cta-inner" id="ctaButton" href="#">เข้าสู่เว็บไซต์</a>
+            <!-- แก้ไขเมนูและลิงก์มุมขวาบนตรงนี้ -->
+            <nav class="nav-menu">
+                <a href="index.html">หน้าแรก</a>
+                <a href="#about">เกี่ยวกับ</a>
+                <a href="#others">อื่นๆ</a>
+            </nav>
+        </header>
+
+        <!-- ข้อความตรงกลาง -->
+        <main class="center-content">
+            <!-- แก้ไขข้อความหัวข้อหลักตรงนี้ -->
+            <h1 class="main-title">
+                ทำเนียบรุ่นพันจ่านักเรียน<br>
+                ประจำปี๒๕๗๐
+            </h1>
+        </main>
+
+        <!-- ปุ่มเข้าสู่เว็บไซต์ด้านล่าง -->
+        <div class="footer-action">
+            <!-- แก้ไขลิงก์ที่จะให้กดเข้าไปยังหน้าถัดไปตรง href="..." -->
+            <a href="home.html" class="enter-btn">เข้าสู่เว็บไซต์</a>
         </div>
-      </div>
-    </main>
+    </div>
 
-    <footer class="bottom-ornaments">
-      <svg class="corner-left" viewBox="0 0 240 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0 90 L0 10 C45 35, 95 65, 230 90 Z" fill="var(--crimson-dark)" />
-        <path d="M0 24 C45 48, 95 72, 200 90" stroke="var(--gold-mid)" stroke-width="4" fill="none" />
-        <path d="M0 10 C48 36, 100 66, 230 90" stroke="var(--gold-light)" stroke-width="2" fill="none" />
-      </svg>
-
-      <svg class="center-divider" viewBox="0 0 500 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="20" y1="14" x2="215" y2="14" stroke="var(--gold-mid)" stroke-width="2" />
-        <line x1="285" y1="14" x2="480" y2="14" stroke="var(--gold-mid)" stroke-width="2" />
-        <polygon points="250,2 260,14 250,26 240,14" fill="var(--gold-light)" stroke="var(--gold-dark)" stroke-width="1.5" />
-        <polygon points="228,8 234,14 228,20 222,14" fill="var(--gold-mid)" />
-        <polygon points="272,8 278,14 272,20 266,14" fill="var(--gold-mid)" />
-        <circle cx="20" cy="14" r="3" fill="var(--gold-light)" />
-        <circle cx="480" cy="14" r="3" fill="var(--gold-light)" />
-      </svg>
-
-      <svg class="corner-right" viewBox="0 0 240 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0 90 L0 10 C45 35, 95 65, 230 90 Z" fill="var(--crimson-dark)" />
-        <path d="M0 24 C45 48, 95 72, 200 90" stroke="var(--gold-mid)" stroke-width="4" fill="none" />
-        <path d="M0 10 C48 36, 100 66, 230 90" stroke="var(--gold-light)" stroke-width="2" fill="none" />
-      </svg>
-    </footer>
-  </div>
-
-  <script>
-    // =========================================================================
-    // ปรับแต่งข้อมูลทุกอย่างของหน้าเว็บได้ที่นี่ (SITE_CONFIG)
-    // =========================================================================
-    const SITE_CONFIG = {
-      title: "ทำเนียบรุ่นพันจ่านักเรียน",
-      subtitle: "ประจำปี ๒๕๗๐",
-      ctaText: "เข้าสู่เว็บไซต์",
-      ctaUrl: "directory.html", // เปลี่ยนเป็นหน้าปลายทางหรือลิงก์จริง เช่น https://...
-
-      // ใส่พาธไฟล์รูปใน GitHub (เช่น "assets/logo.png") หรือวาง URL รูปภาพโดยตรง
-      logoUrl: "",
-      bgMainUrl: "",
-      bgLeftUrl: "",
-      bgRightUrl: "",
-
-      // ความเข้มลายตารางทแยง (0 = ปิด, 0.14 = ค่าเริ่มต้น, 0.5 = เข้มมาก)
-      gridOpacity: 0.14,
-
-      // ฟอนต์หัวข้อหลัก: 'Noto Serif Thai', 'Charm', 'Kanit', หรือ 'Sarabun'
-      fontDisplay: "'Noto Serif Thai', serif",
-
-      // ชุดสีของหน้าเว็บ
-      colors: {
-        titleColor: "#fff6dc",
-        titleStroke: "#7a581c",
-        navyDark: "#092544",
-        navyMid: "#14497d",
-        goldLight: "#f6e08d",
-        goldMid: "#d4af37",
-        goldDark: "#8a661c",
-        crimsonDark: "#5c0f18"
-      },
-
-      // เมนูด้านบนขวา (เพิ่ม/ลบ/แก้ชื่อและลิงก์ได้ตามต้องการ)
-      menuItems: [
-        { label: "หน้าแรก", url: "index.html" },
-        { label: "เกี่ยวกับ", url: "about.html" },
-        { label: "อื่นๆ", url: "more.html" }
-      ]
-    };
-
-    // =========================================================================
-    // ภาพกราฟิกสำรองอัตโนมัติ (แสดงผลเมื่อยังไม่ได้ใส่ลิงก์รูปภาพด้านบน)
-    // =========================================================================
-    const FALLBACK_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="96" fill="#092544" stroke="#d4af37" stroke-width="6"/>
-        <circle cx="100" cy="100" r="76" fill="none" stroke="#f6e08d" stroke-width="2" stroke-dasharray="4 3"/>
-        <path d="M100 42 L100 148 M76 74 L124 74 M68 122 C68 148, 132 148, 132 122" stroke="#f6e08d" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="100" cy="40" r="8" fill="none" stroke="#f6e08d" stroke-width="4"/>
-        <text x="100" y="180" text-anchor="middle" fill="#f6e08d" font-size="13" font-family="sans-serif" font-weight="bold">โรงเรียนพันจ่า</text>
-      </svg>
-    `);
-
-    const FALLBACK_BG_LEFT = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
-        <rect width="800" height="450" fill="#1e2d3b"/>
-        <rect y="0" width="800" height="75" fill="#9b1c24" opacity="0.85"/>
-        <rect y="75" width="800" height="75" fill="#e5e7eb" opacity="0.85"/>
-        <rect y="150" width="800" height="150" fill="#162b56" opacity="0.9"/>
-        <rect y="300" width="800" height="75" fill="#e5e7eb" opacity="0.85"/>
-        <rect y="375" width="800" height="75" fill="#9b1c24" opacity="0.85"/>
-        <circle cx="400" cy="225" r="92" fill="#9b1c24" stroke="#d4af37" stroke-width="4"/>
-      </svg>
-    `);
-
-    const FALLBACK_BG_RIGHT = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
-        <rect width="800" height="450" fill="#233b50"/>
-        <polygon points="180,330 620,330 580,375 210,375" fill="#3b4d5e"/>
-        <rect x="290" y="265" width="160" height="65" fill="#4b5e70"/>
-        <path d="M0 375 Q200 360 400 375 T800 375 L800 450 L0 450 Z" fill="#102538"/>
-      </svg>
-    `);
-
-    const FALLBACK_BG_MAIN = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
-        <rect width="1280" height="720" fill="#4e5d6c"/>
-      </svg>
-    `);
-
-    // นำค่า SITE_CONFIG มาแสดงผลบนหน้าเว็บ
-    (function render() {
-      const root = document.documentElement;
-      const c = SITE_CONFIG.colors;
-
-      root.style.setProperty("--title-color", c.titleColor);
-      root.style.setProperty("--title-stroke", c.titleStroke);
-      root.style.setProperty("--navy-dark", c.navyDark);
-      root.style.setProperty("--navy-mid", c.navyMid);
-      root.style.setProperty("--gold-light", c.goldLight);
-      root.style.setProperty("--gold-mid", c.goldMid);
-      root.style.setProperty("--gold-dark", c.goldDark);
-      root.style.setProperty("--crimson-dark", c.crimsonDark);
-      root.style.setProperty("--grid-opacity", SITE_CONFIG.gridOpacity);
-      root.style.setProperty("--font-display", SITE_CONFIG.fontDisplay);
-
-      document.title = `${SITE_CONFIG.title} ${SITE_CONFIG.subtitle}`.trim();
-      document.getElementById("heroTitle").textContent = SITE_CONFIG.title;
-      document.getElementById("heroSubtitle").textContent = SITE_CONFIG.subtitle;
-
-      const cta = document.getElementById("ctaButton");
-      cta.textContent = SITE_CONFIG.ctaText;
-      cta.href = SITE_CONFIG.ctaUrl || "#";
-
-      document.getElementById("logoImg").src = SITE_CONFIG.logoUrl || FALLBACK_LOGO;
-      document.getElementById("bgMain").style.backgroundImage = `url("${SITE_CONFIG.bgMainUrl || FALLBACK_BG_MAIN}")`;
-      document.getElementById("bgTopLeft").style.backgroundImage = `url("${SITE_CONFIG.bgLeftUrl || FALLBACK_BG_LEFT}")`;
-      document.getElementById("bgTopRight").style.backgroundImage = `url("${SITE_CONFIG.bgRightUrl || FALLBACK_BG_RIGHT}")`;
-
-      const navMenu = document.getElementById("navMenu");
-      SITE_CONFIG.menuItems.forEach((item, idx) => {
-        const a = document.createElement("a");
-        a.className = "nav-link" + (idx === 0 ? " active" : "");
-        a.textContent = item.label;
-        a.href = item.url || "#";
-        navMenu.appendChild(a);
-      });
-    })();
-  </script>
 </body>
 </html>
-
