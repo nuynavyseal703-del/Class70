@@ -109,7 +109,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
 
-        /* ================= ส่วนที่ 2: หน้าปกหลัก (โชว์ปุ่มสีทองและตราสมอต้นฉบับ 100%) ================= */
+        /* ================= ส่วนที่ 2: หน้าปกหลัก ================= */
         .hero-container {
             position: relative;
             width: 100%;
@@ -168,7 +168,21 @@
             background-color: rgba(255, 230, 128, 0.55);
         }
 
-        /* พื้นที่กดโปร่งใส 100% วางทับปุ่มสีทองและตราสมอต้นฉบับในรูป (ไม่ซ้อนทับสี) */
+        /* ป้ายกลมกลืนพื้นสนามหญ้า/คอนกรีต ปิดทับเฉพาะปลายรองเท้า 2 ข้างใต้ปุ่มสีทอง */
+        .shoe-patch {
+            position: absolute;
+            bottom: 8.6%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 16px;
+            background: radial-gradient(ellipse at center, #788276 0%, #7d867a 60%, transparent 100%);
+            border-radius: 50%;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        /* พื้นที่กดโปร่งใส 100% วางทับปุ่มสีทองและตราสมอต้นฉบับในรูป */
         .transparent-enter-area {
             position: absolute;
             bottom: 10.5%;
@@ -187,6 +201,7 @@
             .top-nav-wrapper { top: 4.5%; right: 2%; }
             .top-nav-inner { padding: 10px 55px; gap: 14px; }
             .top-nav-inner a { font-size: 0.85rem; }
+            .shoe-patch { bottom: 9.2%; width: 70px; height: 14px; }
             .transparent-enter-area {
                 bottom: 11%;
                 width: 260px;
@@ -211,7 +226,7 @@
         </div>
     </div>
 
-    <!-- หน้าปกหลัก (โชว์ปุ่มสีทองและตราสมอเรือจากรูปต้นฉบับ 100% ไม่มีรอยซ้อน) -->
+    <!-- หน้าปกหลัก -->
     <div class="hero-container">
         <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
 
@@ -225,6 +240,9 @@
                 <a href="others.html">อื่นๆ</a>
             </nav>
         </div>
+
+        <!-- จุดเกลี่ยสีพื้นสนามปิดปลายรองเท้าใต้ปุ่มทอง -->
+        <div class="shoe-patch"></div>
 
         <!-- พื้นที่กดโปร่งใส วางทับปุ่มสีทองและตราสมอเรือต้นฉบับในรูป -->
         <a href="directory.html" class="transparent-enter-area" title="เข้าสู่เว็บไซต์"></a>
