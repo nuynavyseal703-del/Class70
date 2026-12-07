@@ -125,6 +125,50 @@
             display: block;
         }
 
+        /* แถบเมนูกรอบทองขนาดกะทัดรัด วางปิดตัวหนังสือเดิมมุมขวาบน */
+        .top-nav-wrapper {
+            position: absolute;
+            top: 2.5%;
+            right: 2.5%;
+            z-index: 25;
+            background: linear-gradient(90deg, #aa7c11, #ffe680, #d4af37, #aa7c11);
+            padding: 2.5px;
+            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+        }
+
+        .top-nav-inner {
+            background: linear-gradient(180deg, #1b3d6d 0%, #0a1b33 100%);
+            padding: 8px 34px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            clip-path: polygon(15px 0%, calc(100% - 15px) 0%, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0% 50%);
+        }
+
+        .top-nav-inner a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.98rem; /* ปรับขนาดตัวหนังสือให้เล็กลง สวยพอดี */
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+            transition: color 0.2s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .top-nav-inner a:hover, .top-nav-inner a:active {
+            color: #ffe680;
+            transform: scale(1.05);
+        }
+
+        /* เส้นคั่นสีทองจางๆ ระหว่างเมนู */
+        .nav-divider {
+            width: 1px;
+            height: 14px;
+            background-color: rgba(255, 230, 128, 0.45);
+        }
+
         /* พื้นที่กดลิงก์โปร่งใส ทับปุ่มสีทอง "เข้าสู่เว็บไซต์" ตรงกลางล่าง */
         .hotspot-enter {
             position: absolute;
@@ -139,35 +183,23 @@
             display: block;
         }
 
-        /* พื้นที่กดเมนูมุมขวาบนในรูป (หน้าแรก / เกี่ยวกับ / อื่นๆ) */
-        .hotspot-menu {
-            position: absolute;
-            top: 2%;
-            right: 2%;
-            width: 400px;
-            height: 70px;
-            display: flex;
-            z-index: 20;
-        }
-
-        .hotspot-menu a {
-            flex: 1;
-            height: 100%;
-            cursor: pointer;
-            display: block;
-        }
-
         @media (max-width: 600px) {
+            .top-nav-wrapper {
+                top: 2%;
+                right: 2%;
+                padding: 2px;
+            }
+            .top-nav-inner {
+                padding: 6px 22px;
+                gap: 10px;
+            }
+            .top-nav-inner a {
+                font-size: 0.82rem; /* ย่อขนาดบนมือถือให้กะทัดรัด */
+            }
             .hotspot-enter {
                 bottom: 8%;
                 width: 240px;
                 height: 65px;
-            }
-            .hotspot-menu {
-                top: 1.5%;
-                right: 2%;
-                width: 260px;
-                height: 55px;
             }
         }
     </style>
@@ -192,11 +224,15 @@
     <div class="hero-container">
         <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
 
-        <!-- จุดกดเมนูมุมขวาบน -->
-        <div class="hotspot-menu">
-            <a href="index.html" title="หน้าแรก"></a>
-            <a href="about.html" title="เกี่ยวกับ"></a>
-            <a href="others.html" title="อื่นๆ"></a>
+        <!-- กรอบเมนูมุมขวาบน (ตัวเล็ก กะทัดรัด ขอบทอง) -->
+        <div class="top-nav-wrapper">
+            <nav class="top-nav-inner">
+                <a href="index.html">หน้าแรก</a>
+                <span class="nav-divider"></span>
+                <a href="about.html">เกี่ยวกับ</a>
+                <span class="nav-divider"></span>
+                <a href="others.html">อื่นๆ</a>
+            </nav>
         </div>
 
         <!-- จุดกดทับปุ่มสีทอง "เข้าสู่เว็บไซต์" -->
