@@ -26,10 +26,7 @@
             position: relative;
             width: 100vw;
             height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 18px 25px 48px 25px;
+            overflow: hidden;
         }
 
         /* 1. ภาพพื้นหลังหลัก (รูปแถวทหาร) */
@@ -61,7 +58,7 @@
             pointer-events: none;
         }
 
-        /* 2. แถบด้านบน (ซ้าย: ธงพริ้วไหว, ขวา: เรือรบ) */
+        /* 2. แถบด้านบน (ซ้าย: ธงราชนาวีภาพนิ่ง, ขวา: เรือรบ) */
         .top-banner-split {
             position: absolute;
             top: 0;
@@ -72,70 +69,24 @@
             z-index: 3;
             pointer-events: none;
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
         }
 
-        /* กล่องธงราชนาวีแบบโบกสะบัดด้วย CSS ล้วน */
-        .flag-wrapper {
-            position: relative;
-            width: 50%;
-            height: 100%;
-            overflow: hidden;
-            opacity: 0.88;
-        }
-
-        .flag-img {
-            width: 108%;
-            height: 108%;
-            margin-left: -4%;
-            margin-top: -4%;
-            object-fit: cover;
-            animation: flagSway 4s ease-in-out infinite;
-        }
-
-        /* แสงเงาคลื่นลมวิ่งผ่านผืนธง */
-        .flag-wind {
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 200%;
-            height: 100%;
-            background: linear-gradient(
-                105deg,
-                rgba(255,255,255,0) 20%,
-                rgba(255,255,255,0.22) 35%,
-                rgba(0,0,0,0.25) 50%,
-                rgba(255,255,255,0.18) 65%,
-                rgba(255,255,255,0) 80%
-            );
-            animation: windMove 3.2s linear infinite;
-        }
-
-        @keyframes flagSway {
-            0%, 100% { transform: scale(1.03) skewY(0deg) translateX(0px); }
-            33% { transform: scale(1.06) skewY(-1.2deg) translateX(-6px); }
-            66% { transform: scale(1.04) skewY(1deg) translateX(4px); }
-        }
-
-        @keyframes windMove {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(50%); }
-        }
-
-        .ship-img {
+        .top-banner-split img {
             width: 50%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.82;
+            opacity: 0.85;
         }
 
         /* 3. แถบด้านบน: โลโก้ และ เมนู */
         .navbar {
-            position: relative;
+            position: absolute;
+            top: 18px;
+            left: 25px;
+            right: 25px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            width: 100%;
             z-index: 10;
         }
 
@@ -149,7 +100,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
         }
 
-        /* กรอบเมนูมุมขวาบน ทรง 6 เหลี่ยมขอบทอง 2 ชั้น (CSS ล้วน) */
+        /* กรอบเมนูมุมขวาบน ทรง 6 เหลี่ยมขอบทอง */
         .nav-outer {
             background: linear-gradient(90deg, #aa7c11, #ffe066, #aa7c11);
             padding: 3px;
@@ -180,11 +131,13 @@
 
         /* 4. ข้อความหลักตรงกลาง (พาดทับแถวหน้าสุดพอดี) */
         .center-content {
-            position: relative;
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             width: 100%;
             text-align: center;
             z-index: 10;
-            margin-top: 65px;
         }
 
         .main-title {
@@ -201,12 +154,15 @@
                 0px 0px 22px rgba(184, 134, 11, 0.75);
         }
 
-        /* 5. ปุ่มเข้าสู่เว็บไซต์ด้านล่าง ทรง 6 เหลี่ยมขอบทอง 2 ชั้น (CSS ล้วน) */
+        /* 5. ปุ่มเข้าสู่เว็บไซต์ด้านล่าง ลอยเด่นเหนือขอบล่างแน่นอน */
         .bottom-action {
-            position: relative;
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
             text-align: center;
             z-index: 10;
-            margin-bottom: 12px;
         }
 
         .btn-outer {
@@ -254,16 +210,16 @@
         }
 
         @media (max-width: 768px) {
-            .hero-container { padding: 15px 12px 42px 12px; }
+            .navbar { top: 15px; left: 12px; right: 12px; }
             .top-banner-split { height: 32%; }
             .logo-box img { width: 75px; height: 75px; }
             .nav-inner { padding: 7px 24px; gap: 14px; }
             .nav-inner a { font-size: 0.95rem; }
-            .center-content { margin-top: 40px; }
             .main-title { 
                 font-size: 7.4vw;
                 -webkit-text-stroke: 1.8px #9c7216; 
             }
+            .bottom-action { bottom: 38px; }
             .enter-btn { padding: 10px 46px; font-size: 1.15rem; }
         }
     </style>
@@ -276,13 +232,10 @@
         <img src="รูปแถวทหาร.jpeg" alt="ภาพรวมทหารยืนแถว" class="bg-soldiers">
         <div class="soldiers-tint"></div>
 
-        <!-- 2. แถบภาพซ้อนด้านบน (ธงราชนาวีพริ้วไหว + เรือรบ) -->
+        <!-- 2. แถบภาพซ้อนด้านบน (ธงราชนาวีภาพนิ่ง + เรือรบ) -->
         <div class="top-banner-split">
-            <div class="flag-wrapper">
-                <img src="รูปธงราชนาวี.jpeg" alt="ธงราชนาวี" class="flag-img">
-                <div class="flag-wind"></div>
-            </div>
-            <img src="รูปเรือรบ.jpeg" alt="เรือรบ" class="ship-img">
+            <img src="รูปธงราชนาวี.jpeg" alt="ธงราชนาวี">
+            <img src="รูปเรือรบ.jpeg" alt="เรือรบ">
         </div>
 
         <!-- 3. โลโก้ซ้ายบน และ เมนูป้ายขอบทองขวาบน -->
@@ -311,3 +264,14 @@
         <!-- 5. ปุ่มเข้าสู่เว็บไซต์ด้านล่าง -->
         <footer class="bottom-action">
             <div class="btn-outer">
+                <a href="directory.html" class="enter-btn">เข้าสู่เว็บไซต์</a>
+            </div>
+        </footer>
+
+        <!-- 6. แถบขอบทองด้านล่าง -->
+        <div class="bottom-bar"></div>
+
+    </div>
+
+</body>
+</html>
