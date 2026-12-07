@@ -32,7 +32,7 @@
             padding: 18px 25px 45px 25px;
         }
 
-        /* 1. ภาพพื้นหลังหลัก (ปรับตำแหน่งภาพให้แถวหน้าสุดอยู่ตรงตำแหน่งตัวหนังสือพอดี) */
+        /* 1. ภาพพื้นหลังหลัก (รูปแถวทหาร) */
         .bg-soldiers {
             position: absolute;
             top: 0;
@@ -61,7 +61,7 @@
             pointer-events: none;
         }
 
-        /* 2. ภาพแถบด้านบน (ธงราชนาวีซ้าย + เรือรบขวา ตัดแบ่งตรงชัดเจน) */
+        /* 2. ภาพแถบด้านบน (ซ้าย: ธงพริ้วไหว, ขวา: เรือรบ) */
         .top-banner-split {
             position: absolute;
             top: 0;
@@ -72,9 +72,61 @@
             z-index: 3;
             pointer-events: none;
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
         }
 
-        .top-banner-split img {
+        /* กล่องธงราชนาวีแบบเคลื่อนไหวพริ้วไสว */
+        .waving-flag-box {
+            position: relative;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            overflow: hidden;
+            opacity: 0.85;
+            background-color: #1a2a40;
+        }
+
+        .flag-slice {
+            height: 108%;
+            margin-top: -2%;
+            background-image: url('รูปธงราชนาวี.jpeg');
+            background-repeat: no-repeat;
+            animation: flagWave 2.8s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* แสงเงาคลื่นลมวิ่งผ่านผืนธง */
+        .flag-shimmer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.22) 15%,
+                rgba(0,0,0,0.25) 30%,
+                rgba(255,255,255,0.18) 45%,
+                rgba(0,0,0,0.2) 60%,
+                rgba(255,255,255,0) 75%
+            );
+            animation: windShadow 3.5s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes flagWave {
+            0%, 100% { transform: translateY(-4px) scaleY(1.02); }
+            50% { transform: translateY(4px) scaleY(0.98); }
+        }
+
+        @keyframes windShadow {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* ภาพเรือรบฝั่งขวา */
+        .ship-img {
             width: 50%;
             height: 100%;
             object-fit: cover;
@@ -139,7 +191,7 @@
             color: #ffd700;
         }
 
-        /* ข้อความหลักตรงกลาง ขยับลงมาให้บรรทัด "ประจำปี ๒๕๗๐" พาดทับหน้าแถวหน้าสุดพอดี */
+        /* ข้อความหลักตรงกลาง */
         .center-content {
             position: relative;
             width: 100%;
@@ -236,10 +288,12 @@
         <img src="รูปแถวทหาร.jpeg" alt="ภาพรวมทหารยืนแถว" class="bg-soldiers">
         <div class="soldiers-tint"></div>
 
-        <!-- 2. แถบภาพซ้อนด้านบน -->
+        <!-- 2. แถบภาพซ้อนด้านบน (ธงราชนาวีโบกสะบัด + เรือรบ) -->
         <div class="top-banner-split">
-            <img src="รูปธงราชนาวี.jpeg" alt="ธงราชนาวี">
-            <img src="รูปเรือรบ.jpeg" alt="เรือรบ">
+            <div class="waving-flag-box" id="flagContainer">
+                <div class="flag-shimmer"></div>
+            </div>
+            <img src="รูปเรือรบ.jpeg" alt="เรือรบ" class="ship-img">
         </div>
 
         <!-- 3. โลโก้ซ้ายบน และ เมนูป้ายขอบทองขวาบน -->
@@ -264,36 +318,3 @@
                     <polygon points="22,2 298,2 318,30 298,58 22,58 2,30" fill="url(#navyGrad1)" stroke="url(#goldGrad1)" stroke-width="3"/>
                     <polygon points="25,6 295,6 312,30 295,54 25,54 8,30" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.8"/>
                     <polygon points="10,30 16,25 22,30 16,35" fill="#ffd700"/>
-                    <polygon points="298,30 304,25 310,30 304,35" fill="#ffd700"/>
-                </svg>
-                <nav class="nav-links">
-                    <a href="#home">หน้าแรก</a>
-                    <a href="#about">เกี่ยวกับ</a>
-                    <a href="#others">อื่นๆ</a>
-                </nav>
-            </div>
-        </header>
-
-        <!-- ข้อความหลักตรงกลาง -->
-        <main class="center-content">
-            <h1 class="main-title">
-                ทำเนียบรุ่นพันจ่านักเรียน<br>
-                ประจำปี ๒๕๗๐
-            </h1>
-        </main>
-
-        <!-- ปุ่มเข้าสู่เว็บไซต์ด้านล่าง -->
-        <footer class="bottom-action">
-            <a href="directory.html" class="thai-badge-btn">
-                <svg viewBox="0 0 340 70" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="navyGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#25528f"/>
-                            <stop offset="100%" stop-color="#0c1f3a"/>
-                        </linearGradient>
-                        <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#aa7c11"/>
-                            <stop offset="50%" stop-color="#ffea85"/>
-                            <stop offset="100%" stop-color="#aa7c11"/>
-                        </linearGradient>
-                    </defs>
