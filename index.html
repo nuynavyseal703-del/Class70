@@ -29,14 +29,14 @@
       font-family: var(--font-ui);
       background-color: #1c2836;
       color: #ffffff;
-      min-height: 100vh;
+      min-height: 100dvh;
       overflow-x: hidden;
     }
 
     .hero-wrapper {
       position: relative;
       width: 100%;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -44,15 +44,17 @@
       background: #22303f;
     }
 
+    /* พื้นหลังหลัก (รูปหมู่) */
     .bg-main {
       position: absolute;
       inset: 0;
       background-size: cover;
-      background-position: center bottom;
+      background-position: center center;
       background-repeat: no-repeat;
       z-index: 1;
     }
 
+    /* พื้นหลังด้านบน (ซ้าย: ธง / ขวา: เรือรบ) */
     .bg-top-collage {
       position: absolute;
       top: 0;
@@ -72,7 +74,7 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 0.78;
+      opacity: 0.72;
     }
 
     .bg-grid-overlay {
@@ -91,7 +93,7 @@
       inset: 0;
       z-index: 4;
       pointer-events: none;
-      background: linear-gradient(to bottom, rgba(10, 22, 36, 0.28) 0%, rgba(10, 22, 36, 0.05) 38%, rgba(10, 22, 36, 0.35) 100%);
+      background: linear-gradient(to bottom, rgba(10, 22, 36, 0.25) 0%, rgba(10, 22, 36, 0.05) 40%, rgba(10, 22, 36, 0.35) 100%);
     }
 
     .top-header {
@@ -100,13 +102,13 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      padding: 18px 28px;
+      padding: 16px 28px;
       gap: 16px;
     }
 
     .logo-container {
-      width: clamp(72px, 9vw, 112px);
-      height: clamp(72px, 9vw, 112px);
+      width: clamp(72px, 9vw, 110px);
+      height: clamp(72px, 9vw, 110px);
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold-mid), var(--gold-dark));
@@ -167,7 +169,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 0 40px;
+      padding: 16px 0 28px;
     }
 
     .title-band {
@@ -175,7 +177,7 @@
       background: var(--band-bg);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
-      padding: clamp(22px, 4vw, 42px) 20px;
+      padding: clamp(20px, 3.6vw, 38px) 20px;
       text-align: center;
       border-top: 1px solid rgba(255, 255, 255, 0.25);
       border-bottom: 1px solid rgba(255, 255, 255, 0.25);
@@ -184,7 +186,7 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.1rem, 5.2vw, 4.4rem);
+      font-size: clamp(2rem, 5vw, 4.2rem);
       font-weight: 900;
       line-height: 1.25;
       color: var(--title-color);
@@ -199,7 +201,7 @@
 
     .hero-subtitle {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 4.6vw, 3.9rem);
+      font-size: clamp(1.8rem, 4.4vw, 3.7rem);
       font-weight: 800;
       line-height: 1.25;
       color: var(--title-color);
@@ -212,7 +214,7 @@
     }
 
     .cta-container {
-      margin-top: clamp(28px, 4vw, 44px);
+      margin-top: clamp(22px, 3.5vw, 38px);
     }
 
     .cta-outer {
@@ -248,7 +250,7 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      height: 70px;
+      height: 64px;
       pointer-events: none;
       display: flex;
       align-items: flex-end;
@@ -268,7 +270,7 @@
 
     .center-divider {
       width: min(520px, 60vw);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     @media (max-width: 640px) {
@@ -342,11 +344,11 @@
       ctaText: "เข้าสู่เว็บไซต์",
       ctaUrl: "directory.html",
 
-      // ใส่ชื่อไฟล์รูปของคุณให้แล้ว (สลับชื่อได้ตามรูปจริง)
-      logoUrl: "",
-      bgMainUrl: "IMG_2555.jpeg",
-      bgLeftUrl: "IMG_2554.jpeg",
-      bgRightUrl: "IMG_2246.jpeg",
+      // จัดวางชื่อไฟล์รูปให้ตรงตำแหน่งแล้ว
+      logoUrl: "IMG_2555.jpeg",    // โลโก้มุมซ้ายบน
+      bgMainUrl: "IMG_2554.jpeg",  // รูปหมู่พื้นหลังหลัก
+      bgLeftUrl: "IMG_2246.jpeg",  // รูปธงราชนาวีด้านซ้ายบน
+      bgRightUrl: "",              // ถ้ามีรูปเรือรบ ให้อัปโหลดแล้วใส่ชื่อไฟล์ตรงนี้ครับ
 
       gridOpacity: 0.14,
       fontDisplay: "'Noto Serif Thai', serif",
@@ -366,16 +368,6 @@
         { label: "อื่นๆ", url: "more.html" }
       ]
     };
-
-    const FALLBACK_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="96" fill="#092544" stroke="#d4af37" stroke-width="6"/>
-        <circle cx="100" cy="100" r="76" fill="none" stroke="#f6e08d" stroke-width="2" stroke-dasharray="4 3"/>
-        <path d="M100 42 L100 148 M76 74 L124 74 M68 122 C68 148, 132 148, 132 122" stroke="#f6e08d" stroke-width="7" stroke-linecap="round" fill="none"/>
-        <circle cx="100" cy="40" r="8" fill="none" stroke="#f6e08d" stroke-width="4"/>
-        <text x="100" y="180" text-anchor="middle" fill="#f6e08d" font-size="13" font-family="sans-serif" font-weight="bold">โรงเรียนพันจ่า</text>
-      </svg>
-    `);
 
     (function render() {
       const root = document.documentElement;
@@ -400,7 +392,7 @@
       cta.textContent = SITE_CONFIG.ctaText;
       cta.href = SITE_CONFIG.ctaUrl || "#";
 
-      document.getElementById("logoImg").src = SITE_CONFIG.logoUrl || FALLBACK_LOGO;
+      if (SITE_CONFIG.logoUrl) document.getElementById("logoImg").src = SITE_CONFIG.logoUrl;
       if (SITE_CONFIG.bgMainUrl) document.getElementById("bgMain").style.backgroundImage = `url("${SITE_CONFIG.bgMainUrl}")`;
       if (SITE_CONFIG.bgLeftUrl) document.getElementById("bgTopLeft").style.backgroundImage = `url("${SITE_CONFIG.bgLeftUrl}")`;
       if (SITE_CONFIG.bgRightUrl) document.getElementById("bgTopRight").style.backgroundImage = `url("${SITE_CONFIG.bgRightUrl}")`;
