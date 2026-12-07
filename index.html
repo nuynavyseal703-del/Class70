@@ -29,7 +29,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 18px 25px 45px 25px;
+            padding: 18px 25px 48px 25px;
         }
 
         /* 1. ภาพพื้นหลังหลัก (รูปแถวทหาร) */
@@ -44,7 +44,7 @@
             z-index: 1;
         }
 
-        /* เลเยอร์แสงนวลบางๆ ทับภาพทหาร */
+        /* เลเยอร์แสงนวลบางๆ ทับภาพทหาร ให้ตัวหนังสือเด่น */
         .soldiers-tint {
             position: absolute;
             top: 0;
@@ -53,9 +53,9 @@
             height: 100%;
             background: linear-gradient(
                 180deg, 
-                rgba(255, 255, 255, 0.25) 0%, 
-                rgba(255, 255, 255, 0.35) 55%, 
-                rgba(30, 45, 65, 0.3) 100%
+                rgba(255, 255, 255, 0.22) 0%, 
+                rgba(255, 255, 255, 0.32) 55%, 
+                rgba(25, 40, 60, 0.35) 100%
             );
             z-index: 2;
             pointer-events: none;
@@ -75,8 +75,8 @@
             overflow: hidden;
         }
 
-        /* กล่องธงราชนาวีแบบพริ้วไหว */
-        .waving-flag-box {
+        /* กล่องธงราชนาวีแบบโบกสะบัดด้วย CSS ล้วน */
+        .flag-wrapper {
             position: relative;
             width: 50%;
             height: 100%;
@@ -84,55 +84,44 @@
             opacity: 0.88;
         }
 
-        .flag-slice {
-            position: absolute;
-            top: -3%;
-            height: 106%;
-            overflow: hidden;
-            animation: flagWave 2.8s ease-in-out infinite;
-            will-change: transform;
-        }
-
-        .flag-slice img {
-            position: absolute;
-            top: 0;
-            height: 100%;
+        .flag-img {
+            width: 108%;
+            height: 108%;
+            margin-left: -4%;
+            margin-top: -4%;
             object-fit: cover;
-            max-width: none;
+            animation: flagSway 4s ease-in-out infinite;
         }
 
         /* แสงเงาคลื่นลมวิ่งผ่านผืนธง */
-        .flag-shimmer {
+        .flag-wind {
             position: absolute;
             top: 0;
-            left: 0;
+            left: -100%;
             width: 200%;
             height: 100%;
             background: linear-gradient(
-                90deg,
-                rgba(255,255,255,0) 0%,
-                rgba(255,255,255,0.22) 15%,
-                rgba(0,0,0,0.25) 30%,
-                rgba(255,255,255,0.18) 45%,
-                rgba(0,0,0,0.2) 60%,
-                rgba(255,255,255,0) 75%
+                105deg,
+                rgba(255,255,255,0) 20%,
+                rgba(255,255,255,0.22) 35%,
+                rgba(0,0,0,0.25) 50%,
+                rgba(255,255,255,0.18) 65%,
+                rgba(255,255,255,0) 80%
             );
-            animation: windShadow 3.5s linear infinite;
-            pointer-events: none;
-            z-index: 5;
+            animation: windMove 3.2s linear infinite;
         }
 
-        @keyframes flagWave {
-            0%, 100% { transform: translateY(-4px) scaleY(1.02); }
-            50% { transform: translateY(4px) scaleY(0.98); }
+        @keyframes flagSway {
+            0%, 100% { transform: scale(1.03) skewY(0deg) translateX(0px); }
+            33% { transform: scale(1.06) skewY(-1.2deg) translateX(-6px); }
+            66% { transform: scale(1.04) skewY(1deg) translateX(4px); }
         }
 
-        @keyframes windShadow {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0%); }
+        @keyframes windMove {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
         }
 
-        /* ภาพเรือรบฝั่งขวา */
         .ship-img {
             width: 50%;
             height: 100%;
@@ -140,7 +129,7 @@
             opacity: 0.82;
         }
 
-        /* แถบด้านบน: โลโก้ และ เมนู */
+        /* 3. แถบด้านบน: โลโก้ และ เมนู */
         .navbar {
             position: relative;
             display: flex;
@@ -150,7 +139,6 @@
             z-index: 10;
         }
 
-        /* โลโก้มุมซ้ายบน */
         .logo-box img {
             width: 115px;
             height: 115px;
@@ -161,31 +149,23 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
         }
 
-        /* ป้ายเมนูมุมขวาบน */
-        .thai-badge-nav {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 9px 40px;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+        /* กรอบเมนูมุมขวาบน ทรง 6 เหลี่ยมขอบทอง 2 ชั้น (CSS ล้วน) */
+        .nav-outer {
+            background: linear-gradient(90deg, #aa7c11, #ffe066, #aa7c11);
+            padding: 3px;
+            clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0% 50%);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
         }
 
-        .thai-badge-nav svg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        .nav-links {
+        .nav-inner {
+            background: linear-gradient(180deg, #224b82 0%, #0d2240 100%);
+            padding: 9px 38px;
             display: flex;
             gap: 24px;
+            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
         }
 
-        .nav-links a {
+        .nav-inner a {
             color: #ffffff;
             text-decoration: none;
             font-size: 1.15rem;
@@ -194,11 +174,11 @@
             transition: color 0.2s ease;
         }
 
-        .nav-links a:hover {
+        .nav-inner a:hover {
             color: #ffd700;
         }
 
-        /* ข้อความหลักตรงกลาง */
+        /* 4. ข้อความหลักตรงกลาง (พาดทับแถวหน้าสุดพอดี) */
         .center-content {
             position: relative;
             width: 100%;
@@ -217,11 +197,11 @@
             -webkit-text-stroke: 3px #9c7216;
             paint-order: stroke fill;
             text-shadow: 
-                0px 4px 8px rgba(0, 0, 0, 0.8),
-                0px 0px 22px rgba(184, 134, 11, 0.7);
+                0px 4px 8px rgba(0, 0, 0, 0.85),
+                0px 0px 22px rgba(184, 134, 11, 0.75);
         }
 
-        /* ปุ่มเข้าสู่เว็บไซต์ด้านล่าง */
+        /* 5. ปุ่มเข้าสู่เว็บไซต์ด้านล่าง ทรง 6 เหลี่ยมขอบทอง 2 ชั้น (CSS ล้วน) */
         .bottom-action {
             position: relative;
             text-align: center;
@@ -229,61 +209,62 @@
             margin-bottom: 12px;
         }
 
-        .thai-badge-btn {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 13px 68px;
+        .btn-outer {
+            display: inline-block;
+            background: linear-gradient(90deg, #aa7c11, #ffea85, #aa7c11);
+            padding: 3.5px;
+            clip-path: polygon(24px 0%, calc(100% - 24px) 0%, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0% 50%);
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn-outer:hover {
+            transform: translateY(-3px) scale(1.03);
+            filter: drop-shadow(0 8px 18px rgba(212, 175, 55, 0.85));
+        }
+
+        .enter-btn {
+            display: inline-block;
+            background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
             color: #ffffff;
             font-size: 1.45rem;
             font-weight: 700;
             text-decoration: none;
+            padding: 12px 68px;
+            clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0% 50%);
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
-            transition: transform 0.25s ease, filter 0.25s ease;
+            transition: color 0.25s ease;
         }
 
-        .thai-badge-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            filter: drop-shadow(0 8px 18px rgba(212, 175, 55, 0.8));
+        .enter-btn:hover {
             color: #ffe680;
         }
 
-        .thai-badge-btn svg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        /* แถบตกแต่งโค้งสีน้ำเงิน-ทอง ด้านล่าง */
-        .bottom-ribbon {
+        /* แถบตกแต่งสีน้ำเงินขอบทองด้านล่าง */
+        .bottom-bar {
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 85px;
+            height: 14px;
+            background: linear-gradient(90deg, #0d2240 0%, #1b4278 50%, #0d2240 100%);
+            border-top: 3px solid #d4af37;
             z-index: 5;
             pointer-events: none;
         }
 
         @media (max-width: 768px) {
-            .hero-container { padding: 15px 12px 40px 12px; }
+            .hero-container { padding: 15px 12px 42px 12px; }
             .top-banner-split { height: 32%; }
             .logo-box img { width: 75px; height: 75px; }
-            .thai-badge-nav { padding: 7px 24px; }
-            .nav-links { gap: 14px; }
-            .nav-links a { font-size: 0.95rem; }
+            .nav-inner { padding: 7px 24px; gap: 14px; }
+            .nav-inner a { font-size: 0.95rem; }
             .center-content { margin-top: 40px; }
             .main-title { 
                 font-size: 7.4vw;
                 -webkit-text-stroke: 1.8px #9c7216; 
             }
-            .thai-badge-btn { padding: 10px 46px; font-size: 1.15rem; }
-            .bottom-ribbon { height: 55px; }
+            .enter-btn { padding: 10px 46px; font-size: 1.15rem; }
         }
     </style>
 </head>
@@ -295,10 +276,11 @@
         <img src="รูปแถวทหาร.jpeg" alt="ภาพรวมทหารยืนแถว" class="bg-soldiers">
         <div class="soldiers-tint"></div>
 
-        <!-- 2. แถบภาพซ้อนด้านบน (ธงราชนาวีโบกสะบัด + เรือรบ) -->
+        <!-- 2. แถบภาพซ้อนด้านบน (ธงราชนาวีพริ้วไหว + เรือรบ) -->
         <div class="top-banner-split">
-            <div class="waving-flag-box" id="flagContainer">
-                <div class="flag-shimmer"></div>
+            <div class="flag-wrapper">
+                <img src="รูปธงราชนาวี.jpeg" alt="ธงราชนาวี" class="flag-img">
+                <div class="flag-wind"></div>
             </div>
             <img src="รูปเรือรบ.jpeg" alt="เรือรบ" class="ship-img">
         </div>
@@ -309,18 +291,23 @@
                 <img src="โลโกตราโรงเรียน.jpeg" alt="ตราโรงเรียนพันจ่า">
             </div>
             
-            <div class="thai-badge-nav">
-                <svg viewBox="0 0 320 60" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="navyGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#224b82"/>
-                            <stop offset="100%" stop-color="#0d2240"/>
-                        </linearGradient>
-                        <linearGradient id="goldGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#b8860b"/>
-                            <stop offset="50%" stop-color="#ffe066"/>
-                            <stop offset="100%" stop-color="#b8860b"/>
-                        </linearGradient>
-                    </defs>
-                    <polygon points="22,2 298,2 318,30 298,58 22,58 2,30" fill="url(#navyGrad1)" stroke="url(#goldGrad1)" stroke-width="3"/>
-                    <polygon points="25,6 295,6 312,30 295,54 25,54 8,30" fill="none" stroke="#ffd700" stroke-width="1" opacity="0.8"/>
+            <div class="nav-outer">
+                <nav class="nav-inner">
+                    <a href="#home">หน้าแรก</a>
+                    <a href="#about">เกี่ยวกับ</a>
+                    <a href="#others">อื่นๆ</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 4. ข้อความหลักตรงกลาง -->
+        <main class="center-content">
+            <h1 class="main-title">
+                ทำเนียบรุ่นพันจ่านักเรียน<br>
+                ประจำปี ๒๕๗๐
+            </h1>
+        </main>
+
+        <!-- 5. ปุ่มเข้าสู่เว็บไซต์ด้านล่าง -->
+        <footer class="bottom-action">
+            <div class="btn-outer">
