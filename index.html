@@ -109,7 +109,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
 
-        /* ================= ส่วนที่ 2: หน้าปกหลัก ================= */
+        /* ================= ส่วนที่ 2: หน้าปกหลัก (ไม่มีรอยปะ สะอาดเนียน 100%) ================= */
         .hero-container {
             position: relative;
             width: 100%;
@@ -168,20 +168,6 @@
             background-color: rgba(255, 230, 128, 0.55);
         }
 
-        /* ตัวเกลี่ยสีพื้นสนาม ปรับตำแหน่งชิดขอบล่างปุ่มสีทองเพื่อปิดปลายรองเท้าทั้ง 2 ข้าง */
-        .shoe-patch {
-            position: absolute;
-            bottom: 9.8%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 110px;
-            height: 22px;
-            background: radial-gradient(ellipse at center, #788276 35%, #7d867a 70%, transparent 100%);
-            border-radius: 50%;
-            z-index: 20;
-            pointer-events: none;
-        }
-
         /* พื้นที่กดโปร่งใส 100% วางทับปุ่มสีทองและตราสมอต้นฉบับในรูป */
         .transparent-enter-area {
             position: absolute;
@@ -201,7 +187,6 @@
             .top-nav-wrapper { top: 4.5%; right: 2%; }
             .top-nav-inner { padding: 10px 55px; gap: 14px; }
             .top-nav-inner a { font-size: 0.85rem; }
-            .shoe-patch { bottom: 10.2%; width: 85px; height: 18px; }
             .transparent-enter-area {
                 bottom: 11%;
                 width: 260px;
@@ -240,9 +225,6 @@
                 <a href="others.html">อื่นๆ</a>
             </nav>
         </div>
-
-        <!-- จุดเกลี่ยสีพื้นสนามปิดปลายรองเท้าใต้ปุ่มทอง -->
-        <div class="shoe-patch"></div>
 
         <!-- พื้นที่กดโปร่งใส วางทับปุ่มสีทองและตราสมอเรือต้นฉบับในรูป -->
         <a href="directory.html" class="transparent-enter-area" title="เข้าสู่เว็บไซต์"></a>
