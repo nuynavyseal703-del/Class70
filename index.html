@@ -125,42 +125,31 @@
             display: block;
         }
 
-        /* แถบไล่เฉดด้านบน เพื่อปิดทับตัวหนังสือเก่าในรูปให้เนียนสนิททุกขนาดจอ */
-        .top-header-mask {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 15%;
-            background: linear-gradient(180deg, rgba(8, 21, 38, 0.96) 0%, rgba(8, 21, 38, 0.82) 60%, rgba(8, 21, 38, 0) 100%);
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            padding: 0 3.5%;
-            z-index: 20;
-        }
-
-        /* กรอบเมนูขอบทองตัวเล็ก กะทัดรัด */
+        /* กรอบเมนูมุมขวาบน (ขยายความกว้างปิดทับคำว่า หน้าแรก เดิมในรูปจนมิด) */
         .top-nav-wrapper {
+            position: absolute;
+            top: 4.8%;
+            right: 2.5%;
+            z-index: 25;
             background: linear-gradient(90deg, #aa7c11, #ffe680, #d4af37, #aa7c11);
             padding: 2.5px;
-            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
             filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
         }
 
         .top-nav-inner {
             background: linear-gradient(180deg, #1b3d6d 0%, #09172b 100%);
-            padding: 9px 36px;
+            padding: 12px 76px; /* ปิดทับตัวหนังสือเก่ามุมขวาบนจนมิด 100% */
             display: flex;
             align-items: center;
-            gap: 18px;
-            clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
+            gap: 26px;
+            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
         }
 
         .top-nav-inner a {
             color: #ffffff;
             text-decoration: none;
-            font-size: 0.98rem;
+            font-size: 1rem;
             font-weight: 700;
             letter-spacing: 0.4px;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
@@ -179,24 +168,13 @@
             background-color: rgba(255, 230, 128, 0.55);
         }
 
-        /* แถบฐานไล่เฉดด้านล่าง ปิดทับปุ่มเดิมและปลายรองเท้าทหารจนมิด 100% */
-        .bottom-footer-mask {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 22%;
-            background: linear-gradient(0deg, rgba(8, 21, 38, 0.98) 0%, rgba(8, 21, 38, 0.92) 55%, rgba(8, 21, 38, 0) 100%);
-            border-bottom: 5px solid #d4af37;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding-top: 10px;
-            z-index: 20;
-        }
-
-        /* ปุ่มเข้าสู่เว็บไซต์ทรงหกเหลี่ยมขอบทอง */
+        /* ปุ่มเข้าสู่เว็บไซต์ ขยับขึ้นไปวางทับปิดปุ่มสีทองเดิมในรูปพอดีเป๊ะ */
         .bottom-enter-wrapper {
+            position: absolute;
+            bottom: 11.2%; /* วางทับตำแหน่งปุ่มสีทองเดิมในรูปพอดี ไม่เหลือปุ่มซ้อน 2 อัน */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 25;
             background: linear-gradient(90deg, #aa7c11, #ffe680, #d4af37, #aa7c11);
             padding: 3.5px;
             clip-path: polygon(24px 0%, calc(100% - 24px) 0%, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0% 50%);
@@ -205,7 +183,7 @@
         }
 
         .bottom-enter-wrapper:hover, .bottom-enter-wrapper:active {
-            transform: scale(1.04);
+            transform: translateX(-50%) scale(1.04);
             filter: drop-shadow(0 8px 22px rgba(212, 175, 55, 0.85));
         }
 
@@ -216,7 +194,7 @@
             text-decoration: none;
             font-size: 1.35rem;
             font-weight: 800;
-            padding: 13px 68px;
+            padding: 15px 86px; /* ปิดทับปุ่มสีทองเดิมในรูปจนมิดสนิท */
             clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0% 50%);
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
             white-space: nowrap;
@@ -227,11 +205,11 @@
         }
 
         @media (max-width: 600px) {
-            .top-header-mask { height: 13%; justify-content: center; }
-            .top-nav-inner { padding: 7px 24px; gap: 12px; }
+            .top-nav-wrapper { top: 4.5%; right: 2%; }
+            .top-nav-inner { padding: 9px 36px; gap: 14px; }
             .top-nav-inner a { font-size: 0.85rem; }
-            .bottom-footer-mask { height: 21%; }
-            .bottom-enter-btn { font-size: 1.1rem; padding: 11px 48px; }
+            .bottom-enter-wrapper { bottom: 11.5%; }
+            .bottom-enter-btn { font-size: 1.1rem; padding: 12px 58px; }
         }
     </style>
 </head>
@@ -255,25 +233,21 @@
     <div class="hero-container">
         <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
 
-        <!-- แถบด้านบน + กรอบเมนูขอบทองตัวเล็ก -->
-        <header class="top-header-mask">
-            <div class="top-nav-wrapper">
-                <nav class="top-nav-inner">
-                    <a href="index.html">หน้าแรก</a>
-                    <span class="nav-divider"></span>
-                    <a href="about.html">เกี่ยวกับ</a>
-                    <span class="nav-divider"></span>
-                    <a href="others.html">อื่นๆ</a>
-                </nav>
-            </div>
-        </header>
+        <!-- กรอบเมนูมุมขวาบน -->
+        <div class="top-nav-wrapper">
+            <nav class="top-nav-inner">
+                <a href="index.html">หน้าแรก</a>
+                <span class="nav-divider"></span>
+                <a href="about.html">เกี่ยวกับ</a>
+                <span class="nav-divider"></span>
+                <a href="others.html">อื่นๆ</a>
+            </nav>
+        </div>
 
-        <!-- แถบฐานด้านล่าง ปิดทับรองเท้าและปุ่มเดิมจนมิด + ปุ่มเข้าสู่เว็บไซต์ใหม่ -->
-        <footer class="bottom-footer-mask">
-            <div class="bottom-enter-wrapper">
-                <a href="directory.html" class="bottom-enter-btn">เข้าสู่เว็บไซต์</a>
-            </div>
-        </footer>
+        <!-- ปุ่มเข้าสู่เว็บไซต์ (วางทับปิดปุ่มเดิมพอดีเป๊ะ) -->
+        <div class="bottom-enter-wrapper">
+            <a href="directory.html" class="bottom-enter-btn">เข้าสู่เว็บไซต์</a>
+        </div>
     </div>
 
     <script>
