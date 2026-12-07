@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำเนียบรุ่น - พันจ่านักเรียน ประจำปี ๒๕๗๐</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Sarabun', sans-serif; background-color: #0b192c; color: #ffffff; }
+        
+        /* แถบเมนูด้านบน */
+        .topbar {
+            background: linear-gradient(180deg, #16335b 0%, #09172b 100%);
+            border-bottom: 3px solid #d4af37;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .topbar h1 { font-size: 1.3rem; color: #ffe680; }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a {
+            color: #ffffff; text-decoration: none; font-weight: 700;
+            padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(212,175,55,0.5);
+        }
+        .nav-links a:hover, .nav-links a.active { background: #d4af37; color: #0b192c; }
+
+        /* พื้นที่เนื้อหาทำเนียบรุ่น */
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .section-title { text-align: center; font-size: 1.8rem; color: #ffe680; margin-bottom: 25px; }
+        
+        /* การ์ดสมาชิกตัวอย่าง */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: linear-gradient(180deg, #102542 0%, #071324 100%);
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+        }
+        .avatar-placeholder {
+            width: 120px; height: 150px; margin: 0 auto 12px auto;
+            background: #1b3d6d; border: 2px solid #ffe680; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; color: #ffe680; font-size: 0.9rem;
+        }
+        .member-name { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+        .member-branch { font-size: 0.95rem; color: #ffe680; }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <h1>ทำเนียบรุ่นพันจ่านักเรียน ๒๕๗๐</h1>
+        <nav class="nav-links">
+            <a href="index.html">หน้าแรก</a>
+            <a href="directory.html" class="active">ทำเนียบรุ่น</a>
+            <a href="about.html">เกี่ยวกับ</a>
+            <a href="others.html">อื่นๆ</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">รายชื่อสมาชิกในรุ่น</h2>
+        <div class="grid">
+            <!-- ตัวอย่างการ์ดที่ 1 -->
+            <div class="card">
+                <div class="avatar-placeholder">รูปถ่ายสมาชิก</div>
+                <div class="member-name">พ.จ.อ. ตัวอย่าง นามสกุล</div>
+                <div class="member-branch">พรรคนาวิน เหล่าสามัญ</div>
+            </div>
+            <!-- ตัวอย่างการ์ดที่ 2 -->
+            <div class="card">
+                <div class="avatar-placeholder">รูปถ่ายสมาชิก</div>
+                <div class="member-name">พ.จ.อ. ตัวอย่าง ที่สอง</div>
+                <div class="member-branch">พรรคกลิน เหล่าเครื่องกล</div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
