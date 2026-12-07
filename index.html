@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         html, body {
@@ -21,7 +24,7 @@
             overflow: hidden;
         }
 
-        /* ================= ส่วนที่ 1: ป๊อปอัป ================= */
+        /* ================= ส่วนที่ 1: ป๊อปอัป (เครื่องหมายพรรค-เหล่า) ================= */
         #welcomePopup {
             position: fixed;
             top: 0;
@@ -66,7 +69,6 @@
             padding-left: 34px;
         }
 
-        /* ปุ่มกากบาทสีแดงขอบทอง (วางในกรอบ กดติด 100% บน iPad/มือถือ) */
         .btn-close-x {
             width: 36px;
             height: 36px;
@@ -93,7 +95,6 @@
             margin: 0 auto;
         }
 
-        /* ปุ่มเข้าสู่เว็บไซต์ในป๊อปอัป */
         .btn-popup-enter {
             margin-top: 14px;
             background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
@@ -108,105 +109,114 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
 
-        /* ================= ส่วนที่ 2: หน้าปกหลัก ================= */
+        /* ================= ส่วนที่ 2: หน้าปกหลัก (ไม่ซ้อนทับรูป) ================= */
         .hero-container {
             position: relative;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle at center, #1f477d 0%, #09172b 100%);
+            background: #09172b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cover-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
         }
 
         .bg-cover {
-            position: absolute;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center;
-            z-index: 1;
+            display: block;
         }
 
-        .navbar {
+        /* พื้นที่กดลิงก์แบบโปร่งใส วางทับปุ่มสีทอง "เข้าสู่เว็บไซต์" ในรูปพอดี */
+        .hotspot-enter {
             position: absolute;
-            top: 18px;
-            right: 20px;
-            z-index: 10;
-            background: linear-gradient(180deg, #224b82 0%, #0d2240 100%);
-            border: 2px solid #ffe066;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 260px;
+            height: 65px;
             border-radius: 50px;
-            padding: 8px 28px;
+            cursor: pointer;
+            z-index: 10;
+            background: transparent;
+        }
+
+        /* พื้นที่กดเมนูมุมขวาบนในรูป */
+        .hotspot-menu {
+            position: absolute;
+            top: 2.5%;
+            right: 4%;
+            width: 340px;
+            height: 55px;
             display: flex;
-            gap: 20px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
-        }
-
-        .navbar a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-
-        .bottom-action {
-            position: absolute;
-            bottom: 40px;
-            left: 0;
-            width: 100%;
-            text-align: center;
             z-index: 10;
         }
 
-        .enter-btn {
-            display: inline-block;
-            background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
-            color: #ffffff;
-            font-size: 1.35rem;
-            font-weight: 800;
-            text-decoration: none;
-            padding: 12px 58px;
-            border: 3px solid #ffea85;
-            border-radius: 50px;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.85);
+        .hotspot-menu a {
+            flex: 1;
+            height: 100%;
+            cursor: pointer;
         }
 
         @media (max-width: 600px) {
-            .navbar { right: 50%; transform: translateX(50%); padding: 7px 22px; gap: 15px; }
-            .navbar a { font-size: 0.95rem; }
-            .enter-btn { font-size: 1.15rem; padding: 10px 44px; }
+            .hotspot-enter {
+                bottom: 9%;
+                width: 210px;
+                height: 55px;
+            }
+            .hotspot-menu {
+                width: 240px;
+                height: 45px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- ป๊อปอัป (กดปุ่มไหนก็ลบป๊อปอัปออกทันที) -->
+    <!-- ป๊อปอัป (กดปุ่มไหนก็ปิดทันที) -->
     <div id="welcomePopup">
         <div class="popup-box">
             <div class="popup-top">
                 <div class="popup-title">เครื่องหมายพรรค - เหล่า ทหารเรือ</div>
-                <button type="button" class="btn-close-x" onclick="document.getElementById('welcomePopup').remove()">✕</button>
+                <button type="button" class="btn-close-x" onclick="closeWelcome()" ontouchstart="closeWelcome()">✕</button>
             </div>
             
             <img src="รูปป๊อกอัป.jpeg" alt="เครื่องหมายพรรคเหล่า" class="popup-img">
             
-            <button type="button" class="btn-popup-enter" onclick="document.getElementById('welcomePopup').remove()">เข้าสู่เว็บไซต์</button>
+            <button type="button" class="btn-popup-enter" onclick="closeWelcome()" ontouchstart="closeWelcome()">เข้าสู่เว็บไซต์</button>
         </div>
     </div>
 
-    <!-- หน้าปกหลัก -->
+    <!-- หน้าปกหลัก (โชว์รูป หน้าปก.png แบบเต็มๆ ไม่มีปุ่มมาบังซ้อน) -->
     <div class="hero-container">
-        <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
+        <div class="cover-wrapper">
+            <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
 
-        <nav class="navbar">
-            <a href="#home">หน้าแรก</a>
-            <a href="#about">เกี่ยวกับ</a>
-            <a href="#others">อื่นๆ</a>
-        </nav>
+            <!-- จุดกดเมนูมุมขวาบน (หน้าแรก / เกี่ยวกับ / อื่นๆ) -->
+            <div class="hotspot-menu">
+                <a href="index.html" title="หน้าแรก"></a>
+                <a href="#about" title="เกี่ยวกับ"></a>
+                <a href="#others" title="อื่นๆ"></a>
+            </div>
 
-        <div class="bottom-action">
-            <a href="directory.html" class="enter-btn">เข้าสู่เว็บไซต์</a>
+            <!-- จุดกดทับปุ่มสีทอง "เข้าสู่เว็บไซต์" ในรูป -->
+            <a href="directory.html" class="hotspot-enter" title="เข้าสู่เว็บไซต์"></a>
         </div>
     </div>
+
+    <script>
+        function closeWelcome() {
+            var el = document.getElementById('welcomePopup');
+            if (el) el.remove();
+        }
+    </script>
 
 </body>
 </html>
