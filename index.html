@@ -2,175 +2,124 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
         }
 
         html, body {
             width: 100%;
             height: 100%;
             font-family: 'Sarabun', sans-serif;
-            color: #ffffff;
             background-color: #0b192c;
+            color: #ffffff;
             overflow: hidden;
         }
 
-        /* =========================================
-           ระบบควบคุมการเปิด-ปิดป๊อปอัปแบบ 100% (ไม่ค้างบน iPad/มือถือ)
-           ========================================= */
-        #close-popup-toggle {
-            display: none;
-        }
-
-        /* เมื่อกดติ๊ก (กดกากบาทหรือปุ่มเข้าสู่เว็บไซต์) ให้ซ่อนป๊อปอัปทันที */
-        #close-popup-toggle:checked ~ .popup-overlay {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            display: none !important;
-        }
-
-        /* =========================================
-           ส่วนที่ 1: ป๊อปอัปเด้งขึ้นอันดับแรก (รูปป๊อกอัป.jpeg)
-           ========================================= */
-        .popup-overlay {
+        /* ================= ส่วนที่ 1: ป๊อปอัป ================= */
+        #welcomePopup {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle at center, rgba(16, 37, 66, 0.88) 0%, rgba(4, 10, 20, 0.96) 100%);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            background: rgba(4, 10, 20, 0.92);
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            padding: 20px;
+            padding: 16px;
         }
 
-        .popup-gold-frame {
+        .popup-box {
             position: relative;
             width: 100%;
-            max-width: 430px;
-            background: linear-gradient(135deg, #aa7c11 0%, #ffe680 35%, #d4af37 65%, #8c6208 100%);
-            padding: 3.5px;
-            border-radius: 16px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.35);
-        }
-
-        .popup-card {
+            max-width: 420px;
             background: linear-gradient(180deg, #102542 0%, #071324 100%);
-            border-radius: 13px;
-            padding: 12px 14px 16px 14px;
+            border: 3px solid #d4af37;
+            border-radius: 16px;
+            padding: 14px;
             text-align: center;
-            border: 1px solid rgba(255, 230, 128, 0.25);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9), 0 0 20px rgba(212, 175, 55, 0.4);
         }
 
-        .popup-header {
-            width: 100%;
-            font-size: clamp(1rem, 2.5vw, 1.2rem);
+        .popup-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .popup-title {
+            font-size: 1.15rem;
             font-weight: 800;
             color: #ffe680;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+            flex: 1;
+            text-align: center;
+            padding-left: 34px;
         }
 
-        /* ปุ่มกากบาทสีแดงขอบทอง (ใช้ label เชื่อมกับ checkbox กดติด 100%) */
-        .close-x-btn {
-            position: absolute;
-            top: -14px;
-            right: -14px;
-            width: 42px;
-            height: 42px;
+        /* ปุ่มกากบาทสีแดงขอบทอง (วางในกรอบ กดติด 100% บน iPad/มือถือ) */
+        .btn-close-x {
+            width: 36px;
+            height: 36px;
             background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
             color: #ffffff;
-            border: 2.5px solid #ffe680;
+            border: 2px solid #ffe680;
             border-radius: 50%;
-            font-size: 1.35rem;
+            font-size: 1.2rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
-            z-index: 30;
-            user-select: none;
-        }
-
-        .close-x-btn:active {
-            transform: scale(0.95);
-        }
-
-        .popup-img-wrapper {
-            width: 100%;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1.5px solid rgba(212, 175, 55, 0.5);
-            background-color: #050d1a;
         }
 
         .popup-img {
             width: 100%;
-            max-height: calc(100vh - 190px);
+            max-height: 55vh;
             object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: #050d1a;
             display: block;
             margin: 0 auto;
         }
 
-        .popup-btn-outer {
-            display: inline-block;
+        /* ปุ่มเข้าสู่เว็บไซต์ในป๊อปอัป */
+        .btn-popup-enter {
             margin-top: 14px;
-            background: linear-gradient(90deg, #aa7c11, #ffea85, #aa7c11);
-            padding: 3px;
-            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
-        }
-
-        .popup-enter-btn {
-            display: inline-block;
             background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
             color: #ffffff;
+            border: 2.5px solid #ffe680;
+            border-radius: 50px;
             padding: 10px 48px;
             font-family: 'Sarabun', sans-serif;
-            font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+            font-size: 1.2rem;
             font-weight: 800;
             cursor: pointer;
-            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
-            user-select: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
         }
 
-        /* =========================================
-           ส่วนที่ 2: หน้าปกอันดับที่สอง (หน้าปก.png)
-           ========================================= */
+        /* ================= ส่วนที่ 2: หน้าปกหลัก ================= */
         .hero-container {
             position: relative;
             width: 100%;
             height: 100%;
             background: radial-gradient(circle at center, #1f477d 0%, #09172b 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
         }
 
         .bg-cover {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -178,113 +127,86 @@
             z-index: 1;
         }
 
-        /* ข้อความหน้าปกสำรอง กรณีรูป หน้าปก.png ยังโหลดไม่เสร็จ */
-        .fallback-title {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            width: 90%;
-            z-index: 0;
-        }
-
-        .fallback-title h1 {
-            font-size: clamp(2rem, 5vw, 4.2rem);
-            font-weight: 800;
-            color: #ffffff;
-            -webkit-text-stroke: 2px #9c7216;
-            paint-order: stroke fill;
-            text-shadow: 0 4px 12px rgba(0,0,0,0.8);
-        }
-
         .navbar {
-            position: relative;
-            width: 100%;
-            padding: 18px 25px;
-            display: flex;
-            justify-content: flex-end;
+            position: absolute;
+            top: 18px;
+            right: 20px;
             z-index: 10;
-        }
-
-        .nav-outer {
-            background: linear-gradient(90deg, #aa7c11, #ffe066, #aa7c11);
-            padding: 3px;
-            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
-        }
-
-        .nav-inner {
             background: linear-gradient(180deg, #224b82 0%, #0d2240 100%);
-            padding: 8px 34px;
+            border: 2px solid #ffe066;
+            border-radius: 50px;
+            padding: 8px 28px;
             display: flex;
-            gap: 22px;
-            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+            gap: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
         }
 
-        .nav-inner a {
+        .navbar a {
             color: #ffffff;
             text-decoration: none;
-            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            font-size: 1.05rem;
             font-weight: 700;
-            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85);
-            white-space: nowrap;
         }
 
         .bottom-action {
-            position: relative;
+            position: absolute;
+            bottom: 40px;
+            left: 0;
             width: 100%;
-            padding-bottom: 42px;
             text-align: center;
             z-index: 10;
-        }
-
-        .btn-outer {
-            display: inline-block;
-            background: linear-gradient(90deg, #aa7c11, #ffea85, #aa7c11);
-            padding: 3.5px;
-            clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 50%, calc(100% - 22px) 100%, 22px 100%, 0% 50%);
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
         }
 
         .enter-btn {
             display: inline-block;
             background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
             color: #ffffff;
-            font-size: clamp(1.15rem, 2.5vw, 1.45rem);
-            font-weight: 700;
+            font-size: 1.35rem;
+            font-weight: 800;
             text-decoration: none;
-            padding: 12px 64px;
-            clip-path: polygon(20px 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 20px 100%, 0% 50%);
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
-            white-space: nowrap;
+            padding: 12px 58px;
+            border: 3px solid #ffea85;
+            border-radius: 50px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.85);
         }
 
         @media (max-width: 600px) {
-            .popup-overlay { padding: 14px; }
-            .popup-gold-frame { max-width: 92vw; }
-            .close-x-btn { width: 38px; height: 38px; font-size: 1.2rem; top: -12px; right: -10px; }
-            .popup-img { max-height: calc(100vh - 175px); }
-            .popup-enter-btn { padding: 9px 40px; }
-            .navbar { padding: 14px 12px; justify-content: center; }
-            .nav-inner { padding: 7px 26px; gap: 16px; }
-            .bottom-action { padding-bottom: 34px; }
-            .enter-btn { padding: 11px 50px; }
+            .navbar { right: 50%; transform: translateX(50%); padding: 7px 22px; gap: 15px; }
+            .navbar a { font-size: 0.95rem; }
+            .enter-btn { font-size: 1.15rem; padding: 10px 44px; }
         }
     </style>
 </head>
 <body>
 
-    <input type="checkbox" id="close-popup-toggle">
-
-    <!-- ส่วนที่ 1: ป๊อปอัป (รูปป๊อกอัป.jpeg) -->
-    <div class="popup-overlay">
-        <div class="popup-gold-frame">
-            <label for="close-popup-toggle" class="close-x-btn" title="ปิดหน้าต่าง">✕</label>
+    <!-- ป๊อปอัป (กดปุ่มไหนก็ลบป๊อปอัปออกทันที) -->
+    <div id="welcomePopup">
+        <div class="popup-box">
+            <div class="popup-top">
+                <div class="popup-title">เครื่องหมายพรรค - เหล่า ทหารเรือ</div>
+                <button type="button" class="btn-close-x" onclick="document.getElementById('welcomePopup').remove()">✕</button>
+            </div>
             
-            <div class="popup-card">
-                <div class="popup-header">เครื่องหมายพรรค - เหล่า ทหารเรือ</div>
-                
-                <div class="popup-img-wrapper">
-                    <img src="รูปป๊อกอัป.jpeg" alt="เครื่องหมายพรรคเหล่า" class="popup-img">
-                </div>
+            <img src="รูปป๊อกอัป.jpeg" alt="เครื่องหมายพรรคเหล่า" class="popup-img">
+            
+            <button type="button" class="btn-popup-enter" onclick="document.getElementById('welcomePopup').remove()">เข้าสู่เว็บไซต์</button>
+        </div>
+    </div>
+
+    <!-- หน้าปกหลัก -->
+    <div class="hero-container">
+        <img src="หน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
+
+        <nav class="navbar">
+            <a href="#home">หน้าแรก</a>
+            <a href="#about">เกี่ยวกับ</a>
+            <a href="#others">อื่นๆ</a>
+        </nav>
+
+        <div class="bottom-action">
+            <a href="directory.html" class="enter-btn">เข้าสู่เว็บไซต์</a>
+        </div>
+    </div>
+
+</body>
+</html>
