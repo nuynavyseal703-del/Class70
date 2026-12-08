@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -51,16 +50,19 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
-        .nav-links a {
+        .nav-links a, .btn-logout {
             color: #ffffff;
             text-decoration: none;
+            font-family: 'Sarabun', sans-serif;
             font-weight: 700;
             font-size: 0.92rem;
             padding: 5px 15px;
             border-radius: 20px;
             border: 1px solid rgba(212, 175, 55, 0.55);
+            background: transparent;
             transition: all 0.2s ease;
             cursor: pointer;
         }
@@ -71,7 +73,107 @@
             border-color: #ffe680;
         }
 
+        .btn-logout {
+            display: none;
+            border-color: rgba(248, 113, 113, 0.65);
+            color: #fecaca;
+        }
+
+        .btn-logout:hover {
+            background: rgba(220, 38, 38, 0.25);
+            color: #ffffff;
+        }
+
+        /* ================= หน้าต่างกรอกรหัสประจำรุ่น (Login Gate) ================= */
+        .login-gate {
+            max-width: 440px;
+            margin: 64px auto;
+            padding: 0 20px;
+        }
+
+        .login-card {
+            background: linear-gradient(180deg, #16335b 0%, #081526 100%);
+            border: 2.5px solid #d4af37;
+            border-radius: 22px;
+            padding: 34px 28px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.25);
+        }
+
+        .login-crest-icon {
+            font-size: 2.6rem;
+            margin-bottom: 10px;
+        }
+
+        .login-card h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #ffe680;
+            margin-bottom: 8px;
+        }
+
+        .login-card p {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+            margin-bottom: 22px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid #d4af37;
+            background: #050d1a;
+            color: #ffffff;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.05rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 14px;
+        }
+
+        .login-input:focus {
+            border-color: #ffe680;
+            box-shadow: 0 0 14px rgba(255, 230, 128, 0.4);
+        }
+
+        .btn-login-submit {
+            width: 100%;
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: 2px solid #ffe680;
+            background: linear-gradient(180deg, #ffe680 0%, #c99b26 100%);
+            color: #0b192c;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-login-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn-login-submit:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .login-error {
+            margin-top: 14px;
+            color: #fca5a5;
+            font-size: 0.95rem;
+            font-weight: 700;
+            min-height: 22px;
+        }
+
         /* ================= 2. ช่องค้นหารวมทุกห้อง ================= */
+        #appContent {
+            display: none;
+        }
+
         .search-bar-container {
             background: rgba(8, 21, 38, 0.88);
             border-bottom: 1.5px solid rgba(212, 175, 55, 0.35);
@@ -430,6 +532,13 @@
             overflow: hidden;
         }
 
+        .student-photo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
         .student-photo-inner .avatar-initials {
             font-size: 2.2rem;
             font-weight: 800;
@@ -673,127 +782,169 @@
         <h1>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</h1>
         <nav class="nav-links" aria-label="เมนูหลัก">
             <a class="active" href="index.html">หน้าแรก</a>
+            <button type="button" id="btnLogout" class="btn-logout">ออกจากระบบ</button>
         </nav>
     </header>
 
-    <div class="search-bar-container">
-        <div class="search-input-wrap">
-            <span class="search-icon" aria-hidden="true">🔍</span>
-            <input
-                type="text"
-                id="globalSearchInput"
-                class="global-search-input"
-                placeholder="ค้นหา ชื่อ-สกุล, หมายเลข, ชื่อเล่น..."
-                aria-label="ค้นหารายชื่อนักเรียนทุกห้อง"
-            >
-            <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="ล้างคำค้นหา">✕</button>
+    <!-- หน้ากรอกรหัสประจำรุ่น -->
+    <section id="loginGate" class="login-gate">
+        <div class="login-card">
+            <div class="login-crest-icon">⚓</div>
+            <h2>เข้าสู่ทำเนียบรุ่น พนจ.๗๐</h2>
+            <p>กรุณากรอกรหัสประจำรุ่นที่ได้รับจากแอดมินเพื่อเปิดดูรายชื่อ</p>
+            <form id="loginForm">
+                <input
+                    type="password"
+                    id="passcodeInput"
+                    class="login-input"
+                    placeholder="กรอกรหัสประจำรุ่น..."
+                    autocomplete="current-password"
+                    required
+                >
+                <button type="submit" id="btnLoginSubmit" class="btn-login-submit">เข้าสู่ระบบ</button>
+            </form>
+            <div id="loginError" class="login-error"></div>
         </div>
+    </section>
+
+    <!-- เนื้อหาหลักของทำเนียบรุ่น (แสดงหลังล็อกอินสำเร็จ) -->
+    <div id="appContent">
+        <div class="search-bar-container">
+            <div class="search-input-wrap">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input
+                    type="text"
+                    id="globalSearchInput"
+                    class="global-search-input"
+                    placeholder="ค้นหา ชื่อ-สกุล, หมายเลข, ชื่อเล่น..."
+                    aria-label="ค้นหารายชื่อนักเรียนทุกห้อง"
+                >
+                <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="ล้างคำค้นหา">✕</button>
+            </div>
+        </div>
+
+        <main class="container">
+            <!-- หน้าเลือกห้อง -->
+            <section id="roomsView">
+                <div class="hero-banner-row">
+                    <div class="hero-flag">
+                        <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
+                    </div>
+                    <div class="hero-banner-title">
+                        <div class="title-plaque">
+                            <h2>เลือกห้องเรียนเพื่อเปิดสมุดทำเนียบรุ่น</h2>
+                        </div>
+                        <p class="sub-hint" id="dataStatusHint">แตะที่ตราประจำห้องทั้ง ๔ ห้อง หรือพิมพ์ค้นหาชื่อในช่องด้านบน</p>
+                    </div>
+                    <div class="hero-flag">
+                        <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
+                    </div>
+                </div>
+
+                <div class="rooms-grid" id="roomsGrid"></div>
+            </section>
+
+            <!-- หน้าผลการค้นหา -->
+            <section id="searchResultsView">
+                <div class="search-results-header">
+                    <div class="search-results-title" id="searchResultsTitle">ผลการค้นหา</div>
+                    <button type="button" class="btn-back-rooms" id="btnBackFromSearch">← กลับหน้าเลือกห้อง</button>
+                </div>
+                <div id="searchResultsContent"></div>
+            </section>
+
+            <!-- หน้าสมุดทำเนียบรุ่นเปิดคู่ -->
+            <section id="bookView">
+                <div class="book-top-controls">
+                    <button type="button" class="btn-back-rooms" id="btnBackToRooms">← กลับหน้าเลือกห้อง</button>
+                    <div class="book-room-banner" id="bookRoomBanner">ROOM ๑</div>
+                    <div class="page-indicator" id="pageIndicator">หน้า ๑ - ๒</div>
+                </div>
+
+                <div class="book-wrapper">
+                    <div class="book-spread">
+                        <div class="book-page page-left" id="pageLeft"></div>
+                        <div class="book-page page-right" id="pageRight"></div>
+                    </div>
+                </div>
+
+                <div class="book-nav-controls">
+                    <button type="button" class="btn-page-turn" id="btnPrevSpread">◀ หน้าก่อนหน้า</button>
+                    <button type="button" class="btn-page-turn" id="btnNextSpread">หน้าถัดไป ▶</button>
+                </div>
+            </section>
+        </main>
     </div>
 
-    <main class="container">
-        <!-- หน้าเลือกห้อง -->
-        <section id="roomsView">
-            <div class="hero-banner-row">
-                <div class="hero-flag">
-                    <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
-                </div>
-                <div class="hero-banner-title">
-                    <div class="title-plaque">
-                        <h2>เลือกห้องเรียนเพื่อเปิดสมุดทำเนียบรุ่น</h2>
-                    </div>
-                    <p class="sub-hint">แตะที่ตราประจำห้องทั้ง ๔ ห้อง หรือพิมพ์ค้นหาชื่อในช่องด้านบน (ข้อมูลตัวอย่าง)</p>
-                </div>
-                <div class="hero-flag">
-                    <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
-                </div>
-            </div>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-            <div class="rooms-grid" id="roomsGrid"></div>
-        </section>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+            authDomain: "pnj70-ceb3c.firebaseapp.com",
+            projectId: "pnj70-ceb3c",
+            storageBucket: "pnj70-ceb3c.firebasestorage.app",
+            messagingSenderId: "68600044676",
+            appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+            measurementId: "G-64TJ55CZP9"
+        };
 
-        <!-- หน้าผลการค้นหา -->
-        <section id="searchResultsView">
-            <div class="search-results-header">
-                <div class="search-results-title" id="searchResultsTitle">ผลการค้นหา</div>
-                <button type="button" class="btn-back-rooms" id="btnBackFromSearch">← กลับหน้าเลือกห้อง</button>
-            </div>
-            <div id="searchResultsContent"></div>
-        </section>
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const MEMBER_EMAIL = "member@pnj70.com";
 
-        <!-- หน้าสมุดทำเนียบรุ่นเปิดคู่ -->
-        <section id="bookView">
-            <div class="book-top-controls">
-                <button type="button" class="btn-back-rooms" id="btnBackToRooms">← กลับหน้าเลือกห้อง</button>
-                <div class="book-room-banner" id="bookRoomBanner">ROOM ๑</div>
-                <div class="page-indicator" id="pageIndicator">หน้า ๑ - ๒</div>
-            </div>
-
-            <div class="book-wrapper">
-                <div class="book-spread">
-                    <div class="book-page page-left" id="pageLeft"></div>
-                    <div class="book-page page-right" id="pageRight"></div>
-                </div>
-            </div>
-
-            <div class="book-nav-controls">
-                <button type="button" class="btn-page-turn" id="btnPrevSpread">◀ หน้าก่อนหน้า</button>
-                <button type="button" class="btn-page-turn" id="btnNextSpread">หน้าถัดไป ▶</button>
-            </div>
-        </section>
-    </main>
-
-    <script>
         const THAI_DIGITS = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙'];
         function toThaiNum(num) {
             return String(num).replace(/\d/g, d => THAI_DIGITS[Number(d)]);
         }
 
-        // ข้อมูลตัวอย่าง (สามารถแทนที่ด้วยรายชื่อจริงได้)
-        const ROOMS = [
+        // ข้อมูลตัวอย่าง (จะแสดงอัตโนมัติจนกว่าจะเพิ่มรายชื่อจริงใน Firestore collection "students")
+        const SAMPLE_ROOMS = [
             {
                 id: 1,
                 crestImg: 'ตราห้อง1.png',
                 students: [
                     { code: '๒๕๗๐-๑๐๑', name: 'พ.จ.อ. ธนากร ศรีสวัสดิ์', nickname: 'ต้น', unit: 'หมวดเรือลาดตระเวน', hometown: 'ชลบุรี', quote: 'วินัยนำหน้า สามัคคีนำชัย' },
-                    { code: '๒๕๗๐-๑๐๒', name: 'พ.จ.อ. ภาคภูมิ วัฒนชัย', nickname: 'ภูมิ', unit: 'กองเรือบรรทุกเฮลิคอปเตอร์', hometown: 'ระยอง', quote: 'คลื่นลมแรงแค่ไหน ใจต้องนิ่งกว่า' },
-                    { code: '๒๕๗๐-๑๐๓', name: 'พ.จ.อ. ณัฐวุฒิ แก้วมณี', nickname: 'ณัฐ', unit: 'กองเรือฟริเกตที่ ๑', hometown: 'สงขลา', quote: 'เตรียมพร้อมเสมอ เพื่อภารกิจของชาติ' },
-                    { code: '๒๕๗๐-๑๐๔', name: 'พ.จ.อ. กิตติพงษ์ จันทร์เพ็ญ', nickname: 'กิต', unit: 'ฐานทัพเรือสัตหีบ', hometown: 'จันทบุรี', quote: 'มิตรภาพรุ่นนี้ไม่มีวันจาง' }
+                    { code: '๒๕๗๐-๑๐๒', name: 'พ.จ.อ. ภาคภูมิ วัฒนชัย', nickname: 'ภูมิ', unit: 'กองเรือบรรทุกเฮลิคอปเตอร์', hometown: 'ระยอง', quote: 'คลื่นลมแรงแค่ไหน ใจต้องนิ่งกว่า' }
                 ]
             },
             {
                 id: 2,
                 crestImg: 'ตราห้อง2.png',
                 students: [
-                    { code: '๒๕๗๐-๒๐๑', name: 'พ.จ.อ. วรพล สุขสำราญ', nickname: 'พล', unit: 'กรมสื่อสารและเทคโนโลยีสารสนเทศ', hometown: 'กรุงเทพฯ', quote: 'สัญญาณชัด ภารกิจสำเร็จ' },
-                    { code: '๒๕๗๐-๒๐๒', name: 'พ.จ.อ. อธิป พงษ์ไพบูลย์', nickname: 'ท็อป', unit: 'กองเรือตรวจอ่าว', hometown: 'นครปฐม', quote: 'รู้ลึก รู้จริง ปฏิบัติไว' },
-                    { code: '๒๕๗๐-๒๐๓', name: 'พ.จ.อ. ชัยวัฒน์ บุญมี', nickname: 'วัฒน์', unit: 'ศูนย์บัญชาการทางทะเล', hometown: 'เชียงใหม่', quote: 'ก้าวไปด้วยกัน ไม่มีใครถูกทิ้งไว้ข้างหลัง' },
-                    { code: '๒๕๗๐-๒๐๔', name: 'พ.จ.อ. ปิยะพงษ์ รัตนกุล', nickname: 'ปิยะ', unit: 'ฐานทัพเรือกรุงเทพ', hometown: 'นนทบุรี', quote: 'ความแม่นยำคือหัวใจของงานสื่อสาร' }
+                    { code: '๒๕๗๐-๒๐๑', name: 'พ.จ.อ. วรพล สุขสำราญ', nickname: 'พล', unit: 'กรมสื่อสารและเทคโนโลยีสารสนเทศ', hometown: 'กรุงเทพฯ', quote: 'สัญญาณชัด ภารกิจสำเร็จ' }
                 ]
             },
             {
                 id: 3,
                 crestImg: 'ตราห้อง3.png',
                 students: [
-                    { code: '๒๕๗๐-๓๐๑', name: 'พ.จ.อ. สมชาย กล้าหาญ', nickname: 'ชาย', unit: 'กรมอู่ทหารเรือ', hometown: 'สมุทรปราการ', quote: 'เครื่องจักรเดินหน้า กองทัพเดินหน้า' },
-                    { code: '๒๕๗๐-๓๐๒', name: 'พ.จ.อ. เอกราช มั่นคง', nickname: 'เอก', unit: 'กรมสรรพาวุธทหารเรือ', hometown: 'นครราชสีมา', quote: 'ละเอียด รอบคอบ ปลอดภัยทุกภารกิจ' },
-                    { code: '๒๕๗๐-๓๐๓', name: 'พ.จ.อ. อนุชา แสงทอง', nickname: 'ชา', unit: 'กองเรือยกพลขึ้นบก', hometown: 'ประจวบคีรีขันธ์', quote: 'หนักเอาเบาสู้ เพื่อเพื่อนร่วมรุ่น' },
-                    { code: '๒๕๗๐-๓๐๔', name: 'พ.จ.อ. วีระยุทธ อินทร์แก้ว', nickname: 'ยุทธ', unit: 'ฐานทัพเรือพังงา', hometown: 'ภูเก็ต', quote: 'ซ่อมได้ทุกปัญหา ด้วยใจที่สู้ไม่ถอย' }
+                    { code: '๒๕๗๐-๓๐๑', name: 'พ.จ.อ. สมชาย กล้าหาญ', nickname: 'ชาย', unit: 'กรมอู่ทหารเรือ', hometown: 'สมุทรปราการ', quote: 'เครื่องจักรเดินหน้า กองทัพเดินหน้า' }
                 ]
             },
             {
                 id: 4,
                 crestImg: 'ตราห้อง4.png',
                 students: [
-                    { code: '๒๕๗๐-๔๐๑', name: 'พ.จ.อ. พิทักษ์ โชคชัย', nickname: 'ทักษ์', unit: 'กรมพลาธิการทหารเรือ', hometown: 'พระนครศรีอยุธยา', quote: 'ส่งกำลังบำรุงฉับไว ทัพเรือมั่นคง' },
-                    { code: '๒๕๗๐-๔๐๒', name: 'พ.จ.อ. ศุภชัย เลิศล้ำ', nickname: 'ชัย', unit: 'กรมการเงินทหารเรือ', hometown: 'ขอนแก่น', quote: 'ซื่อสัตย์ โปร่งใส ตรวจสอบได้เสมอ' },
-                    { code: '๒๕๗๐-๔๐๓', name: 'พ.จ.อ. จิรวัฒน์ มีสุข', nickname: 'จิ', unit: 'กรมส่งกำลังบำรุงทหารเรือ', hometown: 'สุราษฎร์ธานี', quote: 'เบื้องหลังความสำเร็จ คือการสนับสนุนที่ดี' },
-                    { code: '๒๕๗๐-๔๐๔', name: 'พ.จ.อ. ทรงพล อุดมทรัพย์', nickname: 'ทรง', unit: 'ฐานทัพเรือสงขลา', hometown: 'ตรัง', quote: 'รุ่น ๒๕๗๐ ภูมิใจที่ได้ร่วมทางกัน' }
+                    { code: '๒๕๗๐-๔๐๑', name: 'พ.จ.อ. พิทักษ์ โชคชัย', nickname: 'ทักษ์', unit: 'กรมพลาธิการทหารเรือ', hometown: 'พระนครศรีอยุธยา', quote: 'ส่งกำลังบำรุงฉับไว ทัพเรือมั่นคง' }
                 ]
             }
         ];
 
+        let ROOMS = JSON.parse(JSON.stringify(SAMPLE_ROOMS));
         let currentRoomId = null;
         let currentSpreadIndex = 0;
+
+        const loginGate = document.getElementById('loginGate');
+        const appContent = document.getElementById('appContent');
+        const btnLogout = document.getElementById('btnLogout');
+        const loginForm = document.getElementById('loginForm');
+        const passcodeInput = document.getElementById('passcodeInput');
+        const btnLoginSubmit = document.getElementById('btnLoginSubmit');
+        const loginError = document.getElementById('loginError');
 
         const roomsView = document.getElementById('roomsView');
         const bookView = document.getElementById('bookView');
@@ -807,14 +958,6 @@
         const pageIndicator = document.getElementById('pageIndicator');
         const btnPrevSpread = document.getElementById('btnPrevSpread');
         const btnNextSpread = document.getElementById('btnNextSpread');
-
-        function setActiveNav(roomId) {
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                const isHome = link.dataset.nav === 'home' && roomId === null;
-                const isRoom = link.dataset.nav === 'room' && Number(link.dataset.room) === roomId;
-                link.classList.toggle('active', isHome || isRoom);
-            });
-        }
 
         const ROOM_PLAQUE_COLORS = {
             1: { top: '#7a1724', bot: '#3e0911', line: 'rgba(255, 230, 128, 0.22)' },
@@ -891,29 +1034,34 @@
                 `;
             }
 
-            const initials = student.name.replace(/^พ\.จ\.อ\.\s*/, '').trim().slice(0, 2);
+            const initials = (student.name || '').replace(/^พ\.จ\.อ\.\s*/, '').trim().slice(0, 2) || 'พนจ';
+            const photoHTML = student.photo
+                ? `<img src="${student.photo}" alt="${student.name || ''}">`
+                : `<div class="avatar-initials">${initials}</div><div class="avatar-code">รหัส ${student.code || '-'}</div>`;
+
             return `
                 <div class="page-num-top">หน้า ${toThaiNum(pageNum)}</div>
                 <div class="student-card-body">
                     <div class="student-photo-frame">
-                        <div class="student-photo-inner">
-                            <div class="avatar-initials">${initials}</div>
-                            <div class="avatar-code">รหัส ${student.code}</div>
-                        </div>
+                        <div class="student-photo-inner">${photoHTML}</div>
                     </div>
-                    <div class="student-name">${student.name}</div>
-                    <div class="student-nickname">ชื่อเล่น: ${student.nickname}</div>
+                    <div class="student-name">${student.name || '-'}</div>
+                    <div class="student-nickname">ชื่อเล่น: ${student.nickname || '-'}</div>
                     <div class="student-meta">
                         <div class="student-meta-row">
+                            <span class="student-meta-label">หมายเลข:</span>
+                            <span>${student.code || '-'}</span>
+                        </div>
+                        <div class="student-meta-row">
                             <span class="student-meta-label">สังกัด:</span>
-                            <span>${student.unit}</span>
+                            <span>${student.unit || '-'}</span>
                         </div>
                         <div class="student-meta-row">
                             <span class="student-meta-label">ภูมิลำเนา:</span>
-                            <span>${student.hometown}</span>
+                            <span>${student.hometown || '-'}</span>
                         </div>
                     </div>
-                    <div class="student-quote">“${student.quote}”</div>
+                    <div class="student-quote">“${student.quote || '-'}”</div>
                 </div>
                 <div class="page-num-bottom">ทำเนียบรุ่นพันจ่านักเรียน ๒๕๗๐</div>
             `;
@@ -946,7 +1094,6 @@
             roomsView.style.display = 'block';
             bookView.style.display = 'none';
             searchResultsView.style.display = 'none';
-            setActiveNav(null);
         }
 
         function openRoom(roomId, spreadIndex = 0) {
@@ -955,7 +1102,6 @@
             roomsView.style.display = 'none';
             searchResultsView.style.display = 'none';
             bookView.style.display = 'block';
-            setActiveNav(roomId);
             renderBookSpread();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -981,7 +1127,7 @@
             const matches = [];
             ROOMS.forEach(room => {
                 room.students.forEach((student, idx) => {
-                    const haystack = `${student.name} ${student.code} ${student.nickname}`.toLowerCase();
+                    const haystack = `${student.name || ''} ${student.code || ''} ${student.nickname || ''}`.toLowerCase();
                     if (haystack.includes(q)) {
                         matches.push({ room, student, spreadIndex: Math.floor(idx / 2) });
                     }
@@ -999,8 +1145,8 @@
             container.innerHTML = `<div class="search-results-grid">` + matches.map((m, i) => `
                 <div class="search-result-card" data-match-index="${i}">
                     <span class="search-result-room">ROOM ${toThaiNum(m.room.id)}</span>
-                    <div class="search-result-name">${m.student.name} (${m.student.nickname})</div>
-                    <div class="search-result-detail">รหัส: ${m.student.code} | ${m.student.unit}</div>
+                    <div class="search-result-name">${m.student.name || '-'} (${m.student.nickname || '-'})</div>
+                    <div class="search-result-detail">รหัส: ${m.student.code || '-'} | ${m.student.unit || '-'}</div>
                 </div>
             `).join('') + `</div>`;
 
@@ -1014,18 +1160,69 @@
             });
         }
 
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', e => {
-                if (link.getAttribute('href')) return;
-                e.preventDefault();
-                globalSearchInput.value = '';
-                clearSearchBtn.style.display = 'none';
-                if (link.dataset.nav === 'home') {
-                    showHome();
-                } else {
-                    openRoom(Number(link.dataset.room), 0);
+        async function loadStudentsFromFirestore() {
+            try {
+                const snapshot = await getDocs(collection(db, "students"));
+                if (!snapshot.empty) {
+                    const grouped = [
+                        { id: 1, crestImg: 'ตราห้อง1.png', students: [] },
+                        { id: 2, crestImg: 'ตราห้อง2.png', students: [] },
+                        { id: 3, crestImg: 'ตราห้อง3.png', students: [] },
+                        { id: 4, crestImg: 'ตราห้อง4.png', students: [] }
+                    ];
+                    snapshot.forEach(doc => {
+                        const data = doc.data();
+                        const roomNum = Number(data.room) || 1;
+                        const target = grouped.find(r => r.id === roomNum) || grouped[0];
+                        target.students.push(data);
+                    });
+                    grouped.forEach(r => {
+                        r.students.sort((a, b) => String(a.code || '').localeCompare(String(b.code || '')));
+                    });
+                    ROOMS = grouped;
                 }
-            });
+            } catch (err) {
+                console.error("Firestore load error:", err);
+            }
+            renderRoomsGrid();
+        }
+
+        loginForm.addEventListener('submit', async e => {
+            e.preventDefault();
+            const passcode = passcodeInput.value.trim();
+            if (!passcode) return;
+
+            loginError.textContent = '';
+            btnLoginSubmit.disabled = true;
+            btnLoginSubmit.textContent = 'กำลังตรวจสอบ...';
+
+            try {
+                await signInWithEmailAndPassword(auth, MEMBER_EMAIL, passcode);
+                passcodeInput.value = '';
+            } catch (err) {
+                loginError.textContent = 'รหัสประจำรุ่นไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+            } finally {
+                btnLoginSubmit.disabled = false;
+                btnLoginSubmit.textContent = 'เข้าสู่ระบบ';
+            }
+        });
+
+        btnLogout.addEventListener('click', async () => {
+            await signOut(auth);
+        });
+
+        onAuthStateChanged(auth, async user => {
+            if (user) {
+                loginGate.style.display = 'none';
+                appContent.style.display = 'block';
+                btnLogout.style.display = 'inline-block';
+                await loadStudentsFromFirestore();
+                showHome();
+            } else {
+                appContent.style.display = 'none';
+                btnLogout.style.display = 'none';
+                loginGate.style.display = 'block';
+            }
         });
 
         document.getElementById('btnBackToRooms').addEventListener('click', showHome);
@@ -1058,9 +1255,6 @@
             runGlobalSearch('');
             globalSearchInput.focus();
         });
-
-        renderRoomsGrid();
     </script>
 </body>
 </html>
-
