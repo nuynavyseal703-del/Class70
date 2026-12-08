@@ -1,4 +1,4 @@
-
+นี่คือโค้ดฉบับสมบูรณ์สำหรับไฟล์ directory.html ที่อัปเดตพาธรูปธงเป็น mages/navy-flag.jpg ให้เรียบร้อยแล้ว คัดลอกตั้งแต่ <!DOCTYPE html> จนถึง </html> ไปวางทับได้เลยครับ
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -162,7 +162,6 @@
             max-width: 20%;
             aspect-ratio: 3 / 2;
             border-radius: 10px;
-            border: 1.5px solid rgba(212, 175, 55, 0.7);
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75);
             overflow: hidden;
             flex-shrink: 0;
@@ -696,7 +695,7 @@
         <section id="roomsView">
             <div class="hero-banner-row">
                 <div class="hero-flag">
-                    <img src="images/navy-flag.jpg" alt="ธงราชนาวี">
+                    <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
                 </div>
                 <div class="hero-banner-title">
                     <div class="title-plaque">
@@ -705,7 +704,7 @@
                     <p class="sub-hint">แตะที่ตราประจำห้องทั้ง ๔ ห้อง หรือพิมพ์ค้นหาชื่อในช่องด้านบน (ข้อมูลตัวอย่าง)</p>
                 </div>
                 <div class="hero-flag">
-                    <img src="images/navy-flag.jpg" alt="ธงราชนาวี">
+                    <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
                 </div>
             </div>
 
@@ -725,7 +724,7 @@
         <section id="bookView">
             <div class="book-top-controls">
                 <button type="button" class="btn-back-rooms" id="btnBackToRooms">← กลับหน้าเลือกห้อง</button>
-                <div class="book-room-banner" id="bookRoomBanner">ห้อง ๑</div>
+                <div class="book-room-banner" id="bookRoomBanner">ROOM ๑</div>
                 <div class="page-indicator" id="pageIndicator">หน้า ๑ - ๒</div>
             </div>
 
@@ -754,9 +753,6 @@
             {
                 id: 1,
                 crestImg: 'ตราห้อง1.png',
-                name: 'ห้อง ๑',
-                subtitle: 'ยุทธการและเดินเรือ',
-                accent: '#60a5fa',
                 students: [
                     { code: '๒๕๗๐-๑๐๑', name: 'พ.จ.อ. ธนากร ศรีสวัสดิ์', nickname: 'ต้น', unit: 'หมวดเรือลาดตระเวน', hometown: 'ชลบุรี', quote: 'วินัยนำหน้า สามัคคีนำชัย' },
                     { code: '๒๕๗๐-๑๐๒', name: 'พ.จ.อ. ภาคภูมิ วัฒนชัย', nickname: 'ภูมิ', unit: 'กองเรือบรรทุกเฮลิคอปเตอร์', hometown: 'ระยอง', quote: 'คลื่นลมแรงแค่ไหน ใจต้องนิ่งกว่า' },
@@ -767,9 +763,6 @@
             {
                 id: 2,
                 crestImg: 'ตราห้อง2.png',
-                name: 'ห้อง ๒',
-                subtitle: 'สื่อสารและอิเล็กทรอนิกส์',
-                accent: '#34d399',
                 students: [
                     { code: '๒๕๗๐-๒๐๑', name: 'พ.จ.อ. วรพล สุขสำราญ', nickname: 'พล', unit: 'กรมสื่อสารและเทคโนโลยีสารสนเทศ', hometown: 'กรุงเทพฯ', quote: 'สัญญาณชัด ภารกิจสำเร็จ' },
                     { code: '๒๕๗๐-๒๐๒', name: 'พ.จ.อ. อธิป พงษ์ไพบูลย์', nickname: 'ท็อป', unit: 'กองเรือตรวจอ่าว', hometown: 'นครปฐม', quote: 'รู้ลึก รู้จริง ปฏิบัติไว' },
@@ -780,9 +773,6 @@
             {
                 id: 3,
                 crestImg: 'ตราห้อง3.png',
-                name: 'ห้อง ๓',
-                subtitle: 'ช่างกลและสรรพาวุธ',
-                accent: '#f59e0b',
                 students: [
                     { code: '๒๕๗๐-๓๐๑', name: 'พ.จ.อ. สมชาย กล้าหาญ', nickname: 'ชาย', unit: 'กรมอู่ทหารเรือ', hometown: 'สมุทรปราการ', quote: 'เครื่องจักรเดินหน้า กองทัพเดินหน้า' },
                     { code: '๒๕๗๐-๓๐๒', name: 'พ.จ.อ. เอกราช มั่นคง', nickname: 'เอก', unit: 'กรมสรรพาวุธทหารเรือ', hometown: 'นครราชสีมา', quote: 'ละเอียด รอบคอบ ปลอดภัยทุกภารกิจ' },
@@ -793,9 +783,6 @@
             {
                 id: 4,
                 crestImg: 'ตราห้อง4.png',
-                name: 'ห้อง ๔',
-                subtitle: 'พลาธิการและการเงิน',
-                accent: '#a78bfa',
                 students: [
                     { code: '๒๕๗๐-๔๐๑', name: 'พ.จ.อ. พิทักษ์ โชคชัย', nickname: 'ทักษ์', unit: 'กรมพลาธิการทหารเรือ', hometown: 'พระนครศรีอยุธยา', quote: 'ส่งกำลังบำรุงฉับไว ทัพเรือมั่นคง' },
                     { code: '๒๕๗๐-๔๐๒', name: 'พ.จ.อ. ศุภชัย เลิศล้ำ', nickname: 'ชัย', unit: 'กรมการเงินทหารเรือ', hometown: 'ขอนแก่น', quote: 'ซื่อสัตย์ โปร่งใส ตรวจสอบได้เสมอ' },
@@ -869,7 +856,7 @@
             roomsGrid.innerHTML = ROOMS.map(room => `
                 <div class="room-crest-card" data-open-room="${room.id}" role="button" tabindex="0" aria-label="เปิดสมุดทำเนียบ ROOM ${toThaiNum(room.id)}">
                     <div class="room-crest-inner">
-                        <img src="${room.crestImg}" alt="ตราประจำ ${room.name}">
+                        <img src="${room.crestImg}" alt="ตราประจำ ROOM ${toThaiNum(room.id)}">
                     </div>
                     <div class="enter-room-label">
                         <div class="room-thai-plaque">
@@ -944,7 +931,7 @@
             const leftPageNum = leftIndex + 1;
             const rightPageNum = rightIndex + 1;
 
-            bookRoomBanner.textContent = `${room.name} — ${room.subtitle}`;
+            bookRoomBanner.textContent = `ROOM ${toThaiNum(room.id)}`;
             pageIndicator.textContent = `หน้า ${toThaiNum(leftPageNum)} - ${toThaiNum(rightPageNum)} (จาก ${toThaiNum(room.students.length)} คน)`;
 
             pageLeft.innerHTML = renderStudentPage(room.students[leftIndex], leftPageNum);
@@ -1011,7 +998,7 @@
 
             container.innerHTML = `<div class="search-results-grid">` + matches.map((m, i) => `
                 <div class="search-result-card" data-match-index="${i}">
-                    <span class="search-result-room">${m.room.name} • ${m.room.subtitle}</span>
+                    <span class="search-result-room">ROOM ${toThaiNum(m.room.id)}</span>
                     <div class="search-result-name">${m.student.name} (${m.student.nickname})</div>
                     <div class="search-result-detail">รหัส: ${m.student.code} | ${m.student.unit}</div>
                 </div>
