@@ -158,10 +158,6 @@
             height: auto;
         }
 
-        .flag-right img {
-            transform: scaleX(-1);
-        }
-
         .banner-center {
             flex: 1;
             text-align: center;
@@ -325,77 +321,6 @@
                 linear-gradient(180deg, #247bb8 0%, #114975 100%);
         }
 
-        /* ================= ป๊อปอัปแสดงข้อมูลห้อง ================= */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(4, 10, 20, 0.88);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 999;
-            padding: 16px;
-        }
-
-        .modal-overlay.open {
-            display: flex;
-        }
-
-        .modal-box {
-            width: 100%;
-            max-width: 520px;
-            max-height: 85vh;
-            overflow-y: auto;
-            background: linear-gradient(180deg, #102542 0%, #071324 100%);
-            border: 2.5px solid #d4af37;
-            border-radius: 18px;
-            padding: 22px;
-            text-align: center;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9);
-            position: relative;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 2px solid #ffe680;
-            background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
-            color: #ffffff;
-            font-size: 1rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .modal-crest {
-            width: 110px;
-            height: 110px;
-            object-fit: contain;
-            margin: 6px auto 12px;
-            border-radius: 12px;
-        }
-
-        .modal-title {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: #ffe680;
-            margin-bottom: 12px;
-        }
-
-        .modal-list {
-            text-align: left;
-            background: rgba(4, 11, 22, 0.65);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            border-radius: 12px;
-            padding: 14px 16px;
-            font-size: 0.96rem;
-            color: #e2e8f0;
-            line-height: 1.7;
-        }
-
         @media (max-width: 900px) {
             .rooms-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -452,7 +377,7 @@
                 <p class="banner-sub">แตะที่ตราประจำห้องทั้ง ๔ ห้อง หรือพิมพ์ค้นหาชื่อในช่องด้านบน</p>
             </div>
 
-            <div class="flag-box flag-right">
+            <div class="flag-box">
                 <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
             </div>
         </section>
@@ -489,38 +414,12 @@
         </section>
     </main>
 
-    <!-- ป๊อปอัปแสดงข้อมูลห้อง -->
-    <div class="modal-overlay" id="roomModal" onclick="if(event.target===this) closeRoomModal()">
-        <div class="modal-box">
-            <button type="button" class="modal-close" onclick="closeRoomModal()">✕</button>
-            <img id="modalCrest" class="modal-crest" src="" alt="ตราห้อง">
-            <h3 id="modalTitle" class="modal-title"></h3>
-            <div id="modalList" class="modal-list"></div>
-        </div>
-    </div>
-
     <script>
-        const roomNames = { 1: 'ROOM ๑ (ห้อง ๑)', 2: 'ROOM ๒ (ห้อง ๒)', 3: 'ROOM ๓ (ห้อง ๓)', 4: 'ROOM ๔ (ห้อง ๔)' };
-
         // เพิ่มรายชื่อสมาชิกแต่ละห้องได้ที่นี่ หรือเชื่อมต่อจาก Firebase เพิ่มเติม
         const members = [];
 
         function openRoom(roomNum) {
-            document.getElementById('modalCrest').src = 'ตราห้อง' + roomNum + '.png';
-            document.getElementById('modalTitle').textContent = roomNames[roomNum];
-            const list = members.filter(m => m.room === roomNum);
-            const container = document.getElementById('modalList');
-
-            if (list.length === 0) {
-                container.innerHTML = '<p style="text-align:center;color:#94a3b8;">อยู่ระหว่างอัปเดตรายชื่อสมาชิกห้องที่ ' + roomNum + '</p>';
-            } else {
-                container.innerHTML = list.map(m => `<div>• ${m.name} ${m.nickname ? '(' + m.nickname + ')' : ''} ${m.code ? '- ' + m.code : ''}</div>`).join('');
-            }
-            document.getElementById('roomModal').classList.add('open');
-        }
-
-        function closeRoomModal() {
-            document.getElementById('roomModal').classList.remove('open');
+            window.location.href = 'room.html?room=' + roomNum;
         }
 
         function filterMembers() {
@@ -541,7 +440,7 @@
                 box.innerHTML = '<div style="text-align:center;color:#94a3b8;">ไม่พบข้อมูลที่ค้นหา</div>';
             } else {
                 box.innerHTML = matched.map(m =>
-                    `<div class="search-result-item"><span>${m.name} ${m.nickname ? '(' + m.nickname + ')' : ''}</span><span style="color:#ffe680;">ห้อง ${m.room}</span></div>`
+                    `<div class="search-result-item" style="cursor:pointer;" onclick="openRoom(${m.room})"><span>${m.name} ${m.nickname ? '(' + m.nickname + ')' : ''}</span><span style="color:#ffe680;">ห้อง ${m.room}</span></div>`
                 ).join('');
             }
         }
