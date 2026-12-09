@@ -68,6 +68,22 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
     <button type="button" class="original-enter-link" title="เข้าสู่เว็บไซต์" onclick="openAuthModal()"></button>
 </div>
 
+<!-- สคริปต์ควบคุมปุ่มหน้าต่างป๊อปอัป (แยกอิสระ กดได้แน่นอน 100%) -->
+<script>
+function closeWelcome() {
+    document.getElementById('welcomePopup').style.display = 'none';
+}
+function openAuthModal() {
+    document.getElementById('authPopup').style.display = 'flex';
+    document.getElementById('passcodeInput').focus();
+}
+function closeAuthModal() {
+    document.getElementById('authPopup').style.display = 'none';
+    document.getElementById('authError').style.display = 'none';
+}
+</script>
+
+<!-- สคริปต์เชื่อมต่อ Firebase Authentication -->
 <script type="module">
 import { initializeApp } from "https://gstatic.com";
 import { getAuth, signInWithEmailAndPassword } from "https://gstatic.com";
@@ -86,17 +102,6 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const sharedEmail = "member@pnj70.com";
 
-window.closeWelcome = function() {
-    document.getElementById('welcomePopup').style.display = 'none';
-};
-window.openAuthModal = function() {
-    document.getElementById('authPopup').style.display = 'flex';
-    document.getElementById('passcodeInput').focus();
-};
-window.closeAuthModal = function() {
-    document.getElementById('authPopup').style.display = 'none';
-    document.getElementById('authError').style.display = 'none';
-};
 window.verifyPasscode = async function() {
     const pass = document.getElementById('passcodeInput').value.trim();
     const errorEl = document.getElementById('authError');
