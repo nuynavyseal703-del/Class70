@@ -316,4 +316,135 @@
 
         .room-4 .ribbon-inner {
             background:
-                repeating-linear-gra
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
+                linear-gradient(180deg, #247bb8 0%, #114975 100%);
+        }
+
+        @media (max-width: 900px) {
+            .rooms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .flag-box {
+                width: 95px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .flag-box {
+                display: none;
+            }
+            .banner-pill {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบหัวด้านบน -->
+    <header class="top-header">
+        <div class="header-inner">
+            <div class="header-title">ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</div>
+            <a href="index.html" class="btn-home">หน้าแรก</a>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- ช่องค้นหา -->
+        <div class="search-section">
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="ค้นหา ชื่อ-สกุล, หมายเลข, ชื่อเล่น..." oninput="filterMembers()">
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ผลการค้นหา -->
+        <div id="searchResults" class="search-results"></div>
+
+        <!-- แบนเนอร์หัวข้อ + ธงราชนาวี -->
+        <section class="hero-banner">
+            <div class="flag-box">
+                <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
+            </div>
+
+            <div class="banner-center">
+                <div class="banner-pill">
+                    <h2>เลือกห้องเรียนเพื่อเปิดสมุดทำเนียบรุ่น</h2>
+                </div>
+                <p class="banner-sub">แตะที่ตราประจำห้องทั้ง ๔ ห้อง หรือพิมพ์ค้นหาชื่อในช่องด้านบน</p>
+            </div>
+
+            <div class="flag-box">
+                <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
+            </div>
+        </section>
+
+        <!-- การ์ด 4 ห้องเรียน -->
+        <section class="rooms-grid">
+            <div class="room-card room-1" onclick="openRoom(1)">
+                <div class="room-img-wrap"><img src="ตราห้อง1.png" alt="ห้อง 1"></div>
+                <div class="room-footer">
+                    <div class="ribbon-border"><div class="ribbon-inner">ROOM ๑</div></div>
+                </div>
+            </div>
+
+            <div class="room-card room-2" onclick="openRoom(2)">
+                <div class="room-img-wrap"><img src="ตราห้อง2.png" alt="ห้อง 2"></div>
+                <div class="room-footer">
+                    <div class="ribbon-border"><div class="ribbon-inner">ROOM ๒</div></div>
+                </div>
+            </div>
+
+            <div class="room-card room-3" onclick="openRoom(3)">
+                <div class="room-img-wrap"><img src="ตราห้อง3.png" alt="ห้อง 3"></div>
+                <div class="room-footer">
+                    <div class="ribbon-border"><div class="ribbon-inner">ROOM ๓</div></div>
+                </div>
+            </div>
+
+            <div class="room-card room-4" onclick="openRoom(4)">
+                <div class="room-img-wrap"><img src="ตราห้อง4.png" alt="ห้อง 4"></div>
+                <div class="room-footer">
+                    <div class="ribbon-border"><div class="ribbon-inner">ROOM ๔</div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // เพิ่มรายชื่อสมาชิกแต่ละห้องได้ที่นี่ หรือเชื่อมต่อจาก Firebase เพิ่มเติม
+        const members = [];
+
+        function openRoom(roomNum) {
+            window.location.href = 'room.html?room=' + roomNum;
+        }
+
+        function filterMembers() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const box = document.getElementById('searchResults');
+            if (!q) {
+                box.classList.remove('show');
+                box.innerHTML = '';
+                return;
+            }
+            const matched = members.filter(m =>
+                (m.name && m.name.toLowerCase().includes(q)) ||
+                (m.nickname && m.nickname.toLowerCase().includes(q)) ||
+                (m.code && m.code.toLowerCase().includes(q))
+            );
+            box.classList.add('show');
+            if (matched.length === 0) {
+                box.innerHTML = '<div style="text-align:center;color:#94a3b8;">ไม่พบข้อมูลที่ค้นหา</div>';
+            } else {
+                box.innerHTML = matched.map(m =>
+                    `<div class="search-result-item" style="cursor:pointer;" onclick="openRoom(${m.room})"><span>${m.name} ${m.nickname ? '(' + m.nickname + ')' : ''}</span><span style="color:#ffe680;">ห้อง ${m.room}</span></div>`
+                ).join('');
+            }
+        }
+    </script>
+
+</body>
+</html>
