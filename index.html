@@ -1,250 +1,241 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-  body, html {
-    height: 100%;
-    font-family: 'Prompt', sans-serif;
-    overflow-x: hidden;
-  }
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Sarabun', sans-serif;
+            background-color: #0b192c;
+            color: #ffffff;
+            overflow: hidden;
+        }
 
-<<<<<<< HEAD
-  /* พื้นหลังหลัก เชื่อมต่อกับไฟล์ รูปภาพหน้าปก.png */
-  .hero-section {
-    background-image: url('รูปภาพหน้าปก.png');
-=======
-  /* พื้นหลังหลัก */
-  .hero-section {
-    background-image: url('bg.jpg'); /* <-- เปลี่ยนชื่อไฟล์รูปพื้นหลังให้ตรงกับใน GitHub ของคุณ */
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-    background-color: #1c2833;
-    min-height: 100vh;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-  }
+        /* ================= ส่วนที่ 1: ป๊อปอัป (เครื่องหมายพรรค-เหล่า) ================= */
+        #welcomePopup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 10, 20, 0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 16px;
+        }
 
-  /* แถบด้านบน: โลโก้ + เมนู */
-  .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 30px;
-    width: 100%;
-    z-index: 10;
-  }
+        .popup-box {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: linear-gradient(180deg, #102542 0%, #071324 100%);
+            border: 3px solid #d4af37;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9), 0 0 20px rgba(212, 175, 55, 0.4);
+        }
 
-  .logo img {
-    width: 115px;
-    height: auto;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
-  }
+        .popup-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
 
-  /* กรอบเมนูขวาบน */
-  .nav-menu {
-    background: linear-gradient(180deg, #1b365d 0%, #0d1f3a 100%);
-    border: 2px solid #d4af37;
-    border-radius: 6px;
-    padding: 10px 0;
-    display: flex;
-    align-items: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-  }
+        .popup-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffe680;
+            flex: 1;
+            text-align: center;
+            padding-left: 34px;
+        }
 
-  .nav-menu a {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 1.05rem;
-    padding: 0 28px;
-<<<<<<< HEAD
-    border-right: 1px solid rgba(212, 175, 55, 0.5);
-=======
-    border-right: 1px solid rgba(212, 175, 55, 0.5); /* เส้นคั่นสีทองจางๆ */
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-    transition: color 0.2s;
-  }
+        .btn-close-x {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
+            color: #ffffff;
+            border: 2px solid #ffe680;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-  .nav-menu a:last-child {
-<<<<<<< HEAD
-    border-right: none;
-=======
-    border-right: none; /* เอาเส้นคั่นตัวสุดท้ายออก */
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-  }
+        .popup-img {
+            width: 100%;
+            max-height: 55vh;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: #050d1a;
+            display: block;
+            margin: 0 auto;
+        }
 
-  .nav-menu a:hover {
-    color: #ffd700;
-  }
+        .btn-popup-enter {
+            margin-top: 14px;
+            background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
+            color: #ffffff;
+            border: 2.5px solid #ffe680;
+            border-radius: 50px;
+            padding: 10px 48px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+        }
 
-  /* แถบข้อความตรงกลาง */
-  .title-banner {
-<<<<<<< HEAD
-    background-color: rgba(15, 25, 40, 0.45);
-=======
-    background-color: rgba(15, 25, 40, 0.45); /* พื้นหลังสีเข้มโปร่งแสงให้อ่านง่ายขึ้น */
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-    backdrop-filter: blur(2px);
-    width: 100%;
-    padding: 25px 15px;
-    text-align: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-<<<<<<< HEAD
-    margin: auto 0;
-=======
-    margin: auto 0; /* จัดให้อยู่กึ่งกลางแนวตั้งพอดี */
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-  }
+        /* ================= ส่วนที่ 2: หน้าปกหลัก ================= */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #09172b;
+        }
 
-  .title-banner h1 {
-    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1.25;
-    text-shadow: 
-      -2px -2px 0 #1a1a1a,  
-       2px -2px 0 #1a1a1a,
-      -2px  2px 0 #1a1a1a,
-       2px  2px 0 #1a1a1a,
-       0px  5px 12px rgba(0,0,0,0.8);
-  }
+        .bg-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
 
-<<<<<<< HEAD
-  /* ส่วนปุ่มด้านล่าง */
-=======
-  /* ส่วนปุ่มด้านล่าง (แก้ไขให้มีปุ่มเดียว ไม่ซ้อนกัน) */
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-  .bottom-action {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 45px;
-    z-index: 10;
-  }
+        /* กรอบเมนูขอบทองเส้นเดียวคมๆ (ขยายครอบปิดขอบซ้อน 2 ชั้นในรูปจนมิด) */
+        .single-border-nav {
+            position: absolute;
+            top: 3.6%;
+            right: 1.9%;
+            z-index: 30;
+            background: linear-gradient(90deg, #aa7c11, #ffe680, #d4af37, #aa7c11);
+            padding: 2.5px; /* เส้นทองเส้นเดียวคมชัด */
+            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+        }
 
-  .btn-enter {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    background: linear-gradient(180deg, #f5d061 0%, #c8962e 100%);
-    color: #111111;
-    font-size: 1.4rem;
-    font-weight: 700;
-    text-decoration: none;
-    padding: 14px 45px;
-    border: 2px solid #fff3b0;
-<<<<<<< HEAD
-    border-radius: 50px;
-=======
-    border-radius: 50px; /* ทำเป็นทรงแคปซูลขอบมนเหมือนในรูป */
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
+        .single-border-nav-inner {
+            background: linear-gradient(180deg, #1b3d6d 0%, #09172b 100%);
+            padding: 15px 122px; /* ปิดทับกรอบเดิมทั้งหมดจนเหลือขอบทองแค่เส้นเดียว */
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            clip-path: polygon(16.5px 0%, calc(100% - 16.5px) 0%, 100% 50%, calc(100% - 16.5px) 100%, 16.5px 100%, 0% 50%);
+        }
 
-  .btn-enter:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.6);
-    background: linear-gradient(180deg, #ffe07d 0%, #d9a536 100%);
-  }
+        .single-border-nav-inner a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
+            transition: color 0.2s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
 
-<<<<<<< HEAD
-=======
-  /* ไอคอนสมอเรือในปุ่ม */
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-  .anchor-icon {
-    font-size: 1.4rem;
-    color: #3b2800;
-  }
+        .single-border-nav-inner a:hover, .single-border-nav-inner a:active {
+            color: #ffe680;
+            transform: scale(1.05);
+        }
 
-<<<<<<< HEAD
-=======
-  /* ปรับแต่งสำหรับหน้าจอมือถือ/แท็บเล็ตแนวตั้ง */
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-  @media (max-width: 650px) {
-    .top-bar {
-      flex-direction: column;
-      gap: 15px;
-      padding: 15px;
-    }
-    .logo img {
-      width: 90px;
-    }
-    .nav-menu a {
-      padding: 0 18px;
-      font-size: 0.95rem;
-    }
-    .btn-enter {
-      font-size: 1.2rem;
-      padding: 12px 35px;
-    }
-  }
-</style>
+        .nav-divider {
+            width: 1.5px;
+            height: 15px;
+            background-color: rgba(255, 230, 128, 0.55);
+        }
+
+        /* พื้นที่กดโปร่งใส ทับปุ่มสีทองและตราสมอต้นฉบับในรูป */
+        .transparent-enter-area {
+            position: absolute;
+            bottom: 10.5%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 340px;
+            height: 85px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 30;
+            background: transparent;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .single-border-nav { top: 4.2%; right: 1.8%; padding: 2px; }
+            .single-border-nav-inner { padding: 11px 58px; gap: 14px; }
+            .single-border-nav-inner a { font-size: 0.85rem; }
+            .transparent-enter-area {
+                bottom: 11%;
+                width: 260px;
+                height: 65px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <div class="hero-section">
-    <!-- ส่วนบน -->
-    <header class="top-bar">
-      <div class="logo">
-<<<<<<< HEAD
-        <!-- เชื่อมต่อกับไฟล์ school-crest.png -->
-        <img src="school-crest.png" alt="ตราโรงเรียนพันจ่า">
-      </div>
-      
-      <!-- เชื่อมต่อลิงก์เมนูกับไฟล์ HTML ที่มีอยู่จริง -->
-      <nav class="nav-menu">
-        <a href="index.html">หน้าแรก</a>
-        <a href="about.html">เกี่ยวกับ</a>
-        <a href="others.html">อื่นๆ</a>
-=======
-        <!-- เปลี่ยนชื่อไฟล์โลโก้ให้ตรงกับใน GitHub ของคุณ -->
-        <img src="logo.png" alt="ตราโรงเรียนพันจ่า">
-      </div>
-      
-      <nav class="nav-menu">
-        <a href="#home">หน้าแรก</a>
-        <a href="#about">เกี่ยวกับ</a>
-        <a href="#others">อื่นๆ</a>
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-      </nav>
-    </header>
-
-    <!-- ส่วนกลาง -->
-    <main class="title-banner">
-      <h1>ทำเนียบรุ่นพันจ่านักเรียน<br>ประจำปี ๒๕๗๐</h1>
-    </main>
-
-<<<<<<< HEAD
-    <!-- ส่วนล่าง เชื่อมต่อปุ่มกับหน้า directory.html -->
-    <div class="bottom-action">
-      <a href="directory.html" class="btn-enter">
-=======
-    <!-- ส่วนล่าง (ปุ่มเดียวจบ ไม่ซ้อน) -->
-    <div class="bottom-action">
-      <a href="#enter" class="btn-enter">
->>>>>>> 8c6b8ee69048345c4908ab6a78ba2362e406c35b
-        <span>เข้าสู่เว็บไซต์</span>
-        <span class="anchor-icon">⚓</span>
-      </a>
+    <!-- ป๊อปอัป -->
+    <div id="welcomePopup">
+        <div class="popup-box">
+            <div class="popup-top">
+                <div class="popup-title">เครื่องหมายพรรค - เหล่า ทหารเรือ</div>
+                <button type="button" class="btn-close-x" onclick="closeWelcome()" ontouchstart="closeWelcome()">✕</button>
+            </div>
+            
+            <img src="รูปป๊อกอัป.jpeg" alt="เครื่องหมายพรรคเหล่า" class="popup-img">
+            
+            <button type="button" class="btn-popup-enter" onclick="closeWelcome()" ontouchstart="closeWelcome()">เข้าสู่เว็บไซต์</button>
+        </div>
     </div>
-  </div>
+
+    <!-- หน้าปกหลัก -->
+    <div class="hero-container">
+        <img src="รูปภาพหน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
+
+        <!-- กรอบเมนูขอบทองเส้นเดียวคมๆ -->
+        <div class="single-border-nav">
+            <nav class="single-border-nav-inner">
+                <a href="index.html">หน้าแรก</a>
+                <span class="nav-divider"></span>
+                <a href="about.html">เกี่ยวกับ</a>
+                <span class="nav-divider"></span>
+                <a href="others.html">อื่นๆ</a>
+            </nav>
+        </div>
+
+        <!-- พื้นที่กดโปร่งใส วางทับปุ่มสีทองและตราสมอเรือต้นฉบับในรูป -->
+        <a href="directory.html" class="transparent-enter-area" title="เข้าสู่เว็บไซต์"></a>
+    </div>
+
+    <script>
+        function closeWelcome() {
+            var el = document.getElementById('welcomePopup');
+            if (el) el.remove();
+        }
+    </script>
 
 </body>
 </html>
