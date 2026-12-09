@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +28,7 @@
             align-items: center;
         }
 
-        /* ================= ส่วนที่ 1: ป๊อปอัปต้อนรับ ================= */
+        /* ================= ส่วนที่ 1: ป๊อปอัปต้อนรับ และ ป๊อปอัปใส่รหัสผ่าน ================= */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -49,7 +50,7 @@
             background: linear-gradient(180deg, #102542 0%, #071324 100%);
             border: 3px solid #d4af37;
             border-radius: 16px;
-            padding: 16px;
+            padding: 18px;
             text-align: center;
             box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9), 0 0 20px rgba(212, 175, 55, 0.4);
         }
@@ -110,6 +111,34 @@
             font-weight: 800;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+            transition: transform 0.2s;
+        }
+
+        .btn-popup-enter:hover {
+            transform: scale(1.04);
+        }
+
+        /* ช่องกรอกรหัสผ่าน 6 หลัก */
+        .pass-input {
+            width: 85%;
+            padding: 12px;
+            margin: 15px 0 8px;
+            border-radius: 12px;
+            border: 2px solid #d4af37;
+            background: #050d1a;
+            color: #ffe680;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            text-align: center;
+            outline: none;
+        }
+
+        .pass-input::placeholder {
+            font-size: 1rem;
+            letter-spacing: 1px;
+            color: #8a9bb2;
         }
 
         /* ================= ส่วนที่ 2: กรอบหน้าปกหลัก (พอดีจอ 100%) ================= */
@@ -128,7 +157,6 @@
             display: block;
         }
 
-        /* กรอบเมนูขนาดกะทัดรัดและปิดทับกรอบเดิมในรูปสนิท */
         .single-border-nav {
             position: absolute;
             top: 3.4%;
@@ -177,7 +205,6 @@
             background-color: rgba(255, 230, 128, 0.55);
         }
 
-        /* พื้นที่กดโปร่งใสวางทับปุ่ม "เข้าสู่เว็บไซต์" ในรูป */
         .original-enter-link {
             position: absolute;
             bottom: 11.8%;
@@ -216,7 +243,7 @@
 </head>
 <body>
 
-    <!-- ป๊อปอัปต้อนรับ -->
+    <!-- 1. ป๊อปอัปต้อนรับ -->
     <div id="welcomePopup" class="modal-overlay">
         <div class="popup-box">
             <div class="popup-top">
@@ -228,7 +255,25 @@
         </div>
     </div>
 
-    <!-- หน้าปกหลัก -->
+    <!-- 2. ป๊อปอัปกรอกรหัสผ่าน 6 หลัก (Firebase Auth) -->
+    <div id="authPopup" class="modal-overlay" style="display: none;">
+        <div class="popup-box">
+            <div class="popup-top">
+                <div class="popup-title">ยืนยันตัวตนเข้าสู่ทำเนียบรุ่น</div>
+                <button type="button" class="btn-close-x" onclick="closeAuthModal()">✕</button>
+            </div>
+            <p style="color: #d0d8e5; font-size: 0.95rem; margin-top: 5px;">
+                กรุณากรอกรหัสผ่านประจำรุ่น 6 หลัก
+            </p>
+            <input type="password" id="passcodeInput" class="pass-input" maxlength="6" placeholder="รหัสผ่าน 6 หลัก" onkeyup="if(event.key==='Enter') verifyPasscode()">
+            <p id="authError" style="color: #ff6b6b; font-size: 0.9rem; display: none; margin-top: 5px;">
+                ❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่
+            </p>
+            <button type="button" id="btnVerify" class="btn-popup-enter" onclick="verifyPasscode()">ยืนยันรหัสผ่าน</button>
+        </div>
+    </div>
+
+    <!-- 3. หน้าปกหลัก -->
     <div class="hero-wrapper">
         <img src="รูปภาพหน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
 
@@ -242,16 +287,4 @@
             </nav>
         </div>
 
-        <!-- ลิงก์เข้าหน้า directory.html -->
-        <a href="directory.html" class="original-enter-link" title="เข้าสู่เว็บไซต์"></a>
-    </div>
-
-    <script>
-        function closeWelcome() {
-            var el = document.getElementById('welcomePopup');
-            if (el) el.remove();
-        }
-    </script>
-
-</body>
-</html>
+        <!-- ปุ่มกดเข้าสู่เว็บไซต์ (กดแล้วจะเด้งช่องใส่รหัสผ่าน) -->
