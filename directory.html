@@ -1,269 +1,109 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --navy-dark: #051124;
-            --navy-bg: #081a36;
-            --gold-light: #fbe18d;
-            --gold-mid: #d4af37;
-            --gold-dark: #9c7615;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Prompt', 'Sarabun', sans-serif;
-            background: radial-gradient(circle at center, #0e2a54 0%, var(--navy-dark) 100%);
-            color: #ffffff;
-            min-height: 100vh;
-            padding-bottom: 60px;
-        }
-
-        /* 1. แถบเมนูด้านบนสุด */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 40px;
-            background-color: rgba(5, 17, 36, 0.9);
-            border-bottom: 2px solid var(--gold-mid);
-        }
-        .navbar-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--gold-light);
-            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
-        }
-        .btn-home {
-            background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 100%);
-            color: var(--navy-dark);
-            text-decoration: none;
-            padding: 8px 26px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
-            transition: transform 0.2s;
-        }
-        .btn-home:hover { transform: scale(1.05); }
-
-        /* 2. ช่องค้นหารายชื่อ */
-        .search-container { max-width: 550px; margin: 25px auto 15px; padding: 0 20px; }
-        .search-box {
-            width: 100%;
-            padding: 12px 25px;
-            border-radius: 30px;
-            border: 1.5px solid var(--gold-mid);
-            background-color: rgba(5, 17, 36, 0.75);
-            color: #ffffff;
-            font-family: 'Sarabun', sans-serif;
-            font-size: 1rem;
-            outline: none;
-            text-align: center;
-        }
-        .search-box::placeholder { color: #a0b2c6; }
-
-        /* 3. ธงราชนาวี และ หัวข้อหลัก */
-        .header-banner {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 35px;
-            margin: 20px auto 35px;
-            padding: 0 20px;
-            text-align: center;
-        }
-        .navy-flag {
-            width: 115px;
-            height: auto;
-            border: 2px solid var(--gold-mid);
-            border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
-        }
-        .header-text-box h1 {
-            display: inline-block;
-            font-size: 1.8rem;
-            color: var(--gold-light);
-            border: 2px solid var(--gold-mid);
-            border-radius: 50px;
-            padding: 10px 45px;
-            background: rgba(8, 26, 54, 0.85);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
-            margin-bottom: 10px;
-        }
-        .header-text-box p { color: #d0d8e5; font-size: 0.95rem; }
-
-        /* 4. ส่วนกลาง: ชาติ เกียรติ วินัย กล้าหาญ และ ผู้บังคับบัญชา */
-        .center-grid {
-            max-width: 1150px;
-            margin: 0 auto 45px;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            gap: 20px;
-        }
-        .motto-column {
-            display: flex;
-            flex-direction: column;
-            gap: 75px;
-            align-items: center;
-        }
-        /* ป้ายริบบิ้น ชาติ เกียรติ วินัย กล้าหาญ ขนาดเท่ากันทุกอัน */
-        .ribbon-badge {
-            width: 240px;
-            height: 56px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold-light) 50%, var(--gold-dark) 100%);
-            color: var(--navy-dark);
-            font-size: 1.55rem;
-            font-weight: 700;
-            clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            user-select: none;
-        }
-        .command-column {
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-            align-items: center;
-        }
-
-        /* 5. การ์ดตราสัญลักษณ์ (ลายตารางกากบาท + ฐานทอง + ตัวหนังสือทอง) */
-        .crest-card {
-            width: 260px;
-            border: 2px solid var(--gold-mid);
-            border-radius: 16px;
-            overflow: hidden;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
-            transition: all 0.25s ease;
-            background-color: #091d3e;
-        }
-        .crest-card:hover {
-            transform: translateY(-7px);
-            border-color: var(--gold-light);
-            box-shadow: 0 14px 30px rgba(212, 175, 55, 0.45);
-        }
-        .crest-top {
-            padding: 20px 15px 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #081a38;
-            background-image: 
-                linear-gradient(45deg, rgba(255,255,255,0.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.03) 75%, rgba(255,255,255,0.03)),
-                linear-gradient(-45deg, rgba(255,255,255,0.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.03) 75%, rgba(255,255,255,0.03));
-            background-size: 36px 36px;
-        }
-        .crest-img {
-            width: 155px;
-            height: 155px;
-            object-fit: contain;
-            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.75));
-        }
-        .crest-bottom {
-            background: linear-gradient(180deg, #f5d370 0%, #c89d28 55%, #9e7614 100%);
-            padding: 10px 14px;
-            border-top: 2px solid #fff0b3;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .pill-label {
-            width: 100%;
-            height: 36px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 16px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: #fbe18d;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.9);
-            clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%);
-            box-shadow: inset 0 1px 2px rgba(255,255,255,0.35);
-        }
-        .pill-label::before,
-        .pill-label::after {
-            content: "◆";
-            font-size: 0.65rem;
-            color: #fbe18d;
-        }
-
-        /* สีป้ายแต่ละหมวด */
-        .bg-navy-pill { background: linear-gradient(180deg, #163d7a 0%, #0b2247 100%); }
-        .bg-red-pill { background: linear-gradient(180deg, #a61c1c 0%, #690d0d 100%); }
-        .bg-green-pill { background: linear-gradient(180deg, #1b7a40 0%, #0f4d26 100%); }
-        .bg-yellow-pill { background: linear-gradient(180deg, #b88614 0%, #7a5606 100%); }
-        .bg-blue-pill { background: linear-gradient(180deg, #1862b5 0%, #0d3b70 100%); }
-
-        /* 6. แถวเลือกห้องเรียนด้านล่าง (ROOM ๑ - ๔) */
-        .rooms-grid {
-            max-width: 1150px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 22px;
-            justify-items: center;
-        }
-
-        @media (max-width: 1120px) {
-            .rooms-grid { grid-template-columns: repeat(2, 1fr); max-width: 600px; }
-        }
-        @media (max-width: 850px) {
-            .center-grid { grid-template-columns: 1fr; }
-            .motto-column { flex-direction: row; justify-content: center; gap: 15px; }
-            .ribbon-badge { width: 170px; height: 48px; font-size: 1.25rem; }
-        }
-        @media (max-width: 600px) {
-            .navbar { padding: 12px 15px; }
-            .navbar-title { font-size: 1rem; }
-            .header-banner { flex-direction: column; gap: 15px; }
-            .header-text-box h1 { font-size: 1.3rem; padding: 8px 20px; }
-            .rooms-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root { --navy-dark:#051124; --gold-light:#fbe18d; --gold-mid:#d4af37; --gold-dark:#9c7615; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(circle at center,#0e2a54 0%,var(--navy-dark) 100%); color:#fff; min-height:100vh; padding-bottom:60px; }
+.navbar { display:flex; justify-content:space-between; align-items:center; padding:15px 40px; background:rgba(5,17,36,.9); border-bottom:2px solid var(--gold-mid); }
+.navbar-title { font-size:1.25rem; font-weight:700; color:var(--gold-light); text-shadow:0 2px 4px rgba(0,0,0,.6); }
+.btn-home { background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold-mid) 100%); color:var(--navy-dark); text-decoration:none; padding:8px 26px; border-radius:20px; font-weight:700; font-size:.95rem; box-shadow:0 2px 8px rgba(212,175,55,.4); transition:transform .2s; }
+.btn-home:hover { transform:scale(1.05); }
+.search-container { max-width:550px; margin:25px auto 15px; padding:0 20px; }
+.search-box { width:100%; padding:12px 25px; border-radius:30px; border:1.5px solid var(--gold-mid); background:rgba(5,17,36,.75); color:#fff; font-family:'Sarabun',sans-serif; font-size:1rem; outline:none; text-align:center; }
+.search-box::placeholder { color:#a0b2c6; }
+.header-banner { display:flex; justify-content:center; align-items:center; gap:35px; margin:20px auto 35px; padding:0 20px; text-align:center; }
+.navy-flag { width:115px; height:auto; border:2px solid var(--gold-mid); border-radius:6px; box-shadow:0 4px 12px rgba(0,0,0,.6); }
+.header-text-box h1 { display:inline-block; font-size:1.8rem; color:var(--gold-light); border:2px solid var(--gold-mid); border-radius:50px; padding:10px 45px; background:rgba(8,26,54,.85); box-shadow:0 0 15px rgba(212,175,55,.25); margin-bottom:10px; }
+.header-text-box p { color:#d0d8e5; font-size:.95rem; }
+.center-grid { max-width:1150px; margin:0 auto 45px; padding:0 20px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:20px; }
+.motto-column { display:flex; flex-direction:column; gap:75px; align-items:center; }
+.ribbon-badge { width:240px; height:56px; display:flex; justify-content:center; align-items:center; background:linear-gradient(90deg,var(--gold-dark) 0%,var(--gold-light) 50%,var(--gold-dark) 100%); color:var(--navy-dark); font-size:1.55rem; font-weight:700; clip-path:polygon(10% 0%,90% 0%,100% 50%,90% 100%,10% 100%,0% 50%); box-shadow:0 5px 15px rgba(0,0,0,.5); user-select:none; }
+.command-column { display:flex; flex-direction:column; gap:28px; align-items:center; }
+.crest-card { width:260px; border:2px solid var(--gold-mid); border-radius:16px; overflow:hidden; text-decoration:none; display:flex; flex-direction:column; box-shadow:0 10px 25px rgba(0,0,0,.7); transition:all .25s ease; background:#091d3e; }
+.crest-card:hover { transform:translateY(-7px); border-color:var(--gold-light); box-shadow:0 14px 30px rgba(212,175,55,.45); }
+.crest-top { padding:20px 15px 15px; display:flex; justify-content:center; align-items:center; background-color:#081a38; background-image:linear-gradient(45deg,rgba(255,255,255,.03) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.03) 75%,rgba(255,255,255,.03)),linear-gradient(-45deg,rgba(255,255,255,.03) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.03) 75%,rgba(255,255,255,.03)); background-size:36px 36px; }
+.crest-img { width:155px; height:155px; object-fit:contain; filter:drop-shadow(0 6px 10px rgba(0,0,0,.75)); }
+.crest-bottom { background:linear-gradient(180deg,#f5d370 0%,#c89d28 55%,#9e7614 100%); padding:10px 14px; border-top:2px solid #fff0b3; display:flex; justify-content:center; align-items:center; }
+.pill-label { width:100%; height:36px; display:flex; justify-content:space-between; align-items:center; padding:0 16px; font-weight:700; font-size:.95rem; color:#fbe18d; text-shadow:0 1px 3px rgba(0,0,0,.9); clip-path:polygon(8% 0%,92% 0%,100% 50%,92% 100%,8% 100%,0% 50%); box-shadow:inset 0 1px 2px rgba(255,255,255,.35); }
+.pill-label::before,.pill-label::after { content:"◆"; font-size:.65rem; color:#fbe18d; }
+.bg-navy-pill { background:linear-gradient(180deg,#163d7a 0%,#0b2247 100%); }
+.bg-red-pill { background:linear-gradient(180deg,#a61c1c 0%,#690d0d 100%); }
+.bg-green-pill { background:linear-gradient(180deg,#1b7a40 0%,#0f4d26 100%); }
+.bg-yellow-pill { background:linear-gradient(180deg,#b88614 0%,#7a5606 100%); }
+.bg-blue-pill { background:linear-gradient(180deg,#1862b5 0%,#0d3b70 100%); }
+.rooms-grid { max-width:1150px; margin:0 auto; padding:0 20px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; justify-items:center; }
+@media (max-width:1120px) { .rooms-grid { grid-template-columns:repeat(2,1fr); max-width:600px; } }
+@media (max-width:850px) { .center-grid { grid-template-columns:1fr; } .motto-column { flex-direction:row; justify-content:center; gap:15px; } .ribbon-badge { width:170px; height:48px; font-size:1.25rem; } }
+@media (max-width:600px) { .navbar { padding:12px 15px; } .navbar-title { font-size:1rem; } .header-banner { flex-direction:column; gap:15px; } .header-text-box h1 { font-size:1.3rem; padding:8px 20px; } .rooms-grid { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
-
-    <nav class="navbar">
-        <div class="navbar-title">ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</div>
-        <a href="index.html" class="btn-home">หน้าแรก</a>
-    </nav>
-
-    <div class="search-container">
-        <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหา ชื่อ-สกุล, หมายเลข, ชื่อเล่น..." onkeyup="searchMember(event)">
+<nav class="navbar">
+    <div class="navbar-title">ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</div>
+    <a href="index.html" class="btn-home">หน้าแรก</a>
+</nav>
+<div class="search-container">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหา ชื่อ-สกุล, หมายเลข, ชื่อเล่น..." onkeyup="searchMember(event)">
+</div>
+<header class="header-banner">
+    <img src="mages/navy-flag.jpg" alt="ธงราชนาวี" class="navy-flag">
+    <div class="header-text-box">
+        <h1>เลือกห้องเรียนเพื่อเปิดสมุดทำเนียบรุ่น</h1>
+        <p>แตะที่ตราประจำห้องทั้ง ๔ ห้อง หรือพิมพ์ค้นหาชื่อในช่องด้านบน</p>
     </div>
-
-    <header class="header-banner">
-        <img src="mages/navy-flag.jpg" alt="ธงราชนาวี" class="navy-flag">
-        <div class="header-text-box">
-            <h1>เลือกห้องเรียนเพื่อเปิดสมุดทำเนียบรุ่น</h1>
-            <p>แตะที่ตราประจำห้องทั้ง ๔ ห้อง หรือพิมพ์ค้นหาชื่อในช่องด้านบน</p>
-        </div>
-        <img src="mages/navy-flag.jpg" alt="ธงราชนาวี" class="navy-flag">
-    </header>
-
-    <section class="center-grid">
-        <div class="motto-column">
-            <div class="ribbon-badge">ชาติ</div>
-            <div class="ribbon-badge">วินัย</div>
-        </div>
-
-        <div class="command-column">
-            <a href="commander.html" class="crest-card">
-                <div class="crest-top">
-                    <img src="รูปตราผู้บังคับบัญชา.png" alt="ตราผู้บังคับบัญชา" class="crest-img">
-                </div>
+    <img src="mages/navy-flag.jpg" alt="ธงราชนาวี" class="navy-flag">
+</header>
+<section class="center-grid">
+    <div class="motto-column">
+        <div class="ribbon-badge">ชาติ</div>
+        <div class="ribbon-badge">วินัย</div>
+    </div>
+    <div class="command-column">
+        <a href="commander.html" class="crest-card">
+            <div class="crest-top"><img src="รูปตราผู้บังคับบัญชา.png" alt="ตราผู้บังคับบัญชา" class="crest-img"></div>
+            <div class="crest-bottom"><span class="pill-label bg-navy-pill">ผู้บังคับบัญชา</span></div>
+        </a>
+        <a href="admin.html" class="crest-card">
+            <div class="crest-top"><img src="นักเรียนปกครอง.png" alt="ตรานักเรียนปกครอง" class="crest-img"></div>
+            <div class="crest-bottom"><span class="pill-label bg-red-pill">นักเรียนปกครอง</span></div>
+        </a>
+    </div>
+    <div class="motto-column">
+        <div class="ribbon-badge">เกียรติ</div>
+        <div class="ribbon-badge">กล้าหาญ</div>
+    </div>
+</section>
+<section class="rooms-grid">
+    <a href="room1.html" class="crest-card">
+        <div class="crest-top"><img src="ตราห้อง1.png" alt="ตราห้อง ๑" class="crest-img"></div>
+        <div class="crest-bottom"><span class="pill-label bg-red-pill">ROOM ๑</span></div>
+    </a>
+    <a href="room2.html" class="crest-card">
+        <div class="crest-top"><img src="ตราห้อง2.png" alt="ตราห้อง ๒" class="crest-img"></div>
+        <div class="crest-bottom"><span class="pill-label bg-green-pill">ROOM ๒</span></div>
+    </a>
+    <a href="room3.html" class="crest-card">
+        <div class="crest-top"><img src="ตราห้อง3.png" alt="ตราห้อง ๓" class="crest-img"></div>
+        <div class="crest-bottom"><span class="pill-label bg-yellow-pill">ROOM ๓</span></div>
+    </a>
+    <a href="room4.html" class="crest-card">
+        <div class="crest-top"><img src="ตราห้อง4.png" alt="ตราห้อง ๔" class="crest-img"></div>
+        <div class="crest-bottom"><span class="pill-label bg-blue-pill">ROOM ๔</span></div>
+    </a>
+</section>
+<script>
+function searchMember(event) {
+    if (event.key === 'Enter') {
+        const keyword = document.getElementById('searchInput').value.trim();
+        if (keyword) { window.location.href = `all_members.html?q=${encodeURIComponent(keyword)}`; }
+    }
+}
+</script>
+</body>
+</html>
