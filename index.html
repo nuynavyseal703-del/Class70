@@ -85,6 +85,10 @@
             transition: transform 0.15s ease;
         }
 
+        .btn-close-x:hover {
+            transform: scale(1.1);
+        }
+
         .btn-close-x:active {
             transform: scale(0.9);
         }
@@ -112,7 +116,12 @@
             font-weight: 800;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
-            transition: transform 0.15s ease;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn-popup-enter:hover {
+            filter: brightness(1.15);
+            transform: scale(1.04);
         }
 
         .btn-popup-enter:active {
@@ -184,7 +193,7 @@
             background-color: rgba(255, 230, 128, 0.55);
         }
 
-        /* ปุ่มเข้าสู่เว็บไซต์แบบเด้งดึ๋ง (Bouncy Interactive Button) วางทับปุ่มทองในรูปเป๊ะ */
+        /* ปุ่มเข้าสู่เว็บไซต์แบบเด้งดึ๋ง */
         .bouncy-enter-btn {
             position: absolute;
             bottom: 8.6%;
@@ -208,12 +217,10 @@
             font-weight: 800;
             letter-spacing: 0.5px;
             line-height: 1;
-            /* แอนิเมชันเด้งนุ่มนวล */
             transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease;
             animation: subtlePulse 2.8s infinite ease-in-out;
         }
 
-        /* จังหวะเด้งเรียกร้องความสนใจเบาๆ */
         @keyframes subtlePulse {
             0%, 100% {
                 transform: translateX(-50%) scale(1);
@@ -225,7 +232,6 @@
             }
         }
 
-        /* เมื่อเอาเมาส์ชี้ ปุ่มจะเด้งขยายขึ้น */
         .bouncy-enter-btn:hover {
             animation: none;
             transform: translateX(-50%) translateY(-4px) scale(1.07);
@@ -233,7 +239,6 @@
             filter: brightness(1.06);
         }
 
-        /* เมื่อคลิกหรือแตะนิ้ว ปุ่มจะยุบเด้งลงเหมือนกดปุ่มจริง */
         .bouncy-enter-btn:active {
             animation: none;
             transform: translateX(-50%) translateY(2px) scale(0.92);
@@ -251,15 +256,15 @@
 </head>
 <body>
 
-    <!-- ป๊อปอัป -->
-    <div id="welcomePopup">
-        <div class="popup-box">
+    <!-- ป๊อปอัป (คลิกปุ่ม X, ปุ่มเข้าสู่เว็บไซต์ หรือพื้นที่ว่างรอบๆ เพื่อปิดได้ทันที) -->
+    <div id="welcomePopup" onclick="closeWelcome()">
+        <div class="popup-box" onclick="event.stopPropagation()">
             <div class="popup-top">
                 <div class="popup-title">เครื่องหมายพรรค - เหล่า ทหารเรือ</div>
-                <button type="button" class="btn-close-x" onclick="closeWelcome()" ontouchstart="closeWelcome()">✕</button>
+                <button type="button" class="btn-close-x" onclick="closeWelcome()">✕</button>
             </div>
             <img src="รูปป๊อกอัป.jpeg" alt="เครื่องหมายพรรคเหล่า" class="popup-img">
-            <button type="button" class="btn-popup-enter" onclick="closeWelcome()" ontouchstart="closeWelcome()">เข้าสู่เว็บไซต์</button>
+            <button type="button" class="btn-popup-enter" onclick="closeWelcome()">เข้าสู่เว็บไซต์</button>
         </div>
     </div>
 
