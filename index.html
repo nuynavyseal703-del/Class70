@@ -19,118 +19,75 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
 .popup-img { width:100%; max-height:55vh; object-fit:contain; border-radius:8px; border:1px solid rgba(212,175,55,.4); background:#050d1a; display:block; margin:0 auto; }
 .btn-popup-enter { margin-top:14px; background:linear-gradient(180deg,#25528f 0%,#0c1f3a 100%); color:#fff; border:2.5px solid #ffe680; border-radius:50px; padding:10px 48px; font-family:'Sarabun',sans-serif; font-size:1.2rem; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.8); }
 
-/* ================= เกราะโลหะตัดมุมมีร่องบากด้านข้างตามแบบเป๊ะ ================= */
-.tactical-frame {
-    position: relative;
-    width: 100%;
-    max-width: 450px;
-    background: linear-gradient(145deg, #7c8792 0%, #3a424a 45%, #1c2228 100%);
-    padding: 11px;
-    /* รูปทรงเกราะตัดมุม 8 เหลี่ยมพร้อมร่องบากซ้าย-ขวา */
-    clip-path: polygon(
-        24px 0%, calc(100% - 24px) 0%, 100% 24px,
-        100% 34%, calc(100% - 6px) 38%, calc(100% - 6px) 62%, 100% 66%,
-        100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0% calc(100% - 24px),
-        0% 66%, 6px 62%, 6px 38%, 0% 34%, 0% 24px
-    );
-    filter: drop-shadow(0 22px 45px rgba(0,0,0,.95));
-}
-.tactical-inner {
-    position: relative;
-    background: radial-gradient(circle at 50% 25%, #1b3152 0%, #0a1526 65%, #050a12 100%);
-    border: 2px solid #d4af37;
-    padding: 24px 20px 28px;
-    text-align: center;
-    clip-path: polygon(
-        18px 0%, calc(100% - 18px) 0%, 100% 18px,
-        100% 34%, calc(100% - 5px) 38%, calc(100% - 5px) 62%, 100% 66%,
-        100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0% calc(100% - 18px),
-        0% 66%, 5px 62%, 5px 38%, 0% 34%, 0% 18px
-    );
-}
-/* หมุดเหล็กยึด 8 จุดตามขอบเกราะ */
+/* กล่องกรอกรหัสผ่านสไตล์เกราะเหล็กดุดัน */
+.tactical-frame { position:relative; width:100%; max-width:450px; background:linear-gradient(145deg,#7c8792 0%,#3a424a 45%,#1c2228 100%); padding:11px; clip-path:polygon(24px 0%,calc(100% - 24px) 0%,100% 24px,100% 34%,calc(100% - 6px) 38%,calc(100% - 6px) 62%,100% 66%,100% calc(100% - 24px),calc(100% - 24px) 100%,24px 100%,0% calc(100% - 24px),0% 66%,6px 62%,6px 38%,0% 34%,0% 24px); filter:drop-shadow(0 22px 45px rgba(0,0,0,.95)); }
+.tactical-inner { position:relative; background:radial-gradient(circle at 50% 25%,#1b3152 0%,#0a1526 65%,#050a12 100%); border:2px solid #d4af37; padding:24px 20px 28px; text-align:center; clip-path:polygon(18px 0%,calc(100% - 18px) 0%,100% 18px,100% 34%,calc(100% - 5px) 38%,calc(100% - 5px) 62%,100% 66%,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0% calc(100% - 18px),0% 66%,5px 62%,5px 38%,0% 34%,0% 18px); }
 .rivet { position:absolute; width:8px; height:8px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#e2e8f0,#334155); box-shadow:0 1px 3px #000; z-index:6; }
-.r-tl { top:18px; left:18px; } .r-tr { top:18px; right:18px; }
-.r-bl { bottom:18px; left:18px; } .r-br { bottom:18px; right:18px; }
-.r-ml1 { top:32%; left:5px; } .r-ml2 { bottom:32%; left:5px; }
-.r-mr1 { top:32%; right:5px; } .r-mr2 { bottom:32%; right:5px; }
-
+.r-tl { top:18px; left:18px; } .r-tr { top:18px; right:18px; } .r-bl { bottom:18px; left:18px; } .r-br { bottom:18px; right:18px; }
+.r-ml1 { top:32%; left:5px; } .r-ml2 { bottom:32%; left:5px; } .r-mr1 { top:32%; right:5px; } .r-mr2 { bottom:32%; right:5px; }
 .tactical-close { position:absolute; top:14px; right:14px; z-index:10; }
-
-/* โลโก้ ENIGMA ขนาดใหญ่เต็มวง */
-.enigma-crest {
-    width: 170px;
-    height: 170px;
-    object-fit: cover;
-    transform: scale(1.06); /* ซูมขยายให้ขอบเหรียญพอดีวงกลมเป๊ะ */
-    border-radius: 50%;
-    border: 3px solid #e5c158;
-    box-shadow: 0 0 28px rgba(212,175,55,.5), 0 10px 22px rgba(0,0,0,.95);
-    margin: 0 auto 16px;
-    display: block;
-    background: #071120;
-}
-.tactical-title { font-size:1.45rem; font-weight:800; color:#f7d774; text-shadow:0 2px 6px rgba(0,0,0,.95); margin-bottom:4px; letter-spacing:0.3px; }
+.enigma-crest { width:170px; height:170px; object-fit:cover; transform:scale(1.06); border-radius:50%; border:3px solid #e5c158; box-shadow:0 0 28px rgba(212,175,55,.5),0 10px 22px rgba(0,0,0,.95); margin:0 auto 16px; display:block; background:#071120; }
+.tactical-title { font-size:1.45rem; font-weight:800; color:#f7d774; text-shadow:0 2px 6px rgba(0,0,0,.95); margin-bottom:4px; }
 .tactical-sub { color:#c2cedd; font-size:0.95rem; margin-bottom:18px; }
-
-/* กรอบปีกโลหะหุ้มช่องกรอกรหัสผ่านตามแบบ */
-.input-armor-wrap {
-    width: 90%;
-    margin: 0 auto;
-    background: linear-gradient(180deg, #68737d 0%, #2d343b 100%);
-    padding: 4px;
-    clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
-    box-shadow: 0 6px 16px rgba(0,0,0,.85);
-}
-.tactical-input {
-    width: 100%;
-    padding: 12px;
-    background: linear-gradient(180deg, #070d17 0%, #101d30 100%);
-    border: 2px solid #d4af37;
-    color: #ffe680;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: 6px;
-    text-align: center;
-    outline: none;
-    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
-}
+.input-armor-wrap { width:90%; margin:0 auto; background:linear-gradient(180deg,#68737d 0%,#2d343b 100%); padding:4px; clip-path:polygon(14px 0%,calc(100% - 14px) 0%,100% 50%,calc(100% - 14px) 100%,14px 100%,0% 50%); box-shadow:0 6px 16px rgba(0,0,0,.85); }
+.tactical-input { width:100%; padding:12px; background:linear-gradient(180deg,#070d17 0%,#101d30 100%); border:2px solid #d4af37; color:#ffe680; font-family:'Sarabun',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:6px; text-align:center; outline:none; clip-path:polygon(12px 0%,calc(100% - 12px) 0%,100% 50%,calc(100% - 12px) 100%,12px 100%,0% 50%); }
 .tactical-input::placeholder { font-size:1.05rem; letter-spacing:1px; color:#8d9cb0; }
+.btn-armor-wrap { display:inline-block; margin-top:20px; background:linear-gradient(180deg,#7a8590 0%,#2b3138 100%); padding:4px; clip-path:polygon(14px 0%,calc(100% - 14px) 0%,100% 50%,calc(100% - 14px) 100%,14px 100%,0% 50%); box-shadow:0 8px 18px rgba(0,0,0,.9); transition:transform .2s; }
+.btn-armor-wrap:hover { transform:scale(1.04); }
+.btn-tactical-submit { background:linear-gradient(180deg,#214a82 0%,#0b1c36 100%); color:#ffe680; border:2px solid #e5c158; padding:10px 46px; font-family:'Sarabun',sans-serif; font-size:1.15rem; font-weight:800; cursor:pointer; clip-path:polygon(12px 0%,calc(100% - 12px) 0%,100% 50%,calc(100% - 12px) 100%,12px 100%,0% 50%); display:block; }
 
-/* ปุ่มยืนยันรหัสผ่านกรอบโลหะทอง */
-.btn-armor-wrap {
-    display: inline-block;
-    margin-top: 20px;
-    background: linear-gradient(180deg, #7a8590 0%, #2b3138 100%);
-    padding: 4px;
-    clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
-    box-shadow: 0 8px 18px rgba(0,0,0,.9);
-    transition: transform .2s;
-}
-.btn-armor-wrap:hover { transform: scale(1.04); }
-.btn-tactical-submit {
-    background: linear-gradient(180deg, #214a82 0%, #0b1c36 100%);
-    color: #ffe680;
-    border: 2px solid #e5c158;
-    padding: 10px 46px;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 1.15rem;
-    font-weight: 800;
-    cursor: pointer;
-    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
-    display: block;
-}
-
-/* หน้าปกหลัก */
+/* ================= หน้าปกใหม่ + ปุ่มโปร่งใสวางตรงตำแหน่งในรูปเป๊ะ ================= */
 .hero-wrapper { position:relative; display:inline-block; line-height:0; box-shadow:0 0 40px rgba(0,0,0,.9); }
 .bg-cover { max-width:100vw; max-height:100vh; width:auto; height:auto; display:block; }
-.single-border-nav { position:absolute; top:3.4%; right:1.8%; width:43.2%; height:9.3%; z-index:30; background:linear-gradient(90deg,#aa7c11,#ffe680,#d4af37,#aa7c11); padding:2px; clip-path:polygon(14px 0%,calc(100% - 14px) 0%,100% 50%,calc(100% - 14px) 100%,14px 100%,0% 50%); filter:drop-shadow(0 4px 10px rgba(0,0,0,.85)); display:flex; }
-.single-border-nav-inner { width:100%; height:100%; background:linear-gradient(180deg,#1b3d6d 0%,#09172b 100%); display:flex; align-items:center; justify-content:space-evenly; padding:0 18px; clip-path:polygon(12.5px 0%,calc(100% - 12.5px) 0%,100% 50%,calc(100% - 12.5px) 100%,12.5px 100%,0% 50%); line-height:1.2; }
-.single-border-nav-inner a { color:#fff; text-decoration:none; font-size:clamp(0.7rem,1.2vw,0.95rem); font-weight:700; white-space:nowrap; }
-.nav-divider { width:1.5px; height:45%; background:rgba(255,230,128,.55); }
-.original-enter-link { position:absolute; bottom:11.8%; left:50%; transform:translateX(-50%); width:26.8%; height:9.8%; border-radius:50px; cursor:pointer; z-index:30; background:transparent; border:none; display:block; animation:ringPulse 2.6s infinite ease-in-out; }
-@keyframes ringPulse { 0%,100%{transform:translateX(-50%) scale(1);box-shadow:0 0 0 0 rgba(255,230,128,0);} 50%{transform:translateX(-50%) scale(1.03);box-shadow:0 0 18px 3px rgba(255,230,128,.65),inset 0 0 10px rgba(255,255,255,.35);} }
+
+/* ปุ่มเมนูโปร่งใสด้านบนขวา (หน้าแรก / เกี่ยวกับ / อื่นๆ) */
+.nav-hotspot {
+    position: absolute;
+    top: 3.8%;
+    height: 8.6%;
+    z-index: 30;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+.nav-hotspot:hover, .nav-hotspot:active {
+    background: rgba(255, 230, 128, 0.18);
+    box-shadow: 0 0 15px rgba(255, 230, 128, 0.6);
+    transform: scale(1.04);
+}
+/* พิกัดตรงตามคำในรูปหน้าปกใหม่เป๊ะ */
+.link-home   { left: 62.5%; width: 9.8%; }  /* ตรงคำว่า หน้าแรก */
+.link-about  { left: 74.8%; width: 9.8%; }  /* ตรงคำว่า เกี่ยวกับ */
+.link-others { left: 86.8%; width: 7.5%; }  /* ตรงคำว่า อื่นๆ */
+
+/* ปุ่มโปร่งใสตรงป้าย "เข้าสู่เว็บไซต์" ด้านล่าง (มีแสงเรือง + เด้งเมื่อแตะ) */
+.enter-hotspot {
+    position: absolute;
+    bottom: 6.8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 27.5%;
+    height: 11.2%;
+    clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+    cursor: pointer;
+    z-index: 30;
+    background: transparent;
+    border: none;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+    animation: goldPulse 2.4s infinite ease-in-out;
+}
+@keyframes goldPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); background: rgba(255, 230, 128, 0); }
+    50% { transform: translateX(-50%) scale(1.03); background: rgba(255, 230, 128, 0.16); }
+}
+.enter-hotspot:hover {
+    animation: none;
+    transform: translateX(-50%) scale(1.06);
+    background: rgba(255, 230, 128, 0.25);
+}
+.enter-hotspot:active {
+    transform: translateX(-50%) scale(0.96);
+    background: rgba(255, 230, 128, 0.35);
+}
 </style>
 </head>
 <body>
@@ -166,17 +123,17 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
     </div>
 </div>
 <div class="hero-wrapper">
+    <!-- ใช้รูปหน้าปกใหม่ของคุณ (ตรวจสอบชื่อไฟล์ใน GitHub ให้ตรงกัน) -->
     <img src="รูปภาพหน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
-    <div class="single-border-nav">
-        <nav class="single-border-nav-inner">
-            <a href="index.html">หน้าแรก</a><span class="nav-divider"></span>
-            <a href="about.html">เกี่ยวกับ</a><span class="nav-divider"></span>
-            <a href="others.html">อื่นๆ</a>
-        </nav>
-    </div>
-    <button type="button" class="original-enter-link" title="เข้าสู่เว็บไซต์" onclick="openAuthModal()"></button>
-</div>
+    
+    <!-- ปุ่มลิงก์โปร่งใสวางตรงตำแหน่งเมนูในรูปหน้าปกใหม่ -->
+    <a href="index.html" class="nav-hotspot link-home" title="หน้าแรก"></a>
+    <a href="about.html" class="nav-hotspot link-about" title="เกี่ยวกับ"></a>
+    <a href="others.html" class="nav-hotspot link-others" title="อื่นๆ"></a>
 
+    <!-- ปุ่มกดโปร่งใสตรงป้าย "เข้าสู่เว็บไซต์" ด้านล่าง -->
+    <button type="button" class="enter-hotspot" title="เข้าสู่เว็บไซต์" onclick="openAuthModal()"></button>
+</div>
 <script>
 function closeWelcome() { document.getElementById('welcomePopup').style.display = 'none'; }
 function openAuthModal() { document.getElementById('authPopup').style.display = 'flex'; document.getElementById('passcodeInput').focus(); }
