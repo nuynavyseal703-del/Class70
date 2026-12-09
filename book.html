@@ -75,9 +75,12 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
     </div>
 </div>
 
+<script src="data.js"></script>
 <script>
 const urlParams = new URLSearchParams(window.location.search);
 const group = urlParams.get('group') || 'room1';
+const targetNo = urlParams.get('no');
+
 const groupTitles = {
     'commander': 'ผู้บังคับบัญชา',
     'admin': 'นักเรียนปกครอง',
@@ -88,15 +91,16 @@ const groupTitles = {
 };
 document.getElementById('roomTitle').innerText = groupTitles[group] || 'ทำเนียบรุ่นพันจ่านักเรียน';
 
-const sampleMembers = [
-    { no: "01", name: "ร.อ. สมชาย ใจดี", unit: "กองเรือยุทธการ กองทัพเรือ อ.สัตหีบ จ.ชลบุรี", quote1: "เกียรติศักดิ์ของข้า มอบไว้แก่กล้า", quote2: "เกียรติศักดิ์ห้าวหาญความลือแกล้วกล้า", photo: "https://flaticon.com" },
-    { no: "02", name: "ร.ท.หญิง ปวีณา สมบูรณ์", unit: "กรมอู่ทหารเรือ กองทัพเรือ กรุงเทพมหานคร", quote1: "ปฏิบัติหน้าที่ด้วยความซื่อสัตย์สุจริต", quote2: "ราชนาวีไทย ก้าวไกลมั่นคง", photo: "https://flaticon.com" },
-    { no: "03", name: "พ.จ.อ. มานะ รักชาติ", unit: "หน่วยบัญชาการนาวิกโยธิน อ.สัตหีบ จ.ชลบุรี", quote1: "ชาติ เกียรติ วินัย กล้าหาญ", quote2: "พร้อมรบทุกเมื่อ เพื่อแผ่นดินไทย", photo: "https://flaticon.com" },
-    { no: "04", name: "พ.จ.อ. วิชัย กล้าหาญ", unit: "ฐานทัพเรือสัตหีบ อ.สัตหีบ จ.ชลบุรี", quote1: "วินัยนำหน้า พัฒนาตน", quote2: "สามัคคีคือพลัง พันจ่านักเรียน ๗๐", photo: "https://flaticon.com" }
-];
-
-let filteredList = [...sampleMembers];
+const groupMembers = allMembersData.filter(m => m.group === group);
+let filteredList = [...groupMembers];
 let currentSpread = 0;
+
+if (targetNo) {
+    const foundIndex = filteredList.findIndex(m => m.no === targetNo);
+    if (foundIndex !== -1) {
+        currentSpread = Math.floor(foundIndex / 2);
+    }
+}
 
 function renderBook() {
     const leftIdx = currentSpread * 2;
@@ -119,7 +123,7 @@ function createPageHTML(member, side) {
         <div class="page-num">${member.no}</div>
         <div>
             <div class="photo-frame"><img src="${member.photo}" alt="${member.name}"></div>
-            <div class="member-name">${member.name}</div>
+            <div class="member-name">${member.name} <span style="font-size:1rem; color:#8c734b;">(${member.nickname})</span></div>
             <div class="member-info">
                 <p>🏠 ${member.unit}</p>
                 <p class="quote-text">💬 "${member.quote1}"</p>
@@ -137,8 +141,8 @@ function changeSpread(step) {
 
 function filterBook() {
     const q = document.getElementById('bookSearch').value.toLowerCase();
-    filteredList = sampleMembers.filter(m =>
-        m.no.includes(q) || m.name.toLowerCase().includes(q) || m.unit.toLowerCase().includes(q)
+    filteredList = groupMembers.filter(m =>
+        m.no.includes(q) || m.name.toLowerCase().includes(q) || m.nickname.toLowerCase().includes(q) || m.unit.toLowerCase().includes(q)
     );
     currentSpread = 0;
     renderBook();
@@ -146,5 +150,6 @@ function filterBook() {
 
 renderBook();
 </script>
+
 </body>
 </html>
