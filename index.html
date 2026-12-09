@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -49,7 +51,7 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
         </div>
         <p style="color:#d0d8e5; font-size:0.95rem; margin-top:5px;">กรุณากรอกรหัสผ่านประจำรุ่น 6 หลัก</p>
         <input type="password" id="passcodeInput" class="pass-input" maxlength="6" placeholder="รหัสผ่าน 6 หลัก" onkeyup="if(event.key==='Enter') verifyPasscode()">
-        <p id="authError" style="color:#ff6b6b; font-size:0.9rem; display:none; margin-top:5px;">❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่</p>
+        <p id="authError" style="color:#ff6b6b; font-size:0.9rem; display:none; margin-top:5px;"></p>
         <button type="button" id="btnVerify" class="btn-popup-enter" onclick="verifyPasscode()">ยืนยันรหัสผ่าน</button>
     </div>
 </div>
@@ -68,7 +70,6 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
     <button type="button" class="original-enter-link" title="เข้าสู่เว็บไซต์" onclick="openAuthModal()"></button>
 </div>
 
-<!-- สคริปต์ควบคุมปุ่มหน้าต่างป๊อปอัป (แยกอิสระ กดได้แน่นอน 100%) -->
 <script>
 function closeWelcome() {
     document.getElementById('welcomePopup').style.display = 'none';
@@ -83,11 +84,10 @@ function closeAuthModal() {
 }
 </script>
 
-<!-- สคริปต์เชื่อมต่อ Firebase Authentication -->
-<script type="module">
-import { initializeApp } from "https://gstatic.com";
-import { getAuth, signInWithEmailAndPassword } from "https://gstatic.com";
-
+<!-- โหลด Firebase SDK แบบมาตรฐาน (ทำงานได้ทันทีทุกเบราว์เซอร์) -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyAMjzO6Yp8p03ql7TKiNfl9iv5H1RfCR8w",
   authDomain: "https://firebaseapp.com",
@@ -98,32 +98,38 @@ const firebaseConfig = {
   measurementId: "G-752SZM4GH4"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+// 🔴 ตรวจสอบให้แน่ใจว่าใน Firebase > Users คุณสร้างอีเมลนี้ไว้ตรงกัน
 const sharedEmail = "member@pnj70.com";
 
-window.verifyPasscode = async function() {
+function verifyPasscode() {
     const pass = document.getElementById('passcodeInput').value.trim();
     const errorEl = document.getElementById('authError');
     const btn = document.getElementById('btnVerify');
+
     if (!pass) {
         errorEl.innerText = "⚠️ กรุณากรอกรหัสผ่านก่อนกดยืนยัน";
         errorEl.style.display = 'block';
         return;
     }
+
     btn.innerText = "กำลังตรวจสอบ...";
     btn.disabled = true;
     errorEl.style.display = 'none';
-    try {
-        await signInWithEmailAndPassword(auth, sharedEmail, pass);
-        window.location.href = "directory.html";
-    } catch (error) {
-        errorEl.innerText = "❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง";
-        errorEl.style.display = 'block';
-        btn.innerText = "ยืนยันรหัสผ่าน";
-        btn.disabled = false;
-    }
-};
+
+    auth.signInWithEmailAndPassword(sharedEmail, pass)
+        .then(() => {
+            window.location.href = "directory.html";
+        })
+        .catch((error) => {
+            errorEl.innerText = "❌ รหัสผ่านไม่ถูกต้อง หรือยังไม่ได้ตั้งค่าบัญชีในระบบ (" + error.code + ")";
+            errorEl.style.display = 'block';
+            btn.innerText = "ยืนยันรหัสผ่าน";
+            btn.disabled = false;
+        });
+}
 </script>
 </body>
 </html>
