@@ -9,22 +9,17 @@
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; background:#06101e; color:#fff; overflow:hidden; display:flex; justify-content:center; align-items:center; }
 .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(3,8,16,.93); display:flex; justify-content:center; align-items:center; z-index:99999; padding:16px; }
-
-/* ป๊อปอัปต้อนรับ */
-.popup-box { position:relative; width:100%; max-width:420px; background:linear-gradient(180deg,#102542 0%,#071324 100%); border:3px solid #d4af37; border-radius:16px; padding:18px; text-align:center; box-shadow:0 10px 35px rgba(0,0,0,.9), 0 0 20px rgba(212,175,55,.4); }
+.popup-box { position:relative; width:100%; max-width:420px; background:linear-gradient(180deg,#102542 0%,#071324 100%); border:3px solid #d4af37; border-radius:16px; padding:18px; text-align:center; box-shadow:0 10px 35px rgba(0,0,0,.9),0 0 20px rgba(212,175,55,.4); }
 .popup-top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(212,175,55,.4); padding-bottom:10px; margin-bottom:12px; }
 .popup-title { font-size:1.15rem; font-weight:800; color:#ffe680; flex:1; text-align:center; padding-left:34px; }
 .btn-close-x { width:36px; height:36px; background:linear-gradient(180deg,#e63939 0%,#8a1111 100%); color:#fff; border:2px solid #ffe680; border-radius:50%; font-size:1.15rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.8); transition:transform .2s; }
 .btn-close-x:hover { transform:scale(1.1); }
 .popup-img { width:100%; max-height:55vh; object-fit:contain; border-radius:8px; border:1px solid rgba(212,175,55,.4); background:#050d1a; display:block; margin:0 auto; }
 .btn-popup-enter { margin-top:14px; background:linear-gradient(180deg,#25528f 0%,#0c1f3a 100%); color:#fff; border:2.5px solid #ffe680; border-radius:50px; padding:10px 48px; font-family:'Sarabun',sans-serif; font-size:1.2rem; font-weight:800; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.8); }
-
-/* กล่องกรอกรหัสผ่านสไตล์เกราะเหล็กดุดัน */
 .tactical-frame { position:relative; width:100%; max-width:440px; background:linear-gradient(145deg,#68737d 0%,#373f47 50%,#1c2229 100%); padding:9px; clip-path:polygon(22px 0%,calc(100% - 22px) 0%,100% 22px,100% calc(100% - 22px),calc(100% - 22px) 100%,22px 100%,0% calc(100% - 22px),0% 22px); filter:drop-shadow(0 20px 45px rgba(0,0,0,.95)); }
 .tactical-inner { position:relative; background:radial-gradient(circle at top,#172a46 0%,#091322 70%,#050a12 100%); border:2px solid #d4af37; padding:24px 20px 26px; text-align:center; clip-path:polygon(16px 0%,calc(100% - 16px) 0%,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0% calc(100% - 16px),0% 16px); }
 .rivet { position:absolute; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle at 30% 30%,#d0d7de,#484f58); box-shadow:0 1px 3px #000; z-index:5; }
-.r-tl { top:16px; left:16px; } .r-tr { top:16px; right:16px; }
-.r-bl { bottom:16px; left:16px; } .r-br { bottom:16px; right:16px; }
+.r-tl { top:16px; left:16px; } .r-tr { top:16px; right:16px; } .r-bl { bottom:16px; left:16px; } .r-br { bottom:16px; right:16px; }
 .tactical-close { position:absolute; top:14px; right:14px; z-index:10; }
 .enigma-crest { width:145px; height:145px; object-fit:cover; border-radius:50%; border:3px solid #d4af37; box-shadow:0 0 25px rgba(212,175,55,.45),0 8px 18px rgba(0,0,0,.9); margin:0 auto 14px; display:block; background:#071120; }
 .tactical-title { font-size:1.35rem; font-weight:800; color:#f5d576; text-shadow:0 2px 6px rgba(0,0,0,.9); margin-bottom:4px; }
@@ -32,10 +27,8 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
 .tactical-input { width:88%; padding:13px; background:linear-gradient(180deg,#060c14 0%,#0d1829 100%); border:2px solid #9e7e24; box-shadow:inset 0 3px 10px rgba(0,0,0,.9),0 0 0 3px #252c34; color:#ffe680; font-family:'Sarabun',sans-serif; font-size:1.5rem; font-weight:800; letter-spacing:6px; text-align:center; outline:none; clip-path:polygon(10px 0%,calc(100% - 10px) 0%,100% 50%,calc(100% - 10px) 100%,10px 100%,0% 50%); }
 .tactical-input::placeholder { font-size:1rem; letter-spacing:1px; color:#7c8c9e; }
 .tactical-input:focus { border-color:#ffe680; }
-.btn-tactical-submit { margin-top:18px; background:linear-gradient(180deg,#1d4275 0%,#0a192f 100%); color:#ffe680; border:2px solid #d4af37; padding:11px 46px; font-family:'Sarabun',sans-serif; font-size:1.15rem; font-weight:800; letter-spacing:0.5px; cursor:pointer; clip-path:polygon(12px 0%,calc(100% - 12px) 0%,100% 50%,calc(100% - 12px) 100%,12px 100%,0% 50%); box-shadow:0 6px 15px rgba(0,0,0,.85); transition:all .2s; }
+.btn-tactical-submit { margin-top:18px; background:linear-gradient(180deg,#1d4275 0%,#0a192f 100%); color:#ffe680; border:2px solid #d4af37; padding:11px 46px; font-family:'Sarabun',sans-serif; font-size:1.15rem; font-weight:800; cursor:pointer; clip-path:polygon(12px 0%,calc(100% - 12px) 0%,100% 50%,calc(100% - 12px) 100%,12px 100%,0% 50%); box-shadow:0 6px 15px rgba(0,0,0,.85); transition:all .2s; }
 .btn-tactical-submit:hover { background:linear-gradient(180deg,#285799 0%,#102544 100%); transform:scale(1.04); }
-
-/* หน้าปกหลัก */
 .hero-wrapper { position:relative; display:inline-block; line-height:0; box-shadow:0 0 40px rgba(0,0,0,.9); }
 .bg-cover { max-width:100vw; max-height:100vh; width:auto; height:auto; display:block; }
 .single-border-nav { position:absolute; top:3.4%; right:1.8%; width:43.2%; height:9.3%; z-index:30; background:linear-gradient(90deg,#aa7c11,#ffe680,#d4af37,#aa7c11); padding:2px; clip-path:polygon(14px 0%,calc(100% - 14px) 0%,100% 50%,calc(100% - 14px) 100%,14px 100%,0% 50%); filter:drop-shadow(0 4px 10px rgba(0,0,0,.85)); display:flex; }
@@ -47,7 +40,6 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
 </style>
 </head>
 <body>
-
 <div id="welcomePopup" class="modal-overlay">
     <div class="popup-box">
         <div class="popup-top">
@@ -58,11 +50,9 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
         <button type="button" class="btn-popup-enter" onclick="closeWelcome()">เข้าสู่เว็บไซต์</button>
     </div>
 </div>
-
 <div id="authPopup" class="modal-overlay" style="display:none;">
     <div class="tactical-frame">
-        <span class="rivet r-tl"></span><span class="rivet r-tr"></span>
-        <span class="rivet r-bl"></span><span class="rivet r-br"></span>
+        <span class="rivet r-tl"></span><span class="rivet r-tr"></span><span class="rivet r-bl"></span><span class="rivet r-br"></span>
         <div class="tactical-inner">
             <button type="button" class="btn-close-x tactical-close" onclick="closeAuthModal()">✕</button>
             <img src="enigma-logo.png" alt="ENIGMA NAVY" class="enigma-crest">
@@ -70,43 +60,31 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
             <div class="tactical-sub">กรุณากรอกรหัสผ่านประจำรุ่น 6 หลัก</div>
             <input type="password" id="passcodeInput" class="tactical-input" maxlength="6" placeholder="รหัสผ่าน 6 หลัก" onkeyup="if(event.key==='Enter') verifyPasscode()">
             <p id="authError" style="color:#ff6b6b; font-size:0.9rem; display:none; margin-top:10px;"></p>
-            <div>
-                <button type="button" id="btnVerify" class="btn-tactical-submit" onclick="verifyPasscode()">ยืนยันรหัสผ่าน</button>
-            </div>
+            <div><button type="button" id="btnVerify" class="btn-tactical-submit" onclick="verifyPasscode()">ยืนยันรหัสผ่าน</button></div>
         </div>
     </div>
 </div>
-
 <div class="hero-wrapper">
     <img src="รูปภาพหน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
     <div class="single-border-nav">
         <nav class="single-border-nav-inner">
-            <a href="index.html">หน้าแรก</a>
-            <span class="nav-divider"></span>
-            <a href="about.html">เกี่ยวกับ</a>
-            <span class="nav-divider"></span>
+            <a href="index.html">หน้าแรก</a><span class="nav-divider"></span>
+            <a href="about.html">เกี่ยวกับ</a><span class="nav-divider"></span>
             <a href="others.html">อื่นๆ</a>
         </nav>
     </div>
     <button type="button" class="original-enter-link" title="เข้าสู่เว็บไซต์" onclick="openAuthModal()"></button>
 </div>
-
 <script>
 function closeWelcome() { document.getElementById('welcomePopup').style.display = 'none'; }
 function openAuthModal() { document.getElementById('authPopup').style.display = 'flex'; document.getElementById('passcodeInput').focus(); }
 function closeAuthModal() { document.getElementById('authPopup').style.display = 'none'; document.getElementById('authError').style.display = 'none'; }
-
 const baseGstatic = "https://www." + "gstatic.com" + "/firebasejs/10.12.2/";
 function loadScript(src) {
     return new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = src;
-        s.onload = resolve;
-        s.onerror = reject;
-        document.head.appendChild(s);
+        const s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = reject; document.head.appendChild(s);
     });
 }
-
 async function initFirebaseAndLogin(pass) {
     const errorEl = document.getElementById('authError');
     const btn = document.getElementById('btnVerify');
@@ -114,9 +92,15 @@ async function initFirebaseAndLogin(pass) {
         if (!window.firebase) {
             await loadScript(baseGstatic + "firebase-app-compat.js");
             await loadScript(baseGstatic + "firebase-auth-compat.js");
-            const firebaseConfig = {
+            firebase.initializeApp({
                 apiKey: "AIzaSyAMjzO6Yp8p03ql7TKiNfl9iv5H1RfCR8w",
                 authDomain: "pnj70-707d3" + ".firebaseapp.com",
                 projectId: "pnj70-707d3",
                 storageBucket: "pnj70-707d3" + ".firebasestorage.app",
                 messagingSenderId: "759258880083",
+                appId: "1:759258880083:web:28f49ce9f9a8157cf10ea6"
+            });
+        }
+        await firebase.auth().signInWithEmailAndPassword("member@pnj70.com", pass);
+        window.location.href = "directory.html";
+    } catch (error) {
