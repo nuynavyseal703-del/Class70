@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
+    <title>สมุดทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,432 +18,458 @@
         body {
             min-height: 100vh;
             font-family: 'Sarabun', sans-serif;
-            background: radial-gradient(circle at top center, #0d2240 0%, #050f1e 70%, #030914 100%);
+            background: radial-gradient(circle at center, #0d2240 0%, #051020 75%, #030914 100%);
             color: #ffffff;
+            padding: 20px 16px;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
-        /* ================= แถบหัวด้านบน ================= */
-        .top-header {
+        /* ================= กรอบหลักสไตล์ราชนาวี ================= */
+        .naval-frame {
+            position: relative;
             width: 100%;
-            background: linear-gradient(180deg, #0a1b33 0%, #061224 100%);
-            border-bottom: 1.5px solid #d4af37;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            max-width: 1120px;
+            border: 2.5px solid #d4af37;
+            border-radius: 16px;
+            padding: 32px 30px 36px;
+            background: linear-gradient(180deg, rgba(10, 27, 52, 0.92) 0%, rgba(5, 16, 33, 0.96) 100%);
+            box-shadow:
+                inset 0 0 0 5px #071428,
+                inset 0 0 0 6.5px rgba(212, 175, 55, 0.5),
+                0 20px 50px rgba(0, 0, 0, 0.9);
         }
 
-        .header-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 10px 20px;
+        /* เหรียญมุม 4 ด้าน และด้านข้าง */
+        .corner-badge, .side-badge {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, #183661 0%, #071324 100%);
+            border: 2.5px solid #e6c667;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+            z-index: 10;
         }
 
-        .header-title {
-            font-size: clamp(1rem, 2vw, 1.3rem);
+        .corner-badge { width: 52px; height: 52px; }
+        .corner-badge svg { width: 26px; height: 26px; fill: #f5d365; }
+        .side-badge { width: 40px; height: 40px; top: 52%; transform: translateY(-50%); }
+        .side-badge svg { width: 20px; height: 20px; fill: #f5d365; }
+
+        .badge-tl { top: -18px; left: -16px; }
+        .badge-tr { top: -18px; right: -16px; }
+        .badge-bl { bottom: -18px; left: -16px; }
+        .badge-br { bottom: -18px; right: -16px; }
+        .badge-sl { left: -20px; }
+        .badge-sr { right: -20px; }
+
+        /* ปุ่มย้อนกลับ */
+        .top-actions {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 6px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: #ffe680;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            background: rgba(8, 22, 43, 0.85);
+        }
+
+        .btn-back:hover { background: rgba(212, 175, 55, 0.2); }
+
+        /* ================= ป้ายหัวข้อด้านบน ================= */
+        .title-plaque-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: -54px;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 12;
+        }
+
+        .title-plaque-border {
+            padding: 2.5px;
+            background: linear-gradient(90deg, #9b7312, #ffe680, #d4af37, #9b7312);
+            clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+        }
+
+        .title-plaque {
+            background: linear-gradient(180deg, #132c52 0%, #07162b 100%);
+            padding: 9px 40px;
+            clip-path: polygon(14.5px 0%, calc(100% - 14.5px) 0%, 100% 50%, calc(100% - 14.5px) 100%, 14.5px 100%, 0% 50%);
+            text-align: center;
+        }
+
+        .title-plaque h1 {
+            font-size: clamp(1.1rem, 2.3vw, 1.55rem);
             font-weight: 800;
             color: #f5d365;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
-        }
-
-        .btn-home {
-            display: inline-block;
-            text-decoration: none;
-            background: linear-gradient(180deg, #ffe680 0%, #d4af37 60%, #b5891b 100%);
-            color: #0b192c;
-            font-size: 0.95rem;
-            font-weight: 800;
-            padding: 6px 24px;
-            border-radius: 50px;
-            border: 1.5px solid #fff3b0;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
-            transition: transform 0.15s ease, filter 0.15s ease;
             white-space: nowrap;
         }
 
-        .btn-home:hover {
-            transform: scale(1.05);
-            filter: brightness(1.08);
-        }
-
-        /* ================= พื้นที่เนื้อหาหลัก ================= */
-        .main-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px 20px 44px;
-            flex: 1;
-        }
-
-        /* ช่องค้นหา */
-        .search-section {
+        /* ================= ช่องค้นหา + เลือกห้อง ================= */
+        .search-row {
             display: flex;
             justify-content: center;
-            margin-bottom: 18px;
+            margin-bottom: 22px;
         }
 
-        .search-box {
+        .search-bar {
             width: 100%;
-            max-width: 540px;
+            max-width: 500px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            background: #040c18;
-            border: 1.5px solid #d4af37;
+            background: #0a182c;
+            border: 1.8px solid #c99b26;
             border-radius: 50px;
-            padding: 10px 18px;
-            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
         }
 
-        .search-box:focus-within {
-            border-color: #ffe680;
-            box-shadow: 0 0 14px rgba(255, 230, 128, 0.35);
-        }
-
-        .search-icon {
-            width: 18px;
-            height: 18px;
-            fill: #cbd5e1;
-            flex-shrink: 0;
+        .room-select {
+            background: linear-gradient(180deg, #c99b26 0%, #9b7312 100%);
+            color: #0b192c;
+            border: none;
+            outline: none;
+            padding: 10px 12px 10px 16px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
         }
 
         .search-input {
-            width: 100%;
+            flex: 1;
+            min-width: 0;
             background: transparent;
             border: none;
             outline: none;
             color: #ffffff;
+            padding: 10px 14px;
             font-family: 'Sarabun', sans-serif;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
         }
 
-        .search-input::placeholder {
-            color: #94a3b8;
-        }
+        .search-input::placeholder { color: #94a3b8; }
 
-        .section-divider {
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), transparent);
-            margin-bottom: 20px;
-        }
-
-        /* แบนเนอร์หัวข้อ + ธงราชนาวี 2 ฝั่ง */
-        .hero-banner {
+        .search-btn {
+            background: linear-gradient(180deg, #ffe680 0%, #c99b26 100%);
+            border: none;
+            padding: 10px 18px;
+            cursor: pointer;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 26px;
+            justify-content: center;
         }
 
-        .flag-box {
-            width: 155px;
+        .search-btn svg { width: 18px; height: 18px; fill: #0b192c; }
+
+        /* ================= สมุดเปิด 2 หน้า + ปุ่มซ้าย/ขวาข้างสมุด ================= */
+        .book-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .nav-arrow {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #fff3b0;
+            background: linear-gradient(180deg, #ffe680 0%, #c99b26 100%);
+            color: #0b192c;
+            font-size: 1.35rem;
+            font-weight: 800;
+            cursor: pointer;
             flex-shrink: 0;
-            border-radius: 6px;
-            overflow: hidden;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+            transition: transform 0.15s ease;
         }
 
-        .flag-box img {
-            display: block;
+        .nav-arrow:hover:not(:disabled) { transform: scale(1.08); }
+        .nav-arrow:disabled { opacity: 0.4; cursor: default; }
+
+        .book-spread {
             width: 100%;
-            height: auto;
+            max-width: 920px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #091a36;
+            padding: 8px;
+            border-radius: 8px;
+            border: 2px solid #9b7312;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.88);
         }
 
-        .banner-center {
-            flex: 1;
+        .book-page {
+            position: relative;
+            background: linear-gradient(135deg, #fdfcf8 0%, #efe9da 100%);
+            color: #1e293b;
+            padding: 38px 22px 40px;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
         }
 
-        .banner-pill {
-            display: inline-block;
-            background: linear-gradient(180deg, #132c52 0%, #07162b 100%);
-            border: 2px solid #d4af37;
-            border-radius: 50px;
-            padding: 12px 34px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75), 0 0 18px rgba(212, 175, 55, 0.25);
-            margin-bottom: 10px;
+        .page-left {
+            border-radius: 3px 0 0 3px;
+            box-shadow: inset -14px 0 24px rgba(0, 0, 0, 0.16);
+            border-right: 1px solid #cbd5e1;
         }
 
-        .banner-pill h2 {
-            font-size: clamp(1.15rem, 2.5vw, 1.85rem);
-            font-weight: 800;
-            color: #fff6d6;
-            letter-spacing: 0.3px;
+        .page-right {
+            border-radius: 0 3px 3px 0;
+            box-shadow: inset 14px 0 24px rgba(0, 0, 0, 0.16);
         }
 
-        .banner-sub {
-            font-size: 0.92rem;
-            color: #cbd5e1;
-        }
-
-        /* ผลการค้นหา */
-        .search-results {
-            display: none;
-            max-width: 720px;
-            margin: 0 auto 24px;
-            background: rgba(10, 25, 47, 0.92);
-            border: 1.5px solid #d4af37;
-            border-radius: 14px;
-            padding: 16px;
-        }
-
-        .search-results.show {
-            display: block;
-        }
-
-        .search-result-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 12px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-            font-size: 0.95rem;
-        }
-
-        .search-result-item:last-child {
-            border-bottom: none;
-        }
-
-        /* ================= การ์ด 4 ห้องเรียน ================= */
-        .rooms-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-        }
-
-        .room-card {
-            border: 2px solid #e6c667;
-            border-radius: 16px;
-            overflow: hidden;
-            background: linear-gradient(180deg, #fae290 0%, #d4af37 65%, #b3861b 100%);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .room-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 230, 128, 0.35);
-        }
-
-        .room-img-wrap {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            background: #061224;
+        /* ตัวเลขมุมกระดาษ + เส้นโค้งสีทอง */
+        .page-num {
+            position: absolute;
+            width: 44px;
+            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            border-bottom-left-radius: 14px;
-            border-bottom-right-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #9a7b2c;
         }
 
-        .room-img-wrap img {
+        .page-left .num-top { top: 0; left: 0; border-right: 1px solid rgba(181, 137, 27, 0.4); border-bottom: 1px solid rgba(181, 137, 27, 0.4); border-bottom-right-radius: 44px; }
+        .page-left .num-bot { bottom: 0; left: 0; border-right: 1px solid rgba(181, 137, 27, 0.4); border-top: 1px solid rgba(181, 137, 27, 0.4); border-top-right-radius: 44px; }
+        .page-right .num-top { top: 0; right: 0; border-left: 1px solid rgba(181, 137, 27, 0.4); border-bottom: 1px solid rgba(181, 137, 27, 0.4); border-bottom-left-radius: 44px; }
+        .page-right .num-bot { bottom: 0; right: 0; border-left: 1px solid rgba(181, 137, 27, 0.4); border-top: 1px solid rgba(181, 137, 27, 0.4); border-top-left-radius: 44px; }
+
+        .photo-frame {
+            width: 152px;
+            height: 188px;
+            padding: 5px;
+            background: linear-gradient(135deg, #d4af37, #fff3b0, #b5891b);
+            border-radius: 4px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
+            margin-bottom: 18px;
+        }
+
+        .photo-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            background: #0b192c;
             display: block;
         }
 
-        .room-footer {
-            padding: 12px 14px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .ribbon-border {
-            width: 84%;
-            padding: 2px;
-            background: linear-gradient(90deg, #8a640b, #fff0a8, #c99b26, #8a640b);
-            clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
-            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
-        }
-
-        .ribbon-inner {
-            width: 100%;
-            padding: 7px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.95rem;
+        .member-name {
+            font-size: 1.35rem;
             font-weight: 800;
-            letter-spacing: 0.8px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .member-info {
+            font-size: 0.94rem;
+            color: #334155;
+            line-height: 1.55;
+            margin-bottom: 6px;
+        }
+
+        .page-indicator {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 0.88rem;
             color: #ffe680;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-            clip-path: polygon(10.5px 0%, calc(100% - 10.5px) 0%, 100% 50%, calc(100% - 10.5px) 100%, 10.5px 100%, 0% 50%);
+            font-weight: 700;
         }
 
-        .ribbon-inner::before,
-        .ribbon-inner::after {
-            content: '◆';
-            font-size: 0.55rem;
-            color: #ffe680;
-            opacity: 0.9;
+        /* ปมเชือกตรงกลางขอบล่าง */
+        .bottom-knot {
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #061326;
+            padding: 0 10px;
         }
 
-        .room-1 .ribbon-inner {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
-                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
-                linear-gradient(180deg, #8e1e26 0%, #5a0f15 100%);
-        }
+        .bottom-knot svg { width: 58px; height: 28px; display: block; }
 
-        .room-2 .ribbon-inner {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
-                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
-                linear-gradient(180deg, #1a6d3c 0%, #0d4222 100%);
-        }
-
-        .room-3 .ribbon-inner {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
-                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
-                linear-gradient(180deg, #1d4485 0%, #0d234d 100%);
-        }
-
-        .room-4 .ribbon-inner {
-            background:
-                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
-                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 7px),
-                linear-gradient(180deg, #247bb8 0%, #114975 100%);
-        }
-
-        @media (max-width: 900px) {
-            .rooms-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .flag-box {
-                width: 95px;
-            }
-        }
-
-        @media (max-width: 560px) {
-            .flag-box {
-                display: none;
-            }
-            .banner-pill {
-                padding: 10px 20px;
-            }
+        @media (max-width: 780px) {
+            .naval-frame { padding: 30px 12px 28px; }
+            .book-spread { grid-template-columns: 1fr; }
+            .page-left { border-right: none; border-bottom: 2px dashed #cbd5e1; border-radius: 3px 3px 0 0; }
+            .page-right { border-radius: 0 0 3px 3px; }
+            .side-badge { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- แถบหัวด้านบน -->
-    <header class="top-header">
-        <div class="header-inner">
-            <div class="header-title">ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</div>
-            <a href="index.html" class="btn-home">หน้าแรก</a>
+    <div class="naval-frame">
+        <!-- เหรียญมุมและด้านข้าง -->
+        <div class="corner-badge badge-tl"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+        <div class="corner-badge badge-tr"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3c0 1.31.84 2.42 2 2.83V10H8v2h3v6.93c-3.94-.49-7-3.85-7-7.93H2c0 5.52 4.48 10 10 10s10-4.48 10-10h-2c0 4.08-3.06 7.44-7 7.93V12h3v-2h-3V7.83A3.001 3.001 0 0 0 15 5a3 3 0 0 0-3-3z"/></svg></div>
+        <div class="corner-badge badge-bl"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3c0 1.31.84 2.42 2 2.83V10H8v2h3v6.93c-3.94-.49-7-3.85-7-7.93H2c0 5.52 4.48 10 10 10s10-4.48 10-10h-2c0 4.08-3.06 7.44-7 7.93V12h3v-2h-3V7.83A3.001 3.001 0 0 0 15 5a3 3 0 0 0-3-3z"/></svg></div>
+        <div class="corner-badge badge-br"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+        <div class="side-badge badge-sl"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3c0 1.31.84 2.42 2 2.83V10H8v2h3v6.93c-3.94-.49-7-3.85-7-7.93H2c0 5.52 4.48 10 10 10s10-4.48 10-10h-2c0 4.08-3.06 7.44-7 7.93V12h3v-2h-3V7.83A3.001 3.001 0 0 0 15 5a3 3 0 0 0-3-3z"/></svg></div>
+        <div class="side-badge badge-sr"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3c0 1.31.84 2.42 2 2.83V10H8v2h3v6.93c-3.94-.49-7-3.85-7-7.93H2c0 5.52 4.48 10 10 10s10-4.48 10-10h-2c0 4.08-3.06 7.44-7 7.93V12h3v-2h-3V7.83A3.001 3.001 0 0 0 15 5a3 3 0 0 0-3-3z"/></svg></div>
+
+        <!-- ป้ายหัวข้อด้านบน -->
+        <div class="title-plaque-wrap">
+            <div class="title-plaque-border">
+                <div class="title-plaque">
+                    <h1 id="roomHeading">ทำเนียบรุ่นพันจ่านักเรียน ห้อง ๑</h1>
+                </div>
+            </div>
         </div>
-    </header>
 
-    <main class="main-container">
-        <!-- ช่องค้นหา -->
-        <div class="search-section">
-            <div class="search-box">
-                <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                <input type="text" id="searchInput" class="search-input" placeholder="ค้นหา ชื่อ-สกุล, หมายเลข, ชื่อเล่น..." oninput="filterMembers()">
+        <div class="top-actions">
+            <a href="directory.html" class="btn-back">◀ กลับหน้าเลือกห้อง</a>
+        </div>
+
+        <!-- ช่องค้นหา + เลือกห้อง -->
+        <div class="search-row">
+            <div class="search-bar">
+                <select id="roomSelect" class="room-select" onchange="changeRoom(this.value)">
+                    <option value="1">ห้อง ๑</option>
+                    <option value="2">ห้อง ๒</option>
+                    <option value="3">ห้อง ๓</option>
+                    <option value="4">ห้อง ๔</option>
+                </select>
+                <input type="text" id="searchInput" class="search-input" placeholder="ค้นหาชื่อ, ยศ, สังกัด..." oninput="applySearch()">
+                <button type="button" class="search-btn" onclick="applySearch()">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
             </div>
         </div>
 
-        <div class="section-divider"></div>
+        <!-- สมุดเปิด 2 หน้า -->
+        <div class="book-wrapper">
+            <button type="button" id="prevBtn" class="nav-arrow" onclick="turnPage(-2)">‹</button>
 
-        <!-- ผลการค้นหา -->
-        <div id="searchResults" class="search-results"></div>
-
-        <!-- แบนเนอร์หัวข้อ + ธงราชนาวี -->
-        <section class="hero-banner">
-            <div class="flag-box">
-                <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
+            <div class="book-spread">
+                <div class="book-page page-left" id="leftPage"></div>
+                <div class="book-page page-right" id="rightPage"></div>
             </div>
 
-            <div class="banner-center">
-                <div class="banner-pill">
-                    <h2>เลือกห้องเรียนเพื่อเปิดสมุดทำเนียบรุ่น</h2>
-                </div>
-                <p class="banner-sub">แตะที่ตราประจำห้องทั้ง ๔ ห้อง หรือพิมพ์ค้นหาชื่อในช่องด้านบน</p>
-            </div>
+            <button type="button" id="nextBtn" class="nav-arrow" onclick="turnPage(2)">›</button>
+        </div>
 
-            <div class="flag-box">
-                <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
-            </div>
-        </section>
+        <div id="pageIndicator" class="page-indicator"></div>
 
-        <!-- การ์ด 4 ห้องเรียน -->
-        <section class="rooms-grid">
-            <div class="room-card room-1" onclick="openRoom(1)">
-                <div class="room-img-wrap"><img src="ตราห้อง1.png" alt="ห้อง 1"></div>
-                <div class="room-footer">
-                    <div class="ribbon-border"><div class="ribbon-inner">ROOM ๑</div></div>
-                </div>
-            </div>
-
-            <div class="room-card room-2" onclick="openRoom(2)">
-                <div class="room-img-wrap"><img src="ตราห้อง2.png" alt="ห้อง 2"></div>
-                <div class="room-footer">
-                    <div class="ribbon-border"><div class="ribbon-inner">ROOM ๒</div></div>
-                </div>
-            </div>
-
-            <div class="room-card room-3" onclick="openRoom(3)">
-                <div class="room-img-wrap"><img src="ตราห้อง3.png" alt="ห้อง 3"></div>
-                <div class="room-footer">
-                    <div class="ribbon-border"><div class="ribbon-inner">ROOM ๓</div></div>
-                </div>
-            </div>
-
-            <div class="room-card room-4" onclick="openRoom(4)">
-                <div class="room-img-wrap"><img src="ตราห้อง4.png" alt="ห้อง 4"></div>
-                <div class="room-footer">
-                    <div class="ribbon-border"><div class="ribbon-inner">ROOM ๔</div></div>
-                </div>
-            </div>
-        </section>
-    </main>
+        <!-- ปมเชือกตรงกลางขอบล่าง -->
+        <div class="bottom-knot">
+            <svg viewBox="0 0 80 34" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 17 C16 4, 34 4, 40 17 C46 30, 64 30, 72 17 C64 4, 46 4, 40 17 C34 30, 16 30, 8 17 Z" fill="none" stroke="#d4af37" stroke-width="4.5"/>
+            </svg>
+        </div>
+    </div>
 
     <script>
-        // เพิ่มรายชื่อสมาชิกแต่ละห้องได้ที่นี่ หรือเชื่อมต่อจาก Firebase เพิ่มเติม
-        const members = [];
+        const thaiDigits = { 1: '๑', 2: '๒', 3: '๓', 4: '๔' };
 
-        function openRoom(roomNum) {
-            window.location.href = 'room.html?room=' + roomNum;
+        // เพิ่มรายชื่อสมาชิกของแต่ละห้องได้ที่นี่ (รูปแบบ: { name: 'ยศ ชื่อ-สกุล', unit: 'สังกัด', motto: 'คติประจำใจ', photo: 'รูป.jpg' })
+        const membersData = {
+            1: [],
+            2: [],
+            3: [],
+            4: []
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        let currentRoom = parseInt(params.get('room')) || 1;
+        if (currentRoom < 1 || currentRoom > 4) currentRoom = 1;
+
+        let currentIndex = 0;
+        let filteredList = [];
+
+        document.getElementById('roomSelect').value = currentRoom;
+
+        function changeRoom(roomNum) {
+            currentRoom = parseInt(roomNum);
+            currentIndex = 0;
+            document.getElementById('searchInput').value = '';
+            history.replaceState(null, '', '?room=' + currentRoom);
+            applySearch();
         }
 
-        function filterMembers() {
+        function applySearch() {
             const q = document.getElementById('searchInput').value.trim().toLowerCase();
-            const box = document.getElementById('searchResults');
-            if (!q) {
-                box.classList.remove('show');
-                box.innerHTML = '';
+            const raw = membersData[currentRoom] || [];
+            filteredList = q
+                ? raw.filter(m =>
+                    (m.name && m.name.toLowerCase().includes(q)) ||
+                    (m.unit && m.unit.toLowerCase().includes(q)) ||
+                    (m.motto && m.motto.toLowerCase().includes(q))
+                )
+                : raw;
+            currentIndex = 0;
+            renderBook();
+        }
+
+        function turnPage(step) {
+            currentIndex = Math.max(0, currentIndex + step);
+            renderBook();
+        }
+
+        function renderSinglePage(el, member, pageNo) {
+            const numText = String(pageNo).padStart(2, '0');
+            const defaultImg = 'ตราห้อง' + currentRoom + '.png';
+
+            if (!member) {
+                el.innerHTML = `
+                    <span class="page-num num-top">${numText}</span>
+                    <div class="photo-frame"><img src="${defaultImg}" alt="ตราห้อง"></div>
+                    <div class="member-name">พันจ่านักเรียน ห้อง ${thaiDigits[currentRoom]}</div>
+                    <div class="member-info">🏠 อยู่ระหว่างอัปเดตข้อมูลสมาชิก</div>
+                    <div class="member-info">💬 ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</div>
+                    <span class="page-num num-bot">${numText}</span>
+                `;
                 return;
             }
-            const matched = members.filter(m =>
-                (m.name && m.name.toLowerCase().includes(q)) ||
-                (m.nickname && m.nickname.toLowerCase().includes(q)) ||
-                (m.code && m.code.toLowerCase().includes(q))
-            );
-            box.classList.add('show');
-            if (matched.length === 0) {
-                box.innerHTML = '<div style="text-align:center;color:#94a3b8;">ไม่พบข้อมูลที่ค้นหา</div>';
-            } else {
-                box.innerHTML = matched.map(m =>
-                    `<div class="search-result-item" style="cursor:pointer;" onclick="openRoom(${m.room})"><span>${m.name} ${m.nickname ? '(' + m.nickname + ')' : ''}</span><span style="color:#ffe680;">ห้อง ${m.room}</span></div>`
-                ).join('');
-            }
+
+            el.innerHTML = `
+                <span class="page-num num-top">${numText}</span>
+                <div class="photo-frame"><img src="${member.photo || defaultImg}" alt="${member.name || ''}"></div>
+                <div class="member-name">${member.name || ''}</div>
+                ${member.unit ? `<div class="member-info">🏠 ${member.unit}</div>` : ''}
+                ${member.motto ? `<div class="member-info">💬 "${member.motto}"</div>` : ''}
+                <span class="page-num num-bot">${numText}</span>
+            `;
         }
+
+        function renderBook() {
+            const total = filteredList.length;
+            document.getElementById('roomHeading').textContent =
+                `ทำเนียบรุ่นพันจ่านักเรียน ห้อง ${thaiDigits[currentRoom]} (จำนวน ${total} นาย)`;
+
+            renderSinglePage(document.getElementById('leftPage'), filteredList[currentIndex], currentIndex + 1);
+            renderSinglePage(document.getElementById('rightPage'), filteredList[currentIndex + 1], currentIndex + 2);
+
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').disabled = currentIndex + 2 >= total;
+            document.getElementById('pageIndicator').textContent =
+                total > 0 ? `หน้า ${currentIndex + 1} – ${Math.min(currentIndex + 2, total)} จาก ${total} นาย` : 'ยังไม่มีรายชื่อในห้องนี้';
+        }
+
+        applySearch();
     </script>
 
 </body>
