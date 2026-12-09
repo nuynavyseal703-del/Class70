@@ -4,317 +4,375 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        html, body {
-            width: 100%;
-            height: 100%;
+        body {
+            min-height: 100vh;
             font-family: 'Sarabun', sans-serif;
-            background-color: #06101e;
+            background: radial-gradient(circle at top, #132c4f 0%, #06101e 70%);
             color: #ffffff;
-            overflow: hidden;
             display: flex;
-            justify-content: center;
-            align-items: center;
+            flex-direction: column;
         }
 
-        /* ================= ส่วนที่ 1: ป๊อปอัปต้อนรับ (เครื่องหมายพรรค-เหล่า) ================= */
-        .modal-overlay {
-            position: fixed;
+        /* ================= แถบเมนูด้านบน ================= */
+        .top-header {
+            width: 100%;
+            background: rgba(7, 19, 36, 0.92);
+            border-bottom: 2px solid #d4af37;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+            position: sticky;
             top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(4, 10, 20, 0.92);
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 12px 20px;
             display: flex;
-            justify-content: center;
             align-items: center;
-            z-index: 99999;
-            padding: 16px;
-        }
-
-        .popup-box {
-            position: relative;
-            width: 100%;
-            max-width: 420px;
-            background: linear-gradient(180deg, #102542 0%, #071324 100%);
-            border: 3px solid #d4af37;
-            border-radius: 16px;
-            padding: 16px;
-            text-align: center;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9), 0 0 20px rgba(212, 175, 55, 0.4);
-            animation: popIn 0.25s ease;
-        }
-
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.92); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .popup-top {
-            display: flex;
             justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
-            padding-bottom: 10px;
-            margin-bottom: 12px;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
-        .popup-title {
-            font-size: 1.15rem;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .brand img {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+        }
+
+        .brand-text h1 {
+            font-size: 1.1rem;
             font-weight: 800;
             color: #ffe680;
-            flex: 1;
-            text-align: center;
-            padding-left: 34px;
+            line-height: 1.25;
         }
 
-        .btn-close-x {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
-            color: #ffffff;
-            border: 2px solid #ffe680;
-            border-radius: 50%;
-            font-size: 1.15rem;
-            font-weight: 800;
-            cursor: pointer;
+        .brand-text p {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .nav-links {
             display: flex;
             align-items: center;
-            justify-content: center;
-            transition: transform 0.15s ease;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        .popup-img {
-            width: 100%;
-            max-height: 55vh;
-            object-fit: contain;
-            border-radius: 8px;
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            background: #050d1a;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .btn-popup-enter {
-            margin-top: 14px;
-            background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
+        .nav-links a {
             color: #ffffff;
-            border: 2.5px solid #ffe680;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 7px 16px;
             border-radius: 50px;
-            padding: 10px 48px;
-            font-family: 'Sarabun', sans-serif;
-            font-size: 1.2rem;
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            background: rgba(16, 37, 66, 0.7);
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: linear-gradient(90deg, #c99b26 0%, #f5d365 50%, #c99b26 100%);
+            color: #0b192c;
+            border-color: #ffe680;
+        }
+
+        /* ================= ส่วนหัวหน้าทำเนียบ ================= */
+        .main-content {
+            flex: 1;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 20px 56px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: clamp(1.6rem, 3.2vw, 2.3rem);
             font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
-            transition: transform 0.15s ease;
+            color: #ffe680;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+            margin-bottom: 8px;
         }
 
-        .btn-close-x:hover, .btn-popup-enter:hover {
-            filter: brightness(1.15);
-            transform: scale(1.05);
+        .page-subtitle {
+            font-size: 1rem;
+            color: #cbd5e1;
+            margin-bottom: 32px;
         }
 
-        .btn-close-x:active, .btn-popup-enter:active {
-            transform: scale(0.92);
+        /* ================= การ์ดห้องเรียน 4 ห้อง ================= */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
         }
 
-        /* ================= ส่วนที่ 2: ป๊อปอัปกรอกรหัสผ่านเข้าชม ================= */
-        #loginModal {
-            display: none;
-        }
-
-        .anchor-badge {
-            width: 58px;
-            height: 58px;
-            margin: 4px auto 12px auto;
-            background: linear-gradient(180deg, #ffe680 0%, #c99b26 100%);
-            border-radius: 50%;
+        .room-card {
+            background: linear-gradient(180deg, #132c4f 0%, #081528 100%);
+            border: 2px solid #d4af37;
+            border-radius: 18px;
+            padding: 26px 18px 22px;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
-        .anchor-badge svg {
-            width: 32px;
-            height: 32px;
-            fill: #0b192c;
+        .room-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffe680;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8), 0 0 18px rgba(255, 230, 128, 0.35);
         }
 
-        .login-desc {
-            font-size: 0.98rem;
+        .room-crest {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+            margin-bottom: 16px;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+        }
+
+        .room-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffe680;
+            margin-bottom: 6px;
+        }
+
+        .room-desc {
+            font-size: 0.92rem;
             color: #cbd5e1;
             margin-bottom: 18px;
         }
 
-        .pass-input {
-            width: 100%;
-            padding: 12px 18px;
-            font-family: 'Sarabun', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 800;
-            text-align: center;
-            letter-spacing: 3px;
-            color: #ffe680;
-            background: #040b16;
-            border: 2px solid #d4af37;
+        .btn-view-room {
+            margin-top: auto;
+            padding: 8px 24px;
             border-radius: 50px;
-            outline: none;
-            margin-bottom: 10px;
-        }
-
-        .pass-input:focus {
-            border-color: #ffe680;
-            box-shadow: 0 0 15px rgba(255, 230, 128, 0.45);
-        }
-
-        .pass-input::placeholder {
-            color: #64748b;
-            letter-spacing: 1px;
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-        .error-msg {
-            color: #ff6b6b;
+            border: 1.5px solid #ffe680;
+            background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
+            color: #ffffff;
+            font-family: 'Sarabun', sans-serif;
             font-size: 0.95rem;
             font-weight: 700;
-            min-height: 22px;
-            margin-bottom: 10px;
+            cursor: pointer;
         }
 
-        .btn-verify {
-            width: 100%;
-            padding: 11px;
+        .room-card:hover .btn-view-room {
             background: linear-gradient(90deg, #c99b26 0%, #f5d365 50%, #c99b26 100%);
             color: #0b192c;
+        }
+
+        /* ================= ป๊อปอัปแสดงรายละเอียดห้อง ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 10, 20, 0.88);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 480px;
+            background: linear-gradient(180deg, #102542 0%, #071324 100%);
+            border: 2.5px solid #d4af37;
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
             border: 2px solid #ffe680;
-            border-radius: 50px;
-            font-family: 'Sarabun', sans-serif;
-            font-size: 1.15rem;
+            background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
+            color: #ffffff;
+            font-size: 1rem;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
-            transition: transform 0.15s ease, filter 0.15s ease;
         }
 
-        .btn-verify:hover {
-            filter: brightness(1.08);
-            transform: scale(1.02);
+        .modal-crest {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin: 6px auto 12px;
         }
 
-        .btn-verify:active {
-            transform: scale(0.95);
-        }
-
-        /* ================= ส่วนที่ 3: กรอบหน้าปกหลัก (พอดีจอ 100% ไม่ล้นขอบ) ================= */
-        .hero-wrapper {
-            position: relative;
-            display: inline-block;
-            line-height: 0;
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
-        }
-
-        .bg-cover {
-            max-width: 100vw;
-            max-height: 100vh;
-            width: auto;
-            height: auto;
-            display: block;
-        }
-
-        /* กรอบเมนูขอบทองเส้นเดียว ขยายคลุมปลายแหลมซ้ายสุดและขอบล่างจนมิดสนิท 100% */
-        .single-border-nav {
-            position: absolute;
-            top: 2.2%;
-            right: 1.2%;
-            width: 50.5%;
-            height: 11.6%;
-            z-index: 30;
-            background: linear-gradient(90deg, #aa7c11, #ffe680, #d4af37, #aa7c11);
-            padding: 2px;
-            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
-            display: flex;
-        }
-
-        .single-border-nav-inner {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, #1b3d6d 0%, #09172b 100%);
-            display: flex;
-            align-items: center;
-            justify-content: space-evenly;
-            padding: 0 24px;
-            clip-path: polygon(16.5px 0%, calc(100% - 16.5px) 0%, 100% 50%, calc(100% - 16.5px) 100%, 16.5px 100%, 0% 50%);
-            line-height: 1.2;
-        }
-
-        .single-border-nav-inner a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: clamp(0.75rem, 1.4vw, 1.08rem);
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
-            transition: color 0.2s ease, transform 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .single-border-nav-inner a:hover, .single-border-nav-inner a:active {
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 800;
             color: #ffe680;
-            transform: scale(1.08);
+            margin-bottom: 8px;
         }
 
-        .nav-divider {
-            width: 1.5px;
-            height: 45%;
-            background-color: rgba(255, 230, 128, 0.55);
+        .modal-body {
+            font-size: 0.98rem;
+            color: #e2e8f0;
+            line-height: 1.6;
+            background: rgba(4, 11, 22, 0.65);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
         }
 
-        /* พื้นที่กดโปร่งใส 100% วางทับปุ่มของจริงในรูป (ไม่มีตัวหนังสือซ้อน) + เอฟเฟกต์เด้งเรืองแสงเมื่อชี้/กด */
-        .original-enter-link {
-            position: absolute;
-            bottom: 11.8%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 26.8%;
-            height: 9.8%;
-            border-radius: 50px;
-            cursor: pointer;
-            z-index: 30;
-            background: transparent;
-            border: none;
-            display: block;
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.2s ease;
-            animation: ringPulse 2.6s infinite ease-in-out;
+        .footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
         }
+    </style>
+</head>
+<body>
 
-        @keyframes ringPulse {
-            0%, 100% {
-                transform: translateX(-50%) scale(1);
-                box-shadow: 0 0 0 0 rgba(255, 230, 128, 0);
+    <!-- แถบเมนูด้านบน -->
+    <header class="top-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <img src="school-crest.png" alt="ตราโรงเรียน">
+                <div class="brand-text">
+                    <h1>ทำเนียบรุ่นพันจ่านักเรียน</h1>
+                    <p>ประจำปีการศึกษา ๒๕๗๐</p>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">หน้าแรก</a>
+                <a href="directory.html" class="active">ทำเนียบรุ่น</a>
+                <a href="about.html">เกี่ยวกับ</a>
+                <a href="others.html">อื่นๆ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="main-content">
+        <h2 class="page-title">ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</h2>
+        <p class="page-subtitle">เลือกห้องเรียนเพื่อดูข้อมูลสมาชิกประจำห้อง</p>
+
+        <div class="rooms-grid" id="roomsGrid"></div>
+    </main>
+
+    <!-- ป๊อปอัปข้อมูลห้อง -->
+    <div class="modal-overlay" id="roomModal" onclick="if(event.target===this) closeRoomModal()">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="closeRoomModal()">✕</button>
+            <img id="modalCrest" class="modal-crest" src="" alt="ตราห้อง">
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐
+    </footer>
+
+    <script>
+        // แก้ไขชื่อห้อง รายละเอียด หรือลิงก์ไฟล์แต่ละห้องได้ที่นี่
+        const rooms = [
+            {
+                name: 'ห้องที่ ๑',
+                crest: 'ตราห้อง1.png',
+                desc: 'คลิกเพื่อดูข้อมูลสมาชิกห้องที่ ๑',
+                details: 'อยู่ระหว่างอัปเดตรายชื่อสมาชิกห้องที่ ๑',
+                link: '' // หากมีไฟล์แยก เช่น 'room1.html' ให้ใส่ชื่อไฟล์ที่นี่
+            },
+            {
+                name: 'ห้องที่ ๒',
+                crest: 'ตราห้อง2.png',
+                desc: 'คลิกเพื่อดูข้อมูลสมาชิกห้องที่ ๒',
+                details: 'อยู่ระหว่างอัปเดตรายชื่อสมาชิกห้องที่ ๒',
+                link: ''
+            },
+            {
+                name: 'ห้องที่ ๓',
+                crest: 'ตราห้อง3.png',
+                desc: 'คลิกเพื่อดูข้อมูลสมาชิกห้องที่ ๓',
+                details: 'อยู่ระหว่างอัปเดตรายชื่อสมาชิกห้องที่ ๓',
+                link: ''
+            },
+            {
+                name: 'ห้องที่ ๔',
+                crest: 'ตราห้อง4.png',
+                desc: 'คลิกเพื่อดูข้อมูลสมาชิกห้องที่ ๔',
+                details: 'อยู่ระหว่างอัปเดตรายชื่อสมาชิกห้องที่ ๔',
+                link: ''
             }
-            50% {
-                transform: translateX(-50%) scale(1.03);
-                box-shadow: 0 0 18px 3px rgba(255, 230, 128, 0.65), inset 0 0 10px rgba(255, 255, 255, 0.35);
+        ];
+
+        const grid = document.getElementById('roomsGrid');
+        rooms.forEach((room, index) => {
+            const card = document.createElement('div');
+            card.className = 'room-card';
+            card.onclick = () => openRoom(index);
+            card.innerHTML = `
+                <img src="${room.crest}" alt="${room.name}" class="room-crest">
+                <div class="room-name">${room.name}</div>
+                <div class="room-desc">${room.desc}</div>
+                <button type="button" class="btn-view-room">เปิดดูข้อมูล</button>
+            `;
+            grid.appendChild(card);
+        });
+
+        function openRoom(index) {
+            const room = rooms[index];
+            if (room.link) {
+                window.location.href = room.link;
+                return;
             }
+            document.getElementById('modalCrest').src = room.crest;
+            document.getElementById('modalTitle').textContent = room.name;
+            document.getElementById('modalBody').textContent = room.details;
+            document.getElementById('roomModal').classList.add('open');
         }
 
-        .original-enter-link:hover {
-            animation: none;
-            transform: translateX(-50%) scale(1.05);
-            background: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 0 24px 4px rgba(255, 230, 128, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.45);
+        function closeRoomModal() {
+            document.getElementById('roomModal').classList.remove('open');
         }
+    </script>
 
+</body>
+</html>
