@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>สมุดทำเนียบรุ่น - พันจ่านักเรียน</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root { --navy-dark:#051124; --gold-light:#fbe18d; --gold-mid:#d4af37; --gold-dark:#9c7615; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(circle at center,#0e2a54 0%,var(--navy-dark) 100%); color:#fff; min-height:100vh; padding:20px 15px 50px; display:flex; flex-direction:column; align-items:center; }
+.rope-frame { width:100%; max-width:950px; border:3px solid var(--gold-mid); border-radius:18px; padding:20px; background:rgba(6,19,40,0.85); box-shadow:0 15px 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(212,175,55,0.15); }
+.top-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+.btn-back { background:linear-gradient(180deg,var(--gold-light),var(--gold-mid)); color:var(--navy-dark); text-decoration:none; padding:6px 20px; border-radius:20px; font-weight:700; font-size:0.9rem; box-shadow:0 2px 6px rgba(0,0,0,0.5); }
+.header-bar { display:flex; justify-content:center; align-items:center; margin-bottom:20px; }
+.title-banner { background:linear-gradient(180deg,#0c264d,#06142b); border:2px solid var(--gold-mid); border-radius:40px; padding:10px 45px; font-size:1.7rem; font-weight:700; color:var(--gold-light); text-align:center; box-shadow:0 0 15px rgba(212,175,55,0.3); }
+.search-row { display:flex; justify-content:center; align-items:center; gap:15px; max-width:650px; margin:0 auto 25px; }
+.flag-icon { width:65px; height:auto; border:1.5px solid var(--gold-mid); border-radius:4px; }
+.search-input-group { flex:1; display:flex; border:2px solid var(--gold-mid); border-radius:30px; overflow:hidden; background:rgba(5,17,36,0.9); }
+.search-input-group input { flex:1; border:none; background:transparent; color:#fff; padding:10px 20px; font-family:'Sarabun',sans-serif; font-size:1rem; outline:none; }
+.search-input-group button { background:linear-gradient(180deg,var(--gold-light),var(--gold-mid)); border:none; padding:0 20px; cursor:pointer; font-size:1.1rem; color:var(--navy-dark); font-weight:bold; }
+.book-container { display:flex; justify-content:center; align-items:stretch; max-width:820px; margin:0 auto 25px; background:#f4f1ea; border-radius:12px; box-shadow:0 15px 35px rgba(0,0,0,0.9); overflow:hidden; border:4px solid #c9b99a; }
+.book-spine { width:16px; background:linear-gradient(90deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.22) 50%, rgba(0,0,0,0.05) 100%); }
+.book-page { flex:1; padding:25px 22px; color:#1a1a1a; display:flex; flex-direction:column; justify-content:space-between; min-height:480px; background:linear-gradient(135deg,#fcfbf7 0%,#ede8dc 100%); }
+.page-num { font-size:0.9rem; font-weight:700; color:#8c734b; border:1px solid #d4c4a8; padding:2px 8px; border-radius:4px; align-self:flex-start; }
+.book-page.right .page-num { align-self:flex-end; }
+.photo-frame { width:175px; height:215px; margin:10px auto 15px; border:5px solid var(--gold-mid); outline:2px solid #8a6612; box-shadow:0 6px 15px rgba(0,0,0,0.3); background:#d9e2ec; overflow:hidden; }
+.photo-frame img { width:100%; height:100%; object-fit:cover; }
+.member-name { font-size:1.45rem; font-weight:700; color:#081a36; text-align:center; margin-bottom:12px; border-bottom:2px solid #d4c4a8; padding-bottom:8px; }
+.member-info { font-family:'Sarabun',sans-serif; font-size:0.98rem; line-height:1.65; color:#2b2b2b; text-align:center; }
+.member-info p { margin-bottom:6px; }
+.quote-text { font-style:italic; color:#4a3b22; font-weight:600; }
+.bottom-controls { display:flex; justify-content:space-between; align-items:center; max-width:820px; margin:0 auto; padding:0 10px; }
+.nav-arrow { width:46px; height:46px; border-radius:50%; border:2px solid var(--gold-light); background:linear-gradient(180deg,var(--gold-mid),var(--gold-dark)); color:var(--navy-dark); font-size:1.4rem; font-weight:bold; cursor:pointer; display:flex; justify-content:center; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,0.6); }
+.nav-arrow:disabled { opacity:0.4; cursor:not-allowed; }
+.sword-decoration { flex:1; text-align:center; color:var(--gold-light); font-size:0.95rem; letter-spacing:1px; }
+@media (max-width:750px) {
+    .book-container { flex-direction:column; }
+    .book-spine { width:100%; height:10px; background:linear-gradient(180deg,rgba(0,0,0,0.15),transparent); }
+    .title-banner { font-size:1.25rem; padding:8px 25px; }
+}
+</style>
+</head>
+<body>
+
+<div class="rope-frame">
+    <div class="top-nav">
+        <a href="directory.html" class="btn-back">⬅ กลับหน้าเลือกห้อง</a>
+        <span id="pageIndicator" style="color:var(--gold-light); font-size:0.9rem;">แผ่นที่ 1</span>
+    </div>
+
+    <div class="header-bar">
+        <div class="title-banner" id="roomTitle">พันจ่านักเรียน ห้อง ๑</div>
+    </div>
+
+    <div class="search-row">
+        <img src="mages/navy-flag.jpg" alt="ธงราชนาวี" class="flag-icon">
+        <div class="search-input-group">
+            <input type="text" id="bookSearch" placeholder="ค้นหาหมายเลข, ชื่อ, ยศ, สังกัด..." onkeyup="filterBook()">
+            <button onclick="filterBook()">🔍</button>
+        </div>
+    </div>
+
+    <div class="book-container">
+        <div class="book-page left" id="leftPage"></div>
+        <div class="book-spine"></div>
+        <div class="book-page right" id="rightPage"></div>
+    </div>
+
+    <div class="bottom-controls">
+        <button class="nav-arrow" id="prevBtn" onclick="changeSpread(-1)">❮</button>
+        <div class="sword-decoration">⚔️ ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐ ⚔️</div>
+        <button class="nav-arrow" id="nextBtn" onclick="changeSpread(1)">❯</button>
+    </div>
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const group = urlParams.get('group') || 'room1';
+const groupTitles = {
+    'commander': 'ผู้บังคับบัญชา',
+    'admin': 'นักเรียนปกครอง',
+    'room1': 'พันจ่านักเรียน ห้อง ๑',
+    'room2': 'พันจ่านักเรียน ห้อง ๒',
+    'room3': 'พันจ่านักเรียน ห้อง ๓',
+    'room4': 'พันจ่านักเรียน ห้อง ๔'
+};
+document.getElementById('roomTitle').innerText = groupTitles[group] || 'ทำเนียบรุ่นพันจ่านักเรียน';
+
+const sampleMembers = [
+    { no: "01", name: "ร.อ. สมชาย ใจดี", unit: "กองเรือยุทธการ กองทัพเรือ อ.สัตหีบ จ.ชลบุรี", quote1: "เกียรติศักดิ์ของข้า มอบไว้แก่กล้า", quote2: "เกียรติศักดิ์ห้าวหาญความลือแกล้วกล้า", photo: "https://flaticon.com" },
+    { no: "02", name: "ร.ท.หญิง ปวีณา สมบูรณ์", unit: "กรมอู่ทหารเรือ กองทัพเรือ กรุงเทพมหานคร", quote1: "ปฏิบัติหน้าที่ด้วยความซื่อสัตย์สุจริต", quote2: "ราชนาวีไทย ก้าวไกลมั่นคง", photo: "https://flaticon.com" },
+    { no: "03", name: "พ.จ.อ. มานะ รักชาติ", unit: "หน่วยบัญชาการนาวิกโยธิน อ.สัตหีบ จ.ชลบุรี", quote1: "ชาติ เกียรติ วินัย กล้าหาญ", quote2: "พร้อมรบทุกเมื่อ เพื่อแผ่นดินไทย", photo: "https://flaticon.com" },
+    { no: "04", name: "พ.จ.อ. วิชัย กล้าหาญ", unit: "ฐานทัพเรือสัตหีบ อ.สัตหีบ จ.ชลบุรี", quote1: "วินัยนำหน้า พัฒนาตน", quote2: "สามัคคีคือพลัง พันจ่านักเรียน ๗๐", photo: "https://flaticon.com" }
+];
+
+let filteredList = [...sampleMembers];
+let currentSpread = 0;
+
+function renderBook() {
+    const leftIdx = currentSpread * 2;
+    const rightIdx = leftIdx + 1;
+
+    document.getElementById('leftPage').innerHTML = createPageHTML(filteredList[leftIdx], 'left');
+    document.getElementById('rightPage').innerHTML = createPageHTML(filteredList[rightIdx], 'right');
+
+    const totalSpreads = Math.ceil(filteredList.length / 2) || 1;
+    document.getElementById('pageIndicator').innerText = `แผ่นที่ ${currentSpread + 1} / ${totalSpreads}`;
+    document.getElementById('prevBtn').disabled = currentSpread === 0;
+    document.getElementById('nextBtn').disabled = rightIdx >= filteredList.length - 1;
+}
+
+function createPageHTML(member, side) {
+    if (!member) {
+        return `<div class="page-num">-</div><div style="margin:auto; color:#999;">(หน้าว่างสำหรับข้อมูลเพิ่มเติม)</div><div></div>`;
+    }
+    return `
+        <div class="page-num">${member.no}</div>
+        <div>
+            <div class="photo-frame"><img src="${member.photo}" alt="${member.name}"></div>
+            <div class="member-name">${member.name}</div>
+            <div class="member-info">
+                <p>🏠 ${member.unit}</p>
+                <p class="quote-text">💬 "${member.quote1}"</p>
+                <p class="quote-text">💬 "${member.quote2}"</p>
+            </div>
+        </div>
+        <div class="page-num" style="align-self:${side === 'left' ? 'flex-start' : 'flex-end'};">${member.no}</div>
+    `;
+}
+
+function changeSpread(step) {
+    currentSpread += step;
+    renderBook();
+}
+
+function filterBook() {
+    const q = document.getElementById('bookSearch').value.toLowerCase();
+    filteredList = sampleMembers.filter(m =>
+        m.no.includes(q) || m.name.toLowerCase().includes(q) || m.unit.toLowerCase().includes(q)
+    );
+    currentSpread = 0;
+    renderBook();
+}
+
+renderBook();
+</script>
+</body>
+</html>
