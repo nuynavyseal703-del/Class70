@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; background:#06101e; color:#fff; overflow:hidden; display:flex; justify-content:center; align-items:center; }
@@ -71,64 +68,62 @@ html, body { width:100%; height:100%; font-family:'Sarabun',sans-serif; backgrou
 </div>
 
 <script>
-function closeWelcome() {
-    document.getElementById('welcomePopup').style.display = 'none';
-}
-function openAuthModal() {
-    document.getElementById('authPopup').style.display = 'flex';
-    document.getElementById('passcodeInput').focus();
-}
-function closeAuthModal() {
-    document.getElementById('authPopup').style.display = 'none';
-    document.getElementById('authError').style.display = 'none';
-}
-</script>
+function closeWelcome() { document.getElementById('welcomePopup').style.display = 'none'; }
+function openAuthModal() { document.getElementById('authPopup').style.display = 'flex'; document.getElementById('passcodeInput').focus(); }
+function closeAuthModal() { document.getElementById('authPopup').style.display = 'none'; document.getElementById('authError').style.display = 'none'; }
 
-<!-- โหลด Firebase SDK แบบมาตรฐาน (ทำงานได้ทันทีทุกเบราว์เซอร์) -->
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAMjzO6Yp8p03ql7TKiNfl9iv5H1RfCR8w",
-  authDomain: "https://firebaseapp.com",
-  projectId: "pnj70-707d3",
-  storageBucket: "pnj70-707d3.firebasestorage.app",
-  messagingSenderId: "759258880083",
-  appId: "1:759258880083:web:28f49ce9f9a8157cf10ea6",
-  measurementId: "G-752SZM4GH4"
-};
+const baseGstatic = "https://gstatic.com";
+function loadScript(src) {
+    return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+    });
+}
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-
-// 🔴 ตรวจสอบให้แน่ใจว่าใน Firebase > Users คุณสร้างอีเมลนี้ไว้ตรงกัน
-const sharedEmail = "member@pnj70.com";
+async function initFirebaseAndLogin(pass) {
+    const errorEl = document.getElementById('authError');
+    const btn = document.getElementById('btnVerify');
+    try {
+        if (!window.firebase) {
+            await loadScript(baseGstatic + "firebase-app-compat.js");
+            await loadScript(baseGstatic + "firebase-auth-compat.js");
+            const firebaseConfig = {
+                apiKey: "AIzaSyAMjzO6Yp8p03ql7TKiNfl9iv5H1RfCR8w",
+                authDomain: "pnj70-707d3" + ".firebaseapp.com",
+                projectId: "pnj70-707d3",
+                storageBucket: "pnj70-707d3" + ".firebasestorage.app",
+                messagingSenderId: "759258880083",
+                appId: "1:759258880083:web:28f49ce9f9a8157cf10ea6"
+            };
+            firebase.initializeApp(firebaseConfig);
+        }
+        const sharedEmail = "member@pnj70.com";
+        await firebase.auth().signInWithEmailAndPassword(sharedEmail, pass);
+        window.location.href = "directory.html";
+    } catch (error) {
+        errorEl.innerText = "❌ รหัสผ่านไม่ถูกต้อง (" + (error.code || "เชื่อมต่อไม่สำเร็จ") + ")";
+        errorEl.style.display = 'block';
+        btn.innerText = "ยืนยันรหัสผ่าน";
+        btn.disabled = false;
+    }
+}
 
 function verifyPasscode() {
     const pass = document.getElementById('passcodeInput').value.trim();
     const errorEl = document.getElementById('authError');
     const btn = document.getElementById('btnVerify');
-
     if (!pass) {
         errorEl.innerText = "⚠️ กรุณากรอกรหัสผ่านก่อนกดยืนยัน";
         errorEl.style.display = 'block';
         return;
     }
-
     btn.innerText = "กำลังตรวจสอบ...";
     btn.disabled = true;
     errorEl.style.display = 'none';
-
-    auth.signInWithEmailAndPassword(sharedEmail, pass)
-        .then(() => {
-            window.location.href = "directory.html";
-        })
-        .catch((error) => {
-            errorEl.innerText = "❌ รหัสผ่านไม่ถูกต้อง หรือยังไม่ได้ตั้งค่าบัญชีในระบบ (" + error.code + ")";
-            errorEl.style.display = 'block';
-            btn.innerText = "ยืนยันรหัสผ่าน";
-            btn.disabled = false;
-        });
+    initFirebaseAndLogin(pass);
 }
 </script>
 </body>
