@@ -144,18 +144,22 @@
         }
 
         .flag-box {
-            width: 145px;
+            width: 155px;
             flex-shrink: 0;
             border-radius: 6px;
             overflow: hidden;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        .flag-box svg {
+        .flag-box img {
             display: block;
             width: 100%;
             height: auto;
+        }
+
+        .flag-right img {
+            transform: scaleX(-1);
         }
 
         .banner-center {
@@ -363,7 +367,7 @@
                 grid-template-columns: repeat(2, 1fr);
             }
             .flag-box {
-                width: 90px;
+                width: 95px;
             }
         }
 
@@ -404,17 +408,7 @@
         <!-- แบนเนอร์หัวข้อ + ธงราชนาวี -->
         <section class="hero-banner">
             <div class="flag-box">
-                <svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="180" height="20" y="0" fill="#a51931"/>
-                    <rect width="180" height="20" y="20" fill="#f4f5f8"/>
-                    <rect width="180" height="40" y="40" fill="#2d2a4a"/>
-                    <rect width="180" height="20" y="80" fill="#f4f5f8"/>
-                    <rect width="180" height="20" y="100" fill="#a51931"/>
-                    <circle cx="90" cy="60" r="28" fill="#a51931"/>
-                    <rect x="76" y="75" width="28" height="4" rx="1" fill="#d4af37"/>
-                    <path d="M77 75 L77 59 Q77 49 87 49 L95 49 Q104 49 105 58 L107 66 Q107 69 104 69 Q102 69 102 65 L100 61 L100 75 L95 75 L95 66 L85 66 L85 75 Z" fill="#ffffff"/>
-                    <rect x="82" y="51" width="14" height="8" rx="1" fill="#d4af37"/>
-                </svg>
+                <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
             </div>
 
             <div class="banner-center">
@@ -424,18 +418,8 @@
                 <p class="banner-sub">แตะที่ตราประจำห้องทั้ง ๔ ห้อง หรือพิมพ์ค้นหาชื่อในช่องด้านบน</p>
             </div>
 
-            <div class="flag-box">
-                <svg viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="180" height="20" y="0" fill="#a51931"/>
-                    <rect width="180" height="20" y="20" fill="#f4f5f8"/>
-                    <rect width="180" height="40" y="40" fill="#2d2a4a"/>
-                    <rect width="180" height="20" y="80" fill="#f4f5f8"/>
-                    <rect width="180" height="20" y="100" fill="#a51931"/>
-                    <circle cx="90" cy="60" r="28" fill="#a51931"/>
-                    <rect x="76" y="75" width="28" height="4" rx="1" fill="#d4af37"/>
-                    <path d="M77 75 L77 59 Q77 49 87 49 L95 49 Q104 49 105 58 L107 66 Q107 69 104 69 Q102 69 102 65 L100 61 L100 75 L95 75 L95 66 L85 66 L85 75 Z" fill="#ffffff"/>
-                    <rect x="82" y="51" width="14" height="8" rx="1" fill="#d4af37"/>
-                </svg>
+            <div class="flag-box flag-right">
+                <img src="mages/navy-flag.jpg" alt="ธงราชนาวี">
             </div>
         </section>
 
