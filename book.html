@@ -122,7 +122,7 @@ function createPageHTML(member, side) {
     return `
         <div class="page-num">${member.no}</div>
         <div>
-            <div class="photo-frame"><img src="${member.photo}" alt="${member.name}"></div>
+                        <div class="photo-frame"><img src="${member.photo ? member.photo : `photos/${member.group}/${member.no}.jpg`}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name}"></div>
             <div class="member-name">${member.name} <span style="font-size:1rem; color:#8c734b;">(${member.nickname})</span></div>
             <div class="member-info">
                 <p>🏠 ${member.unit}</p>
