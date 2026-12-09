@@ -1,375 +1,241 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทำเนียบรุ่นพันจ่านักเรียน ประจำปี ๒๕๗๐</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-  body, html {
-    height: 100%;
-    font-family: 'Prompt', sans-serif;
-    overflow-x: hidden;
-  }
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Sarabun', sans-serif;
+            background-color: #0b192c;
+            color: #ffffff;
+            overflow: hidden;
+        }
 
-  /* ภาพพื้นหลังหลัก */
-  .hero-section {
-    background-image: url('รูปภาพหน้าปก.png');
-    background-color: #1c2833;
-    min-height: 100vh;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-  }
+        /* ================= ส่วนที่ 1: ป๊อปอัป (เครื่องหมายพรรค-เหล่า) ================= */
+        #welcomePopup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 10, 20, 0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 16px;
+        }
 
-  /* แถบด้านบน: โลโก้ + เมนู */
-  .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 20px 30px;
-    width: 100%;
-    z-index: 10;
-  }
+        .popup-box {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: linear-gradient(180deg, #102542 0%, #071324 100%);
+            border: 3px solid #d4af37;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.9), 0 0 20px rgba(212, 175, 55, 0.4);
+        }
 
-  .logo img {
-    width: 120px;
-    height: auto;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
-  }
+        .popup-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
 
-  /* กรอบเมนูทรงป้ายขอบทองขวาบน */
-  .nav-wrapper {
-    background: #d4af37;
-    padding: 2px;
-    clip-path: polygon(15px 0%, calc(100% - 15px) 0%, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0% 50%);
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
-  }
+        .popup-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffe680;
+            flex: 1;
+            text-align: center;
+            padding-left: 34px;
+        }
 
-  .nav-menu {
-    background: linear-gradient(180deg, #1b365d 0%, #0d1f3a 100%);
-    clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
-    padding: 10px 35px;
-    display: flex;
-    align-items: center;
-  }
+        .btn-close-x {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(180deg, #e63939 0%, #8a1111 100%);
+            color: #ffffff;
+            border: 2px solid #ffe680;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-  .nav-menu a {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 1.05rem;
-    padding: 0 25px;
-    border-right: 1px solid rgba(255, 255, 255, 0.35);
-    transition: color 0.2s, transform 0.2s;
-  }
+        .popup-img {
+            width: 100%;
+            max-height: 55vh;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: #050d1a;
+            display: block;
+            margin: 0 auto;
+        }
 
-  .nav-menu a:last-child {
-    border-right: none;
-  }
+        .btn-popup-enter {
+            margin-top: 14px;
+            background: linear-gradient(180deg, #25528f 0%, #0c1f3a 100%);
+            color: #ffffff;
+            border: 2.5px solid #ffe680;
+            border-radius: 50px;
+            padding: 10px 48px;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+        }
 
-  .nav-menu a:hover, .nav-menu a:active {
-    color: #ffd700;
-    transform: scale(1.05);
-  }
+        /* ================= ส่วนที่ 2: หน้าปกหลัก ================= */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #09172b;
+        }
 
-  /* ส่วนข้อความตรงกลาง */
-  .title-banner {
-    width: 100%;
-    padding: 20px 15px;
-    text-align: center;
-    margin: auto 0;
-  }
+        .bg-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
 
-  .title-banner h1 {
-    font-size: clamp(2.3rem, 6vw, 4.8rem);
-    font-weight: 800;
-    color: #ffffff;
-    line-height: 1.25;
-    text-shadow: 
-      -2px -2px 0 #111,  
-       2px -2px 0 #111,
-      -2px  2px 0 #111,
-       2px  2px 0 #111,
-       0px  6px 15px rgba(0, 0, 0, 0.9);
-  }
+        /* กรอบเมนูขอบทองเส้นเดียวคมๆ (ขยายครอบปิดขอบซ้อน 2 ชั้นในรูปจนมิด) */
+        .single-border-nav {
+            position: absolute;
+            top: 3.6%;
+            right: 1.9%;
+            z-index: 30;
+            background: linear-gradient(90deg, #aa7c11, #ffe680, #d4af37, #aa7c11);
+            padding: 2.5px; /* เส้นทองเส้นเดียวคมชัด */
+            clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+        }
 
-  /* ส่วนปุ่มด้านล่าง */
-  .bottom-action {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 50px;
-    z-index: 10;
-  }
+        .single-border-nav-inner {
+            background: linear-gradient(180deg, #1b3d6d 0%, #09172b 100%);
+            padding: 15px 122px; /* ปิดทับกรอบเดิมทั้งหมดจนเหลือขอบทองแค่เส้นเดียว */
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            clip-path: polygon(16.5px 0%, calc(100% - 16.5px) 0%, 100% 50%, calc(100% - 16.5px) 100%, 16.5px 100%, 0% 50%);
+        }
 
-  /* ปุ่มสีทองทรงแคปซูล + เอฟเฟกต์เด้งขึ้นชัดเจน */
-  .btn-enter {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    background: linear-gradient(180deg, #f7d560 0%, #c69226 100%);
-    color: #111111;
-    font-family: 'Prompt', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    padding: 14px 48px;
-    border: 2px solid #fff3b0;
-    border-radius: 50px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
-    cursor: pointer;
-    transition: transform 0.35s cubic-bezier(0.34, 1.85, 0.64, 1), box-shadow 0.3s ease, background 0.2s;
-  }
+        .single-border-nav-inner a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
+            transition: color 0.2s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
 
-  /* เด้งลอยขึ้นและขยายตัวเมื่อเอาเมาส์ชี้ */
-  .btn-enter:hover {
-    transform: translateY(-10px) scale(1.08);
-    box-shadow: 0 15px 30px rgba(247, 213, 96, 0.75);
-    background: linear-gradient(180deg, #ffe68a 0%, #dfa632 100%);
-  }
+        .single-border-nav-inner a:hover, .single-border-nav-inner a:active {
+            color: #ffe680;
+            transform: scale(1.05);
+        }
 
-  /* จังหวะเด้งดึ๋งเมื่อกดคลิกหรือแตะบนหน้าจอ */
-  .btn-enter:active, .btn-bounce {
-    animation: springBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
+        .nav-divider {
+            width: 1.5px;
+            height: 15px;
+            background-color: rgba(255, 230, 128, 0.55);
+        }
 
-  @keyframes springBounce {
-    0%   { transform: scale(1); }
-    30%  { transform: scale(0.88) translateY(4px); }
-    65%  { transform: scale(1.12) translateY(-12px); }
-    100% { transform: scale(1) translateY(0); }
-  }
+        /* พื้นที่กดโปร่งใส ทับปุ่มสีทองและตราสมอต้นฉบับในรูป */
+        .transparent-enter-area {
+            position: absolute;
+            bottom: 10.5%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 340px;
+            height: 85px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 30;
+            background: transparent;
+            display: block;
+        }
 
-  .anchor-icon {
-    font-size: 1.4rem;
-    color: #5c4004;
-    opacity: 0.75;
-    transition: transform 0.3s ease;
-  }
-
-  .btn-enter:hover .anchor-icon {
-    transform: rotate(-15deg) scale(1.15);
-  }
-
-  /* --- หน้าต่างป๊อปอัปใส่รหัสผ่าน (Modal) --- */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(5px);
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
-    padding: 20px;
-  }
-
-  .modal-box {
-    background: linear-gradient(180deg, #1b365d 0%, #0d1f3a 100%);
-    border: 2px solid #d4af37;
-    border-radius: 16px;
-    padding: 30px 25px;
-    width: 100%;
-    max-width: 380px;
-    text-align: center;
-    color: #ffffff;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  @keyframes popIn {
-    from { transform: scale(0.8); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-  }
-
-  .modal-box h2 {
-    color: #ffd700;
-    font-size: 1.4rem;
-    margin-bottom: 8px;
-  }
-
-  .modal-box p {
-    font-size: 0.95rem;
-    color: #d0d8e8;
-    margin-bottom: 20px;
-  }
-
-  .pass-input {
-    width: 100%;
-    padding: 12px 15px;
-    font-size: 1.3rem;
-    letter-spacing: 3px;
-    font-family: 'Prompt', sans-serif;
-    text-align: center;
-    border: 2px solid #d4af37;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #111;
-    margin-bottom: 12px;
-    outline: none;
-  }
-
-  .error-msg {
-    color: #ff6b6b;
-    font-size: 0.9rem;
-    min-height: 22px;
-    margin-bottom: 15px;
-  }
-
-  .modal-buttons {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-  }
-
-  .btn-submit, .btn-cancel {
-    flex: 1;
-    padding: 10px 15px;
-    font-family: 'Prompt', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    border-radius: 8px;
-    cursor: pointer;
-    border: none;
-    transition: transform 0.15s;
-  }
-
-  .btn-submit {
-    background: linear-gradient(180deg, #f7d560 0%, #c69226 100%);
-    color: #111;
-  }
-
-  .btn-cancel {
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-  }
-
-  .btn-submit:active, .btn-cancel:active {
-    transform: scale(0.95);
-  }
-
-  @media (max-width: 650px) {
-    .top-bar {
-      flex-direction: column;
-      align-items: center;
-      gap: 15px;
-      padding: 15px;
-    }
-    .logo img { width: 95px; }
-    .nav-menu { padding: 8px 20px; }
-    .nav-menu a { padding: 0 15px; font-size: 0.95rem; }
-    .btn-enter { font-size: 1.25rem; padding: 12px 38px; }
-  }
-</style>
+        @media (max-width: 600px) {
+            .single-border-nav { top: 4.2%; right: 1.8%; padding: 2px; }
+            .single-border-nav-inner { padding: 11px 58px; gap: 14px; }
+            .single-border-nav-inner a { font-size: 0.85rem; }
+            .transparent-enter-area {
+                bottom: 11%;
+                width: 260px;
+                height: 65px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <div class="hero-section">
-    <!-- ส่วนบน: โลโก้ และ เมนู -->
-    <header class="top-bar">
-      <div class="logo">
-        <img src="school-crest.png" alt="ตราโรงเรียนพันจ่า">
-      </div>
-      
-      <div class="nav-wrapper">
-        <nav class="nav-menu">
-          <a href="index.html">หน้าแรก</a>
-          <a href="about.html">เกี่ยวกับ</a>
-          <a href="others.html">อื่นๆ</a>
-        </nav>
-      </div>
-    </header>
-
-    <!-- ส่วนกลาง: หัวข้อหลัก -->
-    <main class="title-banner">
-      <h1>ทำเนียบรุ่นพันจ่านักเรียน<br>ประจำปี ๒๕๗๐</h1>
-    </main>
-
-    <!-- ส่วนล่าง: ปุ่มกดเปิดหน้าต่างใส่รหัส -->
-    <div class="bottom-action">
-      <button type="button" id="enterBtn" class="btn-enter" onclick="triggerBounceAndOpen()">
-        <span>เข้าสู่เว็บไซต์</span>
-        <span class="anchor-icon">⚓</span>
-      </button>
+    <!-- ป๊อปอัป -->
+    <div id="welcomePopup">
+        <div class="popup-box">
+            <div class="popup-top">
+                <div class="popup-title">เครื่องหมายพรรค - เหล่า ทหารเรือ</div>
+                <button type="button" class="btn-close-x" onclick="closeWelcome()" ontouchstart="closeWelcome()">✕</button>
+            </div>
+            
+            <img src="รูปป๊อกอัป.jpeg" alt="เครื่องหมายพรรคเหล่า" class="popup-img">
+            
+            <button type="button" class="btn-popup-enter" onclick="closeWelcome()" ontouchstart="closeWelcome()">เข้าสู่เว็บไซต์</button>
+        </div>
     </div>
-  </div>
 
-  <!-- หน้าต่างป๊อปอัปกรอกรหัสผ่าน -->
-  <div id="passwordModal" class="modal-overlay">
-    <div class="modal-box">
-      <h2>🔒 ยืนยันตัวตน</h2>
-      <p>กรุณากรอกรหัสผ่าน 6 หลักเพื่อเข้าสู่ทำเนียบรุ่น</p>
-      
-      <input type="password" inputmode="numeric" maxlength="6" id="passInput" class="pass-input" placeholder="••••••" onkeypress="handleEnter(event)">
-      <div id="errorMsg" class="error-msg"></div>
-      
-      <div class="modal-buttons">
-        <button type="button" class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
-        <button type="button" class="btn-submit" onclick="checkPassword()">เข้าสู่ระบบ</button>
-      </div>
+    <!-- หน้าปกหลัก -->
+    <div class="hero-container">
+        <img src="รูปภาพหน้าปก.png" alt="หน้าปกทำเนียบรุ่น" class="bg-cover">
+
+        <!-- กรอบเมนูขอบทองเส้นเดียวคมๆ -->
+        <div class="single-border-nav">
+            <nav class="single-border-nav-inner">
+                <a href="index.html">หน้าแรก</a>
+                <span class="nav-divider"></span>
+                <a href="about.html">เกี่ยวกับ</a>
+                <span class="nav-divider"></span>
+                <a href="others.html">อื่นๆ</a>
+            </nav>
+        </div>
+
+        <!-- พื้นที่กดโปร่งใส วางทับปุ่มสีทองและตราสมอเรือต้นฉบับในรูป -->
+        <a href="directory.html" class="transparent-enter-area" title="เข้าสู่เว็บไซต์"></a>
     </div>
-  </div>
 
-  <script>
-    const PASSCODE = "257004"; 
-
-    const enterBtn = document.getElementById("enterBtn");
-    const modal = document.getElementById("passwordModal");
-    const passInput = document.getElementById("passInput");
-    const errorMsg = document.getElementById("errorMsg");
-
-    // สั่งให้ปุ่มเด้งขึ้นก่อน แล้วค่อยเปิดหน้าต่างใส่รหัสผ่าน
-    function triggerBounceAndOpen() {
-      enterBtn.classList.remove("btn-bounce");
-      void enterBtn.offsetWidth; // รีเซ็ตแอนิเมชันให้เด้งทุกครั้งที่กด
-      enterBtn.classList.add("btn-bounce");
-
-      setTimeout(() => {
-        openModal();
-      }, 250);
-    }
-
-    function openModal() {
-      modal.style.display = "flex";
-      passInput.value = "";
-      errorMsg.textContent = "";
-      setTimeout(() => passInput.focus(), 100);
-    }
-
-    function closeModal() {
-      modal.style.display = "none";
-    }
-
-    function checkPassword() {
-      if (passInput.value === PASSCODE) {
-        window.location.href = "directory.html";
-      } else {
-        errorMsg.textContent = "❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่";
-        passInput.value = "";
-        passInput.focus();
-      }
-    }
-
-    function handleEnter(event) {
-      if (event.key === "Enter") {
-        checkPassword();
-      }
-    }
-  </script>
+    <script>
+        function closeWelcome() {
+            var el = document.getElementById('welcomePopup');
+            if (el) el.remove();
+        }
+    </script>
 
 </body>
 </html>
