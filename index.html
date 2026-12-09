@@ -10,7 +10,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    -webkit-tap-highlight-color: transparent; /* ลบกรอบสีฟ้าเวลาแตะบน iPad/มือถือ */
+    -webkit-tap-highlight-color: transparent;
   }
 
   body, html {
@@ -43,7 +43,6 @@
     z-index: 10;
   }
 
-  /* ตราโรงเรียนพันจ่าซ้ายบน */
   .logo img {
     width: 120px;
     height: auto;
@@ -52,7 +51,7 @@
 
   /* กรอบเมนูทรงป้ายขอบทองขวาบน */
   .nav-wrapper {
-    background: #d4af37; /* สีขอบทอง */
+    background: #d4af37;
     padding: 2px;
     clip-path: polygon(15px 0%, calc(100% - 15px) 0%, 100% 50%, calc(100% - 15px) 100%, 15px 100%, 0% 50%);
     filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
@@ -115,7 +114,7 @@
     z-index: 10;
   }
 
-  /* ปุ่มสีทองทรงแคปซูล + เอฟเฟกต์เด้งดึ๋ง (Spring Bounce) */
+  /* ปุ่มสีทองทรงแคปซูล + เอฟเฟกต์เด้งขึ้นชัดเจน */
   .btn-enter {
     display: inline-flex;
     align-items: center;
@@ -123,38 +122,146 @@
     gap: 12px;
     background: linear-gradient(180deg, #f7d560 0%, #c69226 100%);
     color: #111111;
+    font-family: 'Prompt', sans-serif;
     font-size: 1.5rem;
     font-weight: 700;
-    text-decoration: none;
     padding: 14px 48px;
     border: 2px solid #fff3b0;
     border-radius: 50px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
     cursor: pointer;
-    /* สูตรความเร็วแบบสปริงทำให้ปุ่มเด้ง */
-    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.2s;
+    transition: transform 0.35s cubic-bezier(0.34, 1.85, 0.64, 1), box-shadow 0.3s ease, background 0.2s;
   }
 
-  /* เด้งขยายขึ้นเมื่อเอาเมาส์ชี้ */
+  /* เด้งลอยขึ้นและขยายตัวเมื่อเอาเมาส์ชี้ */
   .btn-enter:hover {
-    transform: scale(1.07) translateY(-3px);
-    box-shadow: 0 10px 25px rgba(247, 213, 96, 0.65);
-    background: linear-gradient(180deg, #ffe27a 0%, #d9a230 100%);
+    transform: translateY(-10px) scale(1.08);
+    box-shadow: 0 15px 30px rgba(247, 213, 96, 0.75);
+    background: linear-gradient(180deg, #ffe68a 0%, #dfa632 100%);
   }
 
-  /* ยุบตัวลงแล้วดีดเด้งกลับเมื่อเอานิ้วกดบน iPad/มือถือ */
-  .btn-enter:active {
-    transform: scale(0.90) translateY(3px);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+  /* จังหวะเด้งดึ๋งเมื่อกดคลิกหรือแตะบนหน้าจอ */
+  .btn-enter:active, .btn-bounce {
+    animation: springBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes springBounce {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(0.88) translateY(4px); }
+    65%  { transform: scale(1.12) translateY(-12px); }
+    100% { transform: scale(1) translateY(0); }
   }
 
   .anchor-icon {
     font-size: 1.4rem;
     color: #5c4004;
     opacity: 0.75;
+    transition: transform 0.3s ease;
   }
 
-  /* ปรับขนาดสำหรับหน้าจอมือถือแนวตั้ง */
+  .btn-enter:hover .anchor-icon {
+    transform: rotate(-15deg) scale(1.15);
+  }
+
+  /* --- หน้าต่างป๊อปอัปใส่รหัสผ่าน (Modal) --- */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+  }
+
+  .modal-box {
+    background: linear-gradient(180deg, #1b365d 0%, #0d1f3a 100%);
+    border: 2px solid #d4af37;
+    border-radius: 16px;
+    padding: 30px 25px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-box h2 {
+    color: #ffd700;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+
+  .modal-box p {
+    font-size: 0.95rem;
+    color: #d0d8e8;
+    margin-bottom: 20px;
+  }
+
+  .pass-input {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    font-family: 'Prompt', sans-serif;
+    text-align: center;
+    border: 2px solid #d4af37;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #111;
+    margin-bottom: 12px;
+    outline: none;
+  }
+
+  .error-msg {
+    color: #ff6b6b;
+    font-size: 0.9rem;
+    min-height: 22px;
+    margin-bottom: 15px;
+  }
+
+  .modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .btn-submit, .btn-cancel {
+    flex: 1;
+    padding: 10px 15px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s;
+  }
+
+  .btn-submit {
+    background: linear-gradient(180deg, #f7d560 0%, #c69226 100%);
+    color: #111;
+  }
+
+  .btn-cancel {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-submit:active, .btn-cancel:active {
+    transform: scale(0.95);
+  }
+
   @media (max-width: 650px) {
     .top-bar {
       flex-direction: column;
@@ -162,20 +269,10 @@
       gap: 15px;
       padding: 15px;
     }
-    .logo img {
-      width: 95px;
-    }
-    .nav-menu {
-      padding: 8px 20px;
-    }
-    .nav-menu a {
-      padding: 0 15px;
-      font-size: 0.95rem;
-    }
-    .btn-enter {
-      font-size: 1.25rem;
-      padding: 12px 38px;
-    }
+    .logo img { width: 95px; }
+    .nav-menu { padding: 8px 20px; }
+    .nav-menu a { padding: 0 15px; font-size: 0.95rem; }
+    .btn-enter { font-size: 1.25rem; padding: 12px 38px; }
   }
 </style>
 </head>
@@ -202,14 +299,77 @@
       <h1>ทำเนียบรุ่นพันจ่านักเรียน<br>ประจำปี ๒๕๗๐</h1>
     </main>
 
-    <!-- ส่วนล่าง: ปุ่มเข้าสู่เว็บไซต์ (กดแล้วเด้ง + ไปหน้า directory.html) -->
+    <!-- ส่วนล่าง: ปุ่มกดเปิดหน้าต่างใส่รหัส -->
     <div class="bottom-action">
-      <a href="directory.html" class="btn-enter">
+      <button type="button" id="enterBtn" class="btn-enter" onclick="triggerBounceAndOpen()">
         <span>เข้าสู่เว็บไซต์</span>
         <span class="anchor-icon">⚓</span>
-      </a>
+      </button>
     </div>
   </div>
+
+  <!-- หน้าต่างป๊อปอัปกรอกรหัสผ่าน -->
+  <div id="passwordModal" class="modal-overlay">
+    <div class="modal-box">
+      <h2>🔒 ยืนยันตัวตน</h2>
+      <p>กรุณากรอกรหัสผ่าน 6 หลักเพื่อเข้าสู่ทำเนียบรุ่น</p>
+      
+      <input type="password" inputmode="numeric" maxlength="6" id="passInput" class="pass-input" placeholder="••••••" onkeypress="handleEnter(event)">
+      <div id="errorMsg" class="error-msg"></div>
+      
+      <div class="modal-buttons">
+        <button type="button" class="btn-cancel" onclick="closeModal()">ยกเลิก</button>
+        <button type="button" class="btn-submit" onclick="checkPassword()">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASSCODE = "257004"; 
+
+    const enterBtn = document.getElementById("enterBtn");
+    const modal = document.getElementById("passwordModal");
+    const passInput = document.getElementById("passInput");
+    const errorMsg = document.getElementById("errorMsg");
+
+    // สั่งให้ปุ่มเด้งขึ้นก่อน แล้วค่อยเปิดหน้าต่างใส่รหัสผ่าน
+    function triggerBounceAndOpen() {
+      enterBtn.classList.remove("btn-bounce");
+      void enterBtn.offsetWidth; // รีเซ็ตแอนิเมชันให้เด้งทุกครั้งที่กด
+      enterBtn.classList.add("btn-bounce");
+
+      setTimeout(() => {
+        openModal();
+      }, 250);
+    }
+
+    function openModal() {
+      modal.style.display = "flex";
+      passInput.value = "";
+      errorMsg.textContent = "";
+      setTimeout(() => passInput.focus(), 100);
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    function checkPassword() {
+      if (passInput.value === PASSCODE) {
+        window.location.href = "directory.html";
+      } else {
+        errorMsg.textContent = "❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่";
+        passInput.value = "";
+        passInput.focus();
+      }
+    }
+
+    function handleEnter(event) {
+      if (event.key === "Enter") {
+        checkPassword();
+      }
+    }
+  </script>
 
 </body>
 </html>
