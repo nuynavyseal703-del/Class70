@@ -271,10 +271,12 @@ function verifyPasscode() {
     return;
   }
 
-  const pass = document.getElementById('passcodeInput').value.trim();
-    if (!pass) { errorEl.innerText = "⚠️ กรุณากรอกรหัสผ่านก่อนกดยืนยัน"; errorEl.style.display = 'block'; return; }
-    btn.innerText = "กำลังตรวจสอบ..."; btn.disabled = true; errorEl.style.display = 'none';
-    initFirebaseAndLogin(pass);
+ const pass = document.getElementById('passcodeInput').value.trim();
+  const errorEl = document.getElementById('authError');
+  const btn = document.getElementById('btnVerify');
+  if (!pass) { errorEl.innerText = "⚠️ กรุณากรอกรหัสผ่านก่อนกดยืนยัน"; errorEl.style.display = 'block'; return; }
+  btn.innerText = "กำลังตรวจสอบ..."; btn.disabled = true; errorEl.style.display = 'none';
+  initFirebaseAndLogin(pass);
 }
 </script>
 </body>
