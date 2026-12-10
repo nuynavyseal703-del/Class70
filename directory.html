@@ -104,21 +104,72 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
     </a>
 
 </section>
-<script src="data.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+document.body.style.display = "none";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+    authDomain: "pnj70-ceb3c.firebaseapp.com",
+    databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "pnj70-ceb3c",
+    storageBucket: "pnj70-ceb3c.firebasestorage.app",
+    messagingSenderId: "68600044676",
+    appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+    measurementId: "G-64TJ55CZP9"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+
+let allMembersData = [];
+let isDataLoaded = false;
+
+firebase.auth().onAuthStateChanged(async (user) => {
+    if (!user) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    document.body.style.display = "block";
+
+    try {
+        const snapshot = await firebase.database().ref('/allMembersData').once('value');
+        const rawData = snapshot.val();
+        allMembersData = Array.isArray(rawData)
+            ? rawData.filter(Boolean)
+            : (rawData ? Object.values(rawData).filter(Boolean) : []);
+        isDataLoaded = true;
+    } catch (err) {
+        console.error("โหลดข้อมูลจาก Firebase ไม่สำเร็จ:", err);
+        isDataLoaded = false;
+    }
+});
+
 function liveSearch() {
     const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
     const resultsBox = document.getElementById('searchResults');
-    
+
     if (!keyword) {
         resultsBox.style.display = 'none';
         return;
     }
 
-    const matches = allMembersData.filter(m => 
-        m.name.toLowerCase().includes(keyword) || 
-        m.nickname.toLowerCase().includes(keyword) || 
-        m.no.includes(keyword)
+    if (!isDataLoaded) {
+        resultsBox.innerHTML = '<div style="padding:15px; text-align:center; color:#a0b2c6;">กำลังโหลดข้อมูลจากฐานข้อมูล...</div>';
+        resultsBox.style.display = 'block';
+        return;
+    }
+
+    const matches = allMembersData.filter(m =>
+        m && (
+            String(m.name || '').toLowerCase().includes(keyword) ||
+            String(m.nickname || '').toLowerCase().includes(keyword) ||
+            String(m.no || '').toLowerCase().includes(keyword)
+        )
     );
 
     if (matches.length === 0) {
@@ -137,5 +188,36 @@ function liveSearch() {
     resultsBox.style.display = 'block';
 }
 </script>
+</main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script>
+    // ซ่อนหน้าเว็บชั่วคราวระหว่างตรวจสอบสิทธิ์
+    document.body.style.display = "none";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+    authDomain: "pnj70-ceb3c.firebaseapp.com",
+    databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "pnj70-ceb3c",
+    storageBucket: "pnj70-ceb3c.firebasestorage.app",
+    messagingSenderId: "68600044676",
+    appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+    measurementId: "G-64TJ55CZP9"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        document.body.style.display = "block";
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+  </script>
 </body>
 </html>

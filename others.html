@@ -40,5 +40,35 @@
         <h2>ข้อมูลเพิ่มเติม / กิจกรรมรุ่น</h2>
         <p>พื้นที่สำหรับใส่ภาพกิจกรรม ประมวลภาพความทรงจำ ข้อมูลติดต่อประสานงานรุ่น หรือข่าวสารประชาสัมพันธ์ต่างๆ</p>
     </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script>
+    // ซ่อนหน้าเว็บชั่วคราวระหว่างตรวจสอบสิทธิ์
+    document.body.style.display = "none";
+
+    const firebaseConfig = {
+       apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+    authDomain: "pnj70-ceb3c.firebaseapp.com",
+    databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "pnj70-ceb3c",
+    storageBucket: "pnj70-ceb3c.firebasestorage.app",
+    messagingSenderId: "68600044676",
+    appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+    measurementId: "G-64TJ55CZP9"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        document.body.style.display = "block";
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+  </script>
 </body>
 </html>

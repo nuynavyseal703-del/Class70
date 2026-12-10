@@ -75,8 +75,27 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
     </div>
 </div>
 
-<script src="data.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+document.body.style.display = "none";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+    authDomain: "pnj70-ceb3c.firebaseapp.com",
+    databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "pnj70-ceb3c",
+    storageBucket: "pnj70-ceb3c.firebasestorage.app",
+    messagingSenderId: "68600044676",
+    appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+    measurementId: "G-64TJ55CZP9"
+};
+
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+
 const urlParams = new URLSearchParams(window.location.search);
 const group = urlParams.get('group') || 'room1';
 const targetNo = urlParams.get('no');
@@ -91,16 +110,43 @@ const groupTitles = {
 };
 document.getElementById('roomTitle').innerText = groupTitles[group] || 'ทำเนียบรุ่นพันจ่านักเรียน';
 
-const groupMembers = allMembersData.filter(m => m.group === group);
-let filteredList = [...groupMembers];
+let allMembersData = [];
+let groupMembers = [];
+let filteredList = [];
 let currentSpread = 0;
 
-if (targetNo) {
-    const foundIndex = filteredList.findIndex(m => m.no === targetNo);
-    if (foundIndex !== -1) {
-        currentSpread = Math.floor(foundIndex / 2);
+firebase.auth().onAuthStateChanged(async (user) => {
+    if (!user) {
+        window.location.href = "index.html";
+        return;
     }
-}
+
+    document.body.style.display = "block";
+
+    try {
+        const snapshot = await firebase.database().ref('/allMembersData').once('value');
+        const rawData = snapshot.val();
+        allMembersData = Array.isArray(rawData)
+            ? rawData.filter(Boolean)
+            : (rawData ? Object.values(rawData).filter(Boolean) : []);
+
+        groupMembers = allMembersData.filter(m => m && m.group === group);
+        filteredList = [...groupMembers];
+        currentSpread = 0;
+
+        if (targetNo) {
+            const foundIndex = filteredList.findIndex(m => String(m.no) === String(targetNo));
+            if (foundIndex !== -1) {
+                currentSpread = Math.floor(foundIndex / 2);
+            }
+        }
+
+        renderBook();
+    } catch (err) {
+        console.error("โหลดข้อมูลจาก Firebase ไม่สำเร็จ:", err);
+        document.getElementById('leftPage').innerHTML = `<div style="margin:auto; color:#c0392b;">ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบสิทธิ์หรือการเชื่อมต่อ</div>`;
+    }
+});
 
 function renderBook() {
     const leftIdx = currentSpread * 2;
@@ -122,7 +168,7 @@ function createPageHTML(member, side) {
     return `
         <div class="page-num">${member.no}</div>
         <div>
-                        <div class="photo-frame"><img src="${member.photo ? member.photo : `photos/${member.group}/${member.no}.jpg`}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name}"></div>
+            <div class="photo-frame"><img src="${member.photo ? member.photo : `photos/${member.group}/${member.no}.jpg`}" onerror="this.onerror=null; this.src='school-crest.png'; this.style.objectFit='contain'; this.style.padding='15px';" alt="${member.name}"></div>
             <div class="member-name">${member.name} <span style="font-size:1rem; color:#8c734b;">(${member.nickname})</span></div>
             <div class="member-info">
                 <p>🏠 ${member.unit}</p>
@@ -142,14 +188,45 @@ function changeSpread(step) {
 function filterBook() {
     const q = document.getElementById('bookSearch').value.toLowerCase();
     filteredList = groupMembers.filter(m =>
-        m.no.includes(q) || m.name.toLowerCase().includes(q) || m.nickname.toLowerCase().includes(q) || m.unit.toLowerCase().includes(q)
+        String(m.no || '').toLowerCase().includes(q) ||
+        String(m.name || '').toLowerCase().includes(q) ||
+        String(m.nickname || '').toLowerCase().includes(q) ||
+        String(m.unit || '').toLowerCase().includes(q)
     );
     currentSpread = 0;
     renderBook();
 }
-
-renderBook();
 </script>
+</main>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script>
+    // ซ่อนหน้าเว็บชั่วคราวระหว่างตรวจสอบสิทธิ์
+    document.body.style.display = "none";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+    authDomain: "pnj70-ceb3c.firebaseapp.com",
+    databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "pnj70-ceb3c",
+    storageBucket: "pnj70-ceb3c.firebasestorage.app",
+    messagingSenderId: "68600044676",
+    appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+    measurementId: "G-64TJ55CZP9"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        document.body.style.display = "block";
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+  </script>
 </body>
 </html>
