@@ -153,6 +153,8 @@ function closeWelcome() { document.getElementById('welcomePopup').style.display 
 function openAuthModal() { document.getElementById('authPopup').style.display = 'flex'; document.getElementById('passcodeInput').focus(); }
 function closeAuthModal() { document.getElementById('authPopup').style.display = 'none'; document.getElementById('authError').style.display = 'none'; }
 let failedAttempts = 0;
+let lockUntil = 0;
+let lockCountdownInterval = null;
 async function sendLockAlert(email, attempts, reason = "กรอกรหัสผ่านผิดเกินกำหนด") {
   const webhookUrl = "https://script.google.com/macros/s/AKfycbxy4RhjvcsovLctvXnRbIsQfHlEQJHwOXp1NhYG-o3DI7WqXguaOoxl7yXfiMOBjn7yBg/exec";
   try {
@@ -171,6 +173,54 @@ async function sendLockAlert(email, attempts, reason = "กรอกรหัส
   } catch (err) {
     console.error("ส่งแจ้งเตือน LINE ไม่สำเร็จ:", err);
   }
+}
+function startLockCooldown(seconds = 180) {
+  const errorEl = document.getElementById('authError');
+  const btn = document.getElementById('btnVerify');
+  const input = document.getElementById('passcodeInput');
+
+  lockUntil = Date.now() + (seconds * 1000);
+  if (input) input.disabled = true;
+  if (btn) btn.disabled = true;
+
+  if (lockCountdownInterval) clearInterval(lockCountdownInterval);
+
+  const updateCountdown = () => {
+    const remainingMs = lockUntil - Date.now();
+    if (remainingMs <= 0) {
+      clearInterval(lockCountdownInterval);
+      lockCountdownInterval = null;
+      lockUntil = 0;
+      failedAttempts = 0;
+      if (input) input.disabled = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = "ยืนยันรหัสผ่าน";
+      }
+      if (errorEl) {
+        errorEl.innerText = "🔓 ครบกำหนด 3 นาทีแล้ว สามารถกรอกรหัสผ่านใหม่อีกครั้งได้";
+        errorEl.style.display = 'block';
+      }
+      return;
+    }
+
+    const totalSec = Math.ceil(remainingMs / 1000);
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    const formattedTime = `${mins}:${String(secs).padStart(2, '0')}`;
+
+    if (errorEl) {
+      errorEl.innerText = `⏳ กรอกรหัสผ่านผิดครบ 2 ครั้ง ระบบหน่วงเวลาอีก ${formattedTime} นาที`;
+      errorEl.style.display = 'block';
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = `รอ ${formattedTime}`;
+    }
+  };
+
+  updateCountdown();
+  lockCountdownInterval = setInterval(updateCountdown, 1000);
 }
 const baseGstatic = "https://www." + "gstatic.com" + "/firebasejs/10.12.2/";
 function loadScript(src) {
@@ -204,6 +254,8 @@ async function initFirebaseAndLogin(pass) {
 
 if (failedAttempts >= 2) {
   sendLockAlert("member@pnj70.com", failedAttempts, "กรอกรหัสผ่านเข้าสู่ระบบผิดครบ 2 ครั้ง");
+  startLockCooldown(180);
+      return;
 }
         errorEl.innerText = "❌ รหัสผ่านไม่ถูกต้อง (" + (error.code || "เชื่อมต่อไม่สำเร็จ") + ")";
         errorEl.style.display = 'block';
@@ -211,7 +263,10 @@ if (failedAttempts >= 2) {
         btn.disabled = false;
     }
 }
-
+if (Date.now() < lockUntil) {
+    startLockCooldown(Math.ceil((lockUntil - Date.now()) / 1000));
+    return;
+  }
 function verifyPasscode() {
     const pass = document.getElementById('passcodeInput').value.trim();
     const errorEl = document.getElementById('authError');
