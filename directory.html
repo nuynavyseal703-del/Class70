@@ -90,15 +90,15 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
 .pill-label { width:100%; height:34px; display:flex; justify-content:space-between; align-items:center; padding:0 14px; font-weight:700; font-size:0.92rem; color:#fbe18d; text-shadow:0 1px 3px rgba(0,0,0,.9); clip-path:polygon(8% 0%,92% 0%,100% 50%,92% 100%,8% 100%,0% 50%); box-shadow:inset 0 1px 2px rgba(255,255,255,.35); }
 .pill-label::before,.pill-label::after { content:"◆"; font-size:0.6rem; color:#fbe18d; }
 
-/* ป้ายสีทองตัวอักษรเข้มสำหรับ "ผู้บังคับบัญชา" */
-.bg-gold-pill { background:linear-gradient(180deg,#fce8a6 0%,#d4af37 100%); color:#081a36; text-shadow:none; }
-.bg-gold-pill::before,.bg-gold-pill::after { color:#081a36; }
+/* ป้ายสีทองอร่ามเงางามสำหรับ "ผู้บังคับบัญชา" */
+.bg-gold-pill { background:linear-gradient(180deg, #fff0a8 0%, #f5c842 48%, #c99416 100%); color:#051124; text-shadow:0 1px 0 rgba(255,255,255,0.6); border:1px solid #fff3b8; }
+.bg-gold-pill::before,.bg-gold-pill::after { color:#051124; }
 
-/* ป้ายสีหมวดอื่นๆ */
+/* ป้ายสีหมวดอื่นๆ (ROOM ๓ เปลี่ยนเป็นสีน้ำเงินกรมท่าเข้ม) */
 .bg-red-pill { background:linear-gradient(180deg,#a61c1c 0%,#690d0d 100%); }
 .bg-green-pill { background:linear-gradient(180deg,#1b7a40 0%,#0f4d26 100%); }
-.bg-yellow-pill { background:linear-gradient(180deg,#b88614 0%,#7a5606 100%); }
-.bg-blue-pill { background:linear-gradient(180deg,#1862b5 0%,#0d3b70 100%); }
+.bg-yellow-pill { background:linear-gradient(180deg,#123266 0%,#06132b 100%); }
+.bg-blue-pill { background:linear-gradient(180deg,#2578d4 0%,#124685 100%); }
 
 /* 5. แถวเลือกห้องเรียนด้านล่าง (ROOM ๑ - ๔) */
 .rooms-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; justify-items:center; }
