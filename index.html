@@ -167,14 +167,16 @@ async function initFirebaseAndLogin(pass) {
         if (!window.firebase) {
             await loadScript(baseGstatic + "firebase-app-compat.js");
             await loadScript(baseGstatic + "firebase-auth-compat.js");
-            firebase.initializeApp({
-                apiKey: "AIzaSyAMjzO6Yp8p03ql7TKiNfl9iv5H1RfCR8w",
-                authDomain: "pnj70-707d3" + ".firebaseapp.com",
-                projectId: "pnj70-707d3",
-                storageBucket: "pnj70-707d3" + ".firebasestorage.app",
-                messagingSenderId: "759258880083",
-                appId: "1:759258880083:web:28f49ce9f9a8157cf10ea6"
-            });
+           firebase.initializeApp({
+    apiKey: "AIzaSyDfeH0WRdq4tWLPjIT1q_jSQ6Y9VktCVJM",
+    authDomain: "pnj70-ceb3c.firebaseapp.com",
+    databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "pnj70-ceb3c",
+    storageBucket: "pnj70-ceb3c.firebasestorage.app",
+    messagingSenderId: "68600044676",
+    appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+    measurementId: "G-64TJ55CZP9"
+});
         }
         await firebase.auth().signInWithEmailAndPassword("member@pnj70.com", pass);
         window.location.href = "directory.html";
