@@ -263,14 +263,15 @@ if (failedAttempts >= 2) {
         btn.disabled = false;
     }
 }
-if (Date.now() < lockUntil) {
+
+function verifyPasscode() {
+     
+  if (Date.now() < lockUntil) {
     startLockCooldown(Math.ceil((lockUntil - Date.now()) / 1000));
     return;
   }
-function verifyPasscode() {
-    const pass = document.getElementById('passcodeInput').value.trim();
-    const errorEl = document.getElementById('authError');
-    const btn = document.getElementById('btnVerify');
+
+  const pass = document.getElementById('passcodeInput').value.trim();
     if (!pass) { errorEl.innerText = "⚠️ กรุณากรอกรหัสผ่านก่อนกดยืนยัน"; errorEl.style.display = 'block'; return; }
     btn.innerText = "กำลังตรวจสอบ..."; btn.disabled = true; errorEl.style.display = 'none';
     initFirebaseAndLogin(pass);
