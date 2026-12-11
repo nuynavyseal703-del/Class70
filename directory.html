@@ -237,10 +237,9 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
 </section>
 
 <!-- เชื่อมต่อ Firebase SDK ดึงข้อมูลจริงจาก /allMembersData -->
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
   /* กล่องแสดงรายชื่อรวมทุกกลุ่ม ธีมราชนาวี */
   #searchResults.search-results-dropdown {
@@ -358,8 +357,8 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
   // 1. ตั้งค่าเชื่อมต่อ Firebase (ตรงกับ book.html 100%)
   const firebaseConfig = {
     apiKey: "AIzaSyDfeH0WRdg4tWLPj1I1q_jSQ6Y9VktCVJM",
-    authDomain: "https://firebaseapp.com",
-    databaseURL: "https://firebasedatabase.app",
+    authDomain: "pnj70-ceb3c.firebaseapp.com",
+    databaseURL: "https://pnj70-ceb3c-default-rtdb.asia-southeast1.firebasedatabase.app",
     projectId: "pnj70-ceb3c",
     storageBucket: "pnj70-ceb3c.firebasestorage.app",
     messagingSenderId: "68600044676",
