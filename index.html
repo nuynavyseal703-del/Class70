@@ -279,9 +279,8 @@ function verifyPasscode() {
   initFirebaseAndLogin(pass);
 }
 </script>
-<!-- สคริปต์ล็อกเมนูมุมขวาบน บังคับให้กดปุ่ม "เข้าสู่เว็บไซต์" ก่อน -->
+<!-- สคริปต์ล็อกเมนูมุมขวาบน บังคับให้กด "เข้าสู่เว็บไซต์" และใส่รหัสผ่านก่อน -->
 <style>
-  /* เอฟเฟกต์แสงกระพริบเน้นปุ่มเข้าสู่เว็บไซต์เมื่อมีคนเผลอไปกดเมนูด้านบน */
   @keyframes pulseGold {
     0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.8); }
     50% { transform: scale(1.08); box-shadow: 0 0 25px 10px rgba(255, 215, 0, 0.9); }
@@ -292,7 +291,6 @@ function verifyPasscode() {
     border-radius: 50px;
   }
 
-  /* กล่องแจ้งเตือนแบบหรูหราธีมราชนาวี */
   #navy-lock-toast {
     position: fixed;
     top: 85px;
@@ -317,45 +315,61 @@ function verifyPasscode() {
   }
 </style>
 
-<div id="navy-lock-toast">⚓ กรุณากดปุ่ม <b>"เข้าสู่เว็บไซต์"</b> ด้านล่างก่อนครับ</div>
+<div id="navy-lock-toast">🔒 กรุณากดปุ่ม <b>"เข้าสู่เว็บไซต์"</b> และใส่รหัสผ่านก่อนครับ</div>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    // 1. ค้นหาปุ่มเมนูมุมขวาบน (หน้าแรก, เกี่ยวกับ, อื่นๆ)
     const allLinks = document.querySelectorAll("a, button");
     let enterBtn = null;
 
     allLinks.forEach((el) => {
       const text = el.textContent.trim();
+      const href = (el.getAttribute("href") || "").toLowerCase();
 
-      // เก็บตำแหน่งปุ่ม "เข้าสู่เว็บไซต์" ไว้
+      // หาปุ่ม "เข้าสู่เว็บไซต์"
       if (text.includes("เข้าสู่เว็บไซต์")) {
         enterBtn = el;
+        return;
       }
 
-      // ดักจับการคลิกที่ปุ่ม หน้าแรก, เกี่ยวกับ, อื่นๆ
-      if (text === "หน้าแรก" || text === "เกี่ยวกับ" || text === "อื่นๆ") {
-        el.addEventListener("click", function (e) {
-          e.preventDefault(); // สั่งห้ามเปลี่ยนหน้า!
+      // เช็กทั้งคำในเมนู (ใช้ includes เผื่อมีไอคอน) และชื่อไฟล์ปลายทาง
+      const isTopMenu =
+        text.includes("หน้าแรก") ||
+        text.includes("เกี่ยวกับ") ||
+        text.includes("อื่นๆ") ||
+        href.includes("about.html") ||
+        href.includes("others.html") ||
+        href.includes("directory.html") ||
+        href.includes("book.html");
 
-          // แสดงกล่องข้อความแจ้งเตือนมุมขวาบน
-          const toast = document.getElementById("navy-lock-toast");
-          toast.classList.add("show");
+      if (isTopMenu) {
+        // เปลี่ยนเมาส์ให้รู้ว่ากดข้ามไม่ได้ และดักจับการคลิกขั้นสูงสุด
+        el.style.cursor = "not-allowed";
+        el.addEventListener(
+          "click",
+          function (e) {
+            e.preventDefault();
+            e.stopPropagation();
 
-          // เลื่อนหน้าจอและทำแสงกระพริบที่ปุ่ม "เข้าสู่เว็บไซต์"
-          if (enterBtn) {
-            enterBtn.scrollIntoView({ behavior: "smooth", block: "center" });
-            enterBtn.classList.remove("highlight-enter-btn");
-            void enterBtn.offsetWidth; // รีเซ็ตแอนิเมชัน
-            enterBtn.classList.add("highlight-enter-btn");
-          }
+            // แสดงป้ายแจ้งเตือนมุมขวาบน
+            const toast = document.getElementById("navy-lock-toast");
+            toast.classList.add("show");
 
-          // ซ่อนข้อความแจ้งเตือนอัตโนมัติหลังผ่านไป 3 วินาที
-          clearTimeout(window.toastTimer);
-          window.toastTimer = setTimeout(() => {
-            toast.classList.remove("show");
-          }, 3000);
-        });
+            // เลื่อนจอและทำแสงสีทองกระพริบที่ปุ่ม "เข้าสู่เว็บไซต์"
+            if (enterBtn) {
+              enterBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+              enterBtn.classList.remove("highlight-enter-btn");
+              void enterBtn.offsetWidth;
+              enterBtn.classList.add("highlight-enter-btn");
+            }
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+              toast.classList.remove("show");
+            }, 3000);
+          },
+          true
+        );
       }
     });
   });
