@@ -236,111 +236,13 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
     </a>
 </section>
 
-<script src="data.js"></script>
-<script>
-function liveSearch() {
-    const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
-    const resultsBox = document.getElementById('searchResults');
-    if (!keyword) { resultsBox.style.display = 'none'; return; }
+<!-- เชื่อมต่อ Firebase SDK ดึงข้อมูลจริงจาก /allMembersData -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
 
-    const matches = allMembersData.filter(m => 
-        m.name.toLowerCase().includes(keyword) || 
-        m.nickname.toLowerCase().includes(keyword) || 
-        m.no.includes(keyword)
-    );
-
-    if (matches.length === 0) {
-        resultsBox.innerHTML = '<div style="padding:15px; text-align:center; color:#a0b2c6;">ไม่พบข้อมูลที่ค้นหา</div>';
-    } else {
-        resultsBox.innerHTML = matches.map(m => `
-            <a href="book.html?group=${m.group}&no=${m.no}" class="search-item">
-                <div style="text-align:left;">
-                    <div style="font-weight:700; color:#fbe18d;">${m.no} - ${m.name} (${m.nickname})</div>
-                    <div style="font-size:0.82rem; color:#d0d8e5;">${m.unit}</div>
-                </div>
-                <span class="search-item-badge">${m.groupName}</span>
-            </a>
-        `).join('');
-    }
-    resultsBox.style.display = 'block';
-}
-function logoutSystem() {
-    if (confirm("คุณต้องการออกจากระบบทำเนียบรุ่นใช่หรือไม่?")) {
-        sessionStorage.clear();
-        localStorage.clear();
-        window.location.href = "index.html";
-    }
-}
-</script>
-<!-- สร้างปุ่ม "กลับหน้าแรก" มุมบนซ้ายให้ขนาดกรอบ ไอคอน และตัวอักษรเท่ากับปุ่ม "ออกจากระบบ" เป๊ะ 100% -->
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    // 1. บันทึกสถานะว่าผ่านการกรอกรหัสผ่านเข้าสู่ระบบแล้ว
-    sessionStorage.setItem("pnj70_unlocked", "true");
-
-    // 2. ค้นหาปุ่ม "ออกจากระบบ" มุมขวาบน
-    const allElements = document.querySelectorAll("a, button");
-    let logoutBtn = null;
-
-    allElements.forEach((el) => {
-      if (el.textContent.trim().includes("ออกจากระบบ")) {
-        logoutBtn = el;
-      }
-    });
-
-    // 3. สร้างปุ่ม "กลับหน้าแรก" พร้อมไอคอนเวกเตอร์สไตล์เดียวกับปุ่มออกจากระบบ
-    const homeBtn = document.createElement("a");
-    homeBtn.href = "index.html";
-    homeBtn.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-        <polyline points="9 22 9 12 15 12 15 22"></polyline>
-      </svg>
-      <span>กลับหน้าแรก</span>
-    `;
-
-    if (logoutBtn) {
-      // ดึงขนาดและสไตล์จริงของปุ่ม "ออกจากระบบ" มาวัดเพื่อทำให้เท่ากันเป๊ะ
-      const computed = window.getComputedStyle(logoutBtn);
-      const rect = logoutBtn.getBoundingClientRect();
-
-      homeBtn.className = logoutBtn.className;
-      homeBtn.style.position = computed.position === "fixed" ? "fixed" : "absolute";
-      homeBtn.style.top = computed.top !== "auto" ? computed.top : "20px";
-      homeBtn.style.left = computed.right !== "auto" ? computed.right : "25px";
-      homeBtn.style.right = "auto";
-      homeBtn.style.zIndex = "9999";
-      homeBtn.style.textDecoration = "none";
-
-      // บังคับขนาดกรอบ ความสูง ตัวอักษร และการจัดกึ่งกลางให้เท่ากับปุ่มขวาทุกพิกเซล
-      homeBtn.style.display = "inline-flex";
-      homeBtn.style.alignItems = "center";
-      homeBtn.style.justifyContent = "center";
-      homeBtn.style.gap = "8px";
-      homeBtn.style.boxSizing = "border-box";
-      if (rect.width > 0) homeBtn.style.minWidth = rect.width + "px";
-      if (rect.height > 0) homeBtn.style.height = rect.height + "px";
-      homeBtn.style.fontSize = computed.fontSize;
-      homeBtn.style.fontWeight = computed.fontWeight;
-      homeBtn.style.fontFamily = computed.fontFamily;
-      homeBtn.style.padding = computed.padding;
-
-      if (logoutBtn.parentElement && logoutBtn.parentElement.tagName !== "BODY") {
-        logoutBtn.parentElement.appendChild(homeBtn);
-      } else {
-        document.body.appendChild(homeBtn);
-      }
-
-      // ล้างสิทธิ์ล็อกอินเมื่อกดออกจากระบบ
-      logoutBtn.addEventListener("click", function () {
-        sessionStorage.removeItem("pnj70_unlocked");
-      });
-    }
-  });
-</script>
-<!-- ระบบลิสต์รายชื่อรวมทุกกลุ่มในช่องค้นหา (คลิกปุ๊บแสดงทั้งหมด พิมพ์ปุ๊บคัดกรองทันที) -->
 <style>
-  /* ปรับแต่งกล่องแสดงรายชื่อรวมให้เข้ากับธีมราชนาวี */
+  /* กล่องแสดงรายชื่อรวมทุกกลุ่ม ธีมราชนาวี */
   #searchResults.search-results-dropdown {
     position: absolute;
     top: calc(100% + 8px);
@@ -359,7 +261,6 @@ function logoutSystem() {
     text-align: left;
   }
 
-  /* แถบหัวข้อสรุปจำนวนรายการด้านบนสุดของกล่อง */
   .search-summary-bar {
     position: sticky;
     top: 0;
@@ -375,7 +276,6 @@ function logoutSystem() {
     z-index: 2;
   }
 
-  /* แถวรายชื่อแต่ละคน */
   .search-result-item {
     display: flex;
     align-items: center;
@@ -389,13 +289,12 @@ function logoutSystem() {
     transition: background 0.2s ease;
   }
   .search-result-item:hover {
-    background: rgba(212, 175, 55, 0.18);
+    background: rgba(212, 175, 55, 0.2);
   }
   .search-result-item:last-child {
     border-bottom: none;
   }
 
-  /* วงกลมหมายเลขประจำตัว */
   .res-no {
     background: linear-gradient(135deg, #d4af37, #aa8220);
     color: #0b1d3a;
@@ -410,7 +309,6 @@ function logoutSystem() {
     flex-shrink: 0;
   }
 
-  /* ข้อมูลชื่อ-สกุล และชื่อเล่น */
   .res-info {
     flex-grow: 1;
     min-width: 0;
@@ -438,7 +336,6 @@ function logoutSystem() {
     text-overflow: ellipsis;
   }
 
-  /* ป้ายกำกับสังกัด/ห้อง ด้านขวา */
   .res-badge {
     font-size: 12px;
     font-weight: bold;
@@ -452,28 +349,64 @@ function logoutSystem() {
   .badge-admin     { background: #1e4d2b; color: #ffe680; }
   .badge-room      { background: #16376b; color: #ffffff; }
 
-  /* ปรับแต่งแถบเลื่อน (Scrollbar) */
   #searchResults::-webkit-scrollbar { width: 6px; }
   #searchResults::-webkit-scrollbar-track { background: #071326; }
   #searchResults::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
 </style>
 
 <script>
-  // ฟังก์ชันค้นหาและแสดงรายการรวมทุกกลุ่ม
+  // 1. ตั้งค่าเชื่อมต่อ Firebase (ตรงกับ book.html 100%)
+  const firebaseConfig = {
+    apiKey: "AIzaSyDfeH0WRdg4tWLPj1I1q_jSQ6Y9VktCVJM",
+    authDomain: "https://firebaseapp.com",
+    databaseURL: "https://firebasedatabase.app",
+    projectId: "pnj70-ceb3c",
+    storageBucket: "pnj70-ceb3c.firebasestorage.app",
+    messagingSenderId: "68600044676",
+    appId: "1:68600044676:web:bbd868e2744ec1c378f6d1",
+    measurementId: "G-64TJ55CZP9"
+  };
+
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+
+  let allMembersData = [];
+  let isDataLoaded = false;
+
+  // 2. โหลดรายชื่อทั้งหมดจาก Firebase /allMembersData
+  firebase.auth().onAuthStateChanged(async (user) => {
+    try {
+      const snapshot = await firebase.database().ref('/allMembersData').once('value');
+      const rawData = snapshot.val();
+      allMembersData = Array.isArray(rawData)
+        ? rawData.filter(Boolean)
+        : (rawData ? Object.values(rawData).filter(Boolean) : []);
+      isDataLoaded = true;
+
+      const dropdown = document.getElementById("searchResults");
+      if (dropdown && dropdown.style.display === "block") {
+        window.liveSearch();
+      }
+    } catch (err) {
+      console.error("โหลดข้อมูลรายชื่อไม่สำเร็จ:", err);
+    }
+  });
+
+  // 3. ฟังก์ชันค้นหาและแสดงลิสต์รายชื่อรวมทุกกลุ่ม (พิมพ์ตัวอักษรเดียวก็เจอ)
   window.liveSearch = function () {
     const input = document.getElementById("searchInput");
     const dropdown = document.getElementById("searchResults");
     if (!input || !dropdown) return;
 
+    if (!isDataLoaded) {
+      dropdown.innerHTML = '<div style="padding: 18px; text-align: center; color: #ffe680;">⏳ กำลังดึงข้อมูลรายชื่อจากฐานข้อมูล...</div>';
+      dropdown.style.display = "block";
+      return;
+    }
+
     const keyword = input.value.trim().toLowerCase();
 
-    // ดึงฐานข้อมูลจากตัวแปรที่มีอยู่ในหน้าเว็บ (รองรับทั้ง allMembersData, membersData หรือ window.members)
-    const rawData =
-      typeof allMembersData !== "undefined" ? allMembersData :
-      typeof membersData !== "undefined" ? membersData :
-      Array.isArray(window.allMembers) ? window.allMembers : [];
-
-    // ลำดับความสำคัญของกลุ่ม (ผู้บังคับบัญชา -> นักเรียนปกครอง -> ห้อง 1-4)
     const groupOrder = { commander: 1, admin: 2, room1: 3, room2: 4, room3: 5, room4: 6 };
     const groupLabels = {
       commander: "ผู้บังคับบัญชา",
@@ -484,57 +417,64 @@ function logoutSystem() {
       room4: "ห้อง ๔"
     };
 
-    // คัดกรองรายชื่อตามคำค้นหา (ถ้ายังไม่พิมพ์อะไร จะดึงมาแสดงทั้งหมด)
-    const filtered = rawData
+    const stripRank = (fullName) => {
+      return (fullName || "").replace(/^(ว่าที่\s*)?(น\.อ\.|น\.ท\.|น\.ต\.|ร\.อ\.|ร\.ท\.|ร\.ต\.|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.)(หญิง)?\s*/g, "").trim();
+    };
+
+    const filtered = allMembersData
       .filter((m) => {
         if (!keyword) return true;
         const name = (m.name || "").toLowerCase();
+        const pureName = stripRank(m.name).toLowerCase();
         const nickname = (m.nickname || "").toLowerCase();
         const no = (m.no || "").toString().toLowerCase();
         const groupName = (m.groupName || groupLabels[m.group] || "").toLowerCase();
         return (
           name.includes(keyword) ||
+          pureName.includes(keyword) ||
           nickname.includes(keyword) ||
           no.includes(keyword) ||
           groupName.includes(keyword)
         );
       })
       .sort((a, b) => {
+        if (keyword) {
+          const aStarts = stripRank(a.name).toLowerCase().startsWith(keyword) || (a.nickname || "").toLowerCase().startsWith(keyword) || (a.no || "").toString().startsWith(keyword);
+          const bStarts = stripRank(b.name).toLowerCase().startsWith(keyword) || (b.nickname || "").toLowerCase().startsWith(keyword) || (b.no || "").toString().startsWith(keyword);
+          if (aStarts && !bStarts) return -1;
+          if (!aStarts && bStarts) return 1;
+        }
         const orderA = groupOrder[a.group] || 99;
         const orderB = groupOrder[b.group] || 99;
         if (orderA !== orderB) return orderA - orderB;
         return (a.no || "").toString().localeCompare((b.no || "").toString(), undefined, { numeric: true });
       });
 
-    // สร้างรายการ HTML
     if (filtered.length === 0) {
-      dropdown.innerHTML = `
-        <div class="search-summary-bar"><span>ผลการค้นหา</span><span>0 รายการ</span></div>
-        <div style="padding: 20px; text-align: center; color: #b0c4de;">❌ ไม่พบรายชื่อหรือหมายเลขที่ค้นหา</div>
-      `;
+      dropdown.innerHTML =
+        '<div class="search-summary-bar"><span>ผลการค้นหา "' + input.value + '"</span><span>0 รายการ</span></div>' +
+        '<div style="padding: 20px; text-align: center; color: #b0c4de;">❌ ไม่พบรายชื่อหรือหมายเลขที่ค้นหา</div>';
     } else {
-      const headerText = keyword ? `ผลการค้นหา "${input.value}"` : "รายชื่อรวมทั้งหมด (ทุกกลุ่ม/ทุกห้อง)";
-      let html = `<div class="search-summary-bar"><span>⚓ ${headerText}</span><span>พบ ${filtered.length} นาย</span></div>`;
+      const headerText = keyword ? 'ผลการค้นหา "' + input.value + '"' : 'รายชื่อรวมทั้งหมด (ทุกกลุ่ม/ทุกห้อง)';
+      let html = '<div class="search-summary-bar"><span>⚓ ' + headerText + '</span><span>พบ ' + filtered.length + ' นาย</span></div>';
 
       filtered.forEach((m) => {
         const gCode = m.group || "room1";
         const gLabel = m.groupName || groupLabels[gCode] || gCode;
         const badgeClass = gCode === "commander" ? "badge-commander" : gCode === "admin" ? "badge-admin" : "badge-room";
-        const nickText = m.nickname ? `<span class="res-nickname">(${m.nickname})</span>` : "";
-        const unitText = m.unit ? `<div class="res-unit">${m.unit}</div>` : "";
-        // ลิงก์ส่งค่าห้องและหมายเลขไปเปิดหน้าสมุดทำเนียบรุ่น (book.html)
-        const targetUrl = `book.html?group=${encodeURIComponent(gCode)}&no=${encodeURIComponent(m.no || "")}`;
+        const nickText = m.nickname ? '<span class="res-nickname">(' + m.nickname + ')</span>' : '';
+        const unitText = m.unit ? '<div class="res-unit">' + m.unit + '</div>' : '';
+        const targetUrl = 'book.html?group=' + encodeURIComponent(gCode) + '&no=' + encodeURIComponent(m.no || "");
 
-        html += `
-          <a href="${targetUrl}" class="search-result-item">
-            <div class="res-no">${m.no || "-"}</div>
-            <div class="res-info">
-              <div class="res-name">${m.name || "-"}${nickText}</div>
-              ${unitText}
-            </div>
-            <div class="res-badge ${badgeClass}">${gLabel}</div>
-          </a>
-        `;
+        html +=
+          '<a href="' + targetUrl + '" class="search-result-item">' +
+            '<div class="res-no">' + (m.no || "-") + '</div>' +
+            '<div class="res-info">' +
+              '<div class="res-name">' + (m.name || "-") + nickText + '</div>' +
+              unitText +
+            '</div>' +
+            '<div class="res-badge ' + badgeClass + '">' + gLabel + '</div>' +
+          '</a>';
       });
 
       dropdown.innerHTML = html;
@@ -543,12 +483,75 @@ function logoutSystem() {
     dropdown.style.display = "block";
   };
 
-  // ซ่อนกล่องรายการเมื่อคลิกพื้นที่ว่างนอกช่องค้นหา
+  // ซ่อนกล่องรายการเมื่อคลิกนอกช่องค้นหา
   document.addEventListener("click", function (e) {
     const container = document.querySelector(".search-container");
     const dropdown = document.getElementById("searchResults");
     if (container && dropdown && !container.contains(e.target)) {
       dropdown.style.display = "none";
+    }
+  });
+
+  // 4. ระบบออกจากระบบ
+  function logoutSystem() {
+    if (confirm("คุณต้องการออกจากระบบทำเนียบรุ่นใช่หรือไม่?")) {
+      sessionStorage.clear();
+      localStorage.clear();
+      if (firebase.auth) firebase.auth().signOut();
+      window.location.href = "index.html";
+    }
+  }
+
+  // 5. สร้างปุ่ม "กลับหน้าแรก" มุมบนซ้ายให้ขนาดเท่ากับปุ่ม "ออกจากระบบ" มุมบนขวา
+  document.addEventListener("DOMContentLoaded", function () {
+    sessionStorage.setItem("pnj70_unlocked", "true");
+
+    const allElements = document.querySelectorAll("a, button");
+    let logoutBtn = null;
+
+    allElements.forEach((el) => {
+      if (el.textContent.trim().includes("ออกจากระบบ")) {
+        logoutBtn = el;
+      }
+    });
+
+    const homeBtn = document.createElement("a");
+    homeBtn.href = "index.html";
+    homeBtn.innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">' +
+        '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>' +
+        '<polyline points="9 22 9 12 15 12 15 22"></polyline>' +
+      '</svg>' +
+      '<span>กลับหน้าแรก</span>';
+
+    if (logoutBtn) {
+      const computed = window.getComputedStyle(logoutBtn);
+      const rect = logoutBtn.getBoundingClientRect();
+
+      homeBtn.className = logoutBtn.className;
+      homeBtn.style.position = computed.position === "fixed" ? "fixed" : "absolute";
+      homeBtn.style.top = computed.top !== "auto" ? computed.top : "20px";
+      homeBtn.style.left = computed.right !== "auto" ? computed.right : "25px";
+      homeBtn.style.right = "auto";
+      homeBtn.style.zIndex = "9999";
+      homeBtn.style.textDecoration = "none";
+      homeBtn.style.display = "inline-flex";
+      homeBtn.style.alignItems = "center";
+      homeBtn.style.justifyContent = "center";
+      homeBtn.style.gap = "8px";
+      homeBtn.style.boxSizing = "border-box";
+      if (rect.width > 0) homeBtn.style.minWidth = rect.width + "px";
+      if (rect.height > 0) homeBtn.style.height = rect.height + "px";
+      homeBtn.style.fontSize = computed.fontSize;
+      homeBtn.style.fontWeight = computed.fontWeight;
+      homeBtn.style.fontFamily = computed.fontFamily;
+      homeBtn.style.padding = computed.padding;
+
+      if (logoutBtn.parentElement && logoutBtn.parentElement.tagName !== "BODY") {
+        logoutBtn.parentElement.appendChild(homeBtn);
+      } else {
+        document.body.appendChild(homeBtn);
+      }
     }
   });
 </script>

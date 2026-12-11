@@ -56,10 +56,11 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
 
     <div class="search-row">
         <img src="mages/navy-flag.jpg" alt="ธงราชนาวี" class="flag-icon">
-        <div class="search-input-group">
-            <input type="text" id="bookSearch" placeholder="ค้นหาหมายเลข, ชื่อ, ยศ, สังกัด..." onkeyup="filterBook()">
-            <button onclick="filterBook()">🔍</button>
-        </div>
+                    <div class="search-input-group" style="position: relative;">
+                <input type="text" id="bookSearch" placeholder="ค้นหาหมายเลข, ชื่อ, นามสกุล, ชื่อเล่น, สังกัด..." autocomplete="off" onfocus="filterBook()" onkeyup="filterBook()">
+                <button type="button" onclick="filterBook()">🔍</button>
+                <div id="bookSearchResults"></div>
+            </div>
     </div>
 
     <div class="book-container">
@@ -198,6 +199,247 @@ function filterBook() {
 }
 </script>
 </main>
+<!-- ระบบลิสต์รายชื่อรวมข้ามห้อง (คลิกปุ๊บแสดงทั้งหมด พิมพ์ปุ๊บคัดกรองและพลิกหน้าสมุดทันที) -->
+<style>
+  #bookSearchResults {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 115%;
+    min-width: 340px;
+    max-width: 580px;
+    max-height: 390px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #0b1d3a 0%, #071326 100%);
+    border: 2px solid #d4af37;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.88);
+    z-index: 10000;
+    display: none;
+    text-align: left;
+  }
 
+  .b-summary-bar {
+    position: sticky;
+    top: 0;
+    background: #10284e;
+    color: #ffe680;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .b-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .b-result-item:hover {
+    background: rgba(212, 175, 55, 0.22);
+  }
+  .b-result-item:last-child {
+    border-bottom: none;
+  }
+
+  .b-res-no {
+    background: linear-gradient(135deg, #d4af37, #aa8220);
+    color: #0b1d3a;
+    font-weight: bold;
+    font-size: 12px;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .b-res-info {
+    flex-grow: 1;
+    min-width: 0;
+  }
+  .b-res-name {
+    font-size: 14.5px;
+    font-weight: bold;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .b-res-nick {
+    color: #ffe680;
+    font-weight: normal;
+    font-size: 13.5px;
+    margin-left: 5px;
+  }
+  .b-res-unit {
+    font-size: 12px;
+    color: #b0c4de;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .b-res-badge {
+    font-size: 11.5px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+  }
+  .b-badge-commander { background: #7a1212; color: #ffe680; }
+  .b-badge-admin     { background: #1e4d2b; color: #ffe680; }
+  .b-badge-room      { background: #16376b; color: #ffffff; }
+
+  #bookSearchResults::-webkit-scrollbar { width: 6px; }
+  #bookSearchResults::-webkit-scrollbar-track { background: #071326; }
+  #bookSearchResults::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+</style>
+
+<script>
+  // ฟังก์ชันค้นหารวมทุกกลุ่มและแสดงลิสต์รายการในหน้าสมุด
+  window.filterBook = function () {
+    const input = document.getElementById("bookSearch");
+    const dropdown = document.getElementById("bookSearchResults");
+    if (!input || !dropdown) return;
+
+    const rawData = typeof allMembersData !== "undefined" ? allMembersData : [];
+    if (rawData.length === 0) {
+      dropdown.innerHTML = '<div style="padding: 16px; text-align: center; color: #ffe680;">⏳ กำลังโหลดข้อมูลรายชื่อ...</div>';
+      dropdown.style.display = "block";
+      return;
+    }
+
+    const keyword = input.value.trim().toLowerCase();
+    const groupOrder = { commander: 1, admin: 2, room1: 3, room2: 4, room3: 5, room4: 6 };
+    const groupLabels = {
+      commander: "ผู้บังคับบัญชา",
+      admin: "นักเรียนปกครอง",
+      room1: "ห้อง ๑",
+      room2: "ห้อง ๒",
+      room3: "ห้อง ๓",
+      room4: "ห้อง ๔"
+    };
+
+    // ตัดยศด้านหน้าออกเพื่อเทียบอักษรตัวแรกของชื่อจริง (เช่น พิมพ์ "อ" จะเจอ "องอาจ" ทันที)
+    const stripRank = (fullName) => {
+      return (fullName || "").replace(/^(ว่าที่\s*)?(น\.อ\.|น\.ท\.|น\.ต\.|ร\.อ\.|ร\.ท\.|ร\.ต\.|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.)(หญิง)?\s*/g, "").trim();
+    };
+
+    const filtered = rawData
+      .filter((m) => {
+        if (!keyword) return true;
+        const name = (m.name || "").toLowerCase();
+        const pureName = stripRank(m.name).toLowerCase();
+        const nickname = (m.nickname || "").toLowerCase();
+        const no = (m.no || "").toString().toLowerCase();
+        const unit = (m.unit || "").toLowerCase();
+        const groupName = (m.groupName || groupLabels[m.group] || "").toLowerCase();
+        return (
+          name.includes(keyword) ||
+          pureName.includes(keyword) ||
+          nickname.includes(keyword) ||
+          no.includes(keyword) ||
+          unit.includes(keyword) ||
+          groupName.includes(keyword)
+        );
+      })
+      .sort((a, b) => {
+        if (keyword) {
+          const aStarts = stripRank(a.name).toLowerCase().startsWith(keyword) || (a.nickname || "").toLowerCase().startsWith(keyword) || (a.no || "").toString().startsWith(keyword);
+          const bStarts = stripRank(b.name).toLowerCase().startsWith(keyword) || (b.nickname || "").toLowerCase().startsWith(keyword) || (b.no || "").toString().startsWith(keyword);
+          if (aStarts && !bStarts) return -1;
+          if (!aStarts && bStarts) return 1;
+        }
+        const orderA = groupOrder[a.group] || 99;
+        const orderB = groupOrder[b.group] || 99;
+        if (orderA !== orderB) return orderA - orderB;
+        return (a.no || "").toString().localeCompare((b.no || "").toString(), undefined, { numeric: true });
+      });
+
+    if (filtered.length === 0) {
+      dropdown.innerHTML =
+        '<div class="b-summary-bar"><span>ผลการค้นหา "' + input.value + '"</span><span>0 รายการ</span></div>' +
+        '<div style="padding: 18px; text-align: center; color: #b0c4de;">❌ ไม่พบรายชื่อหรือหมายเลขที่ค้นหา</div>';
+    } else {
+      const headerText = keyword ? 'ผลการค้นหา "' + input.value + '"' : 'รายชื่อรวมทั้งหมด (ทุกกลุ่ม/ทุกห้อง)';
+      let html = '<div class="b-summary-bar"><span>⚓ ' + headerText + '</span><span>พบ ' + filtered.length + ' นาย</span></div>';
+
+      filtered.forEach((m) => {
+        const gCode = m.group || "room1";
+        const gLabel = m.groupName || groupLabels[gCode] || gCode;
+        const badgeClass = gCode === "commander" ? "b-badge-commander" : gCode === "admin" ? "b-badge-admin" : "b-badge-room";
+        const nickText = m.nickname ? '<span class="b-res-nick">(' + m.nickname + ')</span>' : '';
+        const unitText = m.unit ? '<div class="b-res-unit">' + m.unit + '</div>' : '';
+
+        html +=
+          '<div class="b-result-item" onclick="jumpToMember(\'' + gCode + '\', \'' + (m.no || "") + '\')">' +
+            '<div class="b-res-no">' + (m.no || "-") + '</div>' +
+            '<div class="b-res-info">' +
+              '<div class="b-res-name">' + (m.name || "-") + nickText + '</div>' +
+              unitText +
+            '</div>' +
+            '<div class="b-res-badge ' + badgeClass + '">' + gLabel + '</div>' +
+          '</div>';
+      });
+
+      dropdown.innerHTML = html;
+    }
+
+    dropdown.style.display = "block";
+  };
+
+  // ฟังก์ชันพลิกหน้าสมุดไปหาบุคคลที่คลิกเลือกทันที (ข้ามห้องได้อัตโนมัติ)
+  window.jumpToMember = function (targetGroup, targetMemberNo) {
+    const dropdown = document.getElementById("bookSearchResults");
+    if (dropdown) dropdown.style.display = "none";
+
+    if (typeof allMembersData === "undefined" || typeof renderBook !== "function") {
+      window.location.href = 'book.html?group=' + encodeURIComponent(targetGroup) + '&no=' + encodeURIComponent(targetMemberNo);
+      return;
+    }
+
+    // 1. อัปเดตหัวข้อชื่อห้องด้านบนของสมุด
+    const titleBanner = document.getElementById("roomTitle");
+    if (titleBanner && typeof groupTitles !== "undefined") {
+      titleBanner.innerText = groupTitles[targetGroup] || "ทำเนียบรุ่นพันจ่านักเรียน";
+    }
+
+    // 2. กรองสมาชิกเฉพาะห้องของบุคคลที่เลือก แล้วหาเลขหน้าคู่ (Spread) ของคนนั้น
+    groupMembers = allMembersData.filter((m) => m && m.group === targetGroup);
+    filteredList = [...groupMembers];
+
+    const foundIndex = filteredList.findIndex((m) => String(m.no) === String(targetMemberNo));
+    currentSpread = foundIndex !== -1 ? Math.floor(foundIndex / 2) : 0;
+
+    // 3. สั่งเปิดหน้าสมุดทันที
+    renderBook();
+  };
+
+  // ซ่อนกล่องรายการเมื่อคลิกพื้นที่ว่างนอกช่องค้นหา
+  document.addEventListener("click", function (e) {
+    const groupBox = document.querySelector(".search-input-group");
+    const dropdown = document.getElementById("bookSearchResults");
+    if (groupBox && dropdown && !groupBox.contains(e.target)) {
+      dropdown.style.display = "none";
+    }
+  });
+</script>
 </body>
 </html>
