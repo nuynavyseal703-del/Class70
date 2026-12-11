@@ -370,7 +370,7 @@ function filterBook() {
         '<div style="padding: 18px; text-align: center; color: #b0c4de;">❌ ไม่พบรายชื่อหรือหมายเลขในห้องนี้</div>';
     } else {
       const headerText = keyword ? 'ผลการค้นหาในห้องนี้ "' + input.value + '"' : 'รายชื่อสมาชิกทั้งหมดในห้องนี้';
-      let html = '<div class="b-summary-bar"><span>⚓ ' + headerText + '</span><span>' + filtered.length + ' นาย</span></div>';
+      let html = '<div class="b-summary-bar"><span style="display: inline-flex; align-items: center; gap: 8px;"><img src="ธงiconค้นหา.png" alt="ตราสมอ" style="height: 24px; width: auto; border-radius: 4px; object-fit: contain;"> ' + headerText + '</span><span>' + filtered.length + ' นาย</span></div>';
 
       filtered.forEach((m) => {
         const nickText = m.nickname ? '<span class="b-res-nick">(' + m.nickname + ')</span>' : '';
