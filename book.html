@@ -199,23 +199,28 @@ function filterBook() {
 }
 </script>
 </main>
-<!-- ระบบลิสต์รายชื่อรวมข้ามห้อง (คลิกปุ๊บแสดงทั้งหมด พิมพ์ปุ๊บคัดกรองและพลิกหน้าสมุดทันที) -->
+<!-- ระบบลิสต์รายชื่อเฉพาะห้องปัจจุบัน (คลิกปุ๊บแสดงรายชื่อในห้องนี้ พิมพ์ปุ๊บคัดกรองและพลิกหน้าสมุดทันที) -->
 <style>
+  /* ปลดล็อกกรอบสมุดไม่ให้ตัดบังกล่องลิสต์รายชื่อค้นหา */
+  .rope-frame, .book-header, .search-row, .search-bar-container, .search-input-group {
+    overflow: visible !important;
+  }
+
   #bookSearchResults {
     position: absolute;
     top: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%);
-    width: 115%;
+    width: 100%;
     min-width: 340px;
     max-width: 580px;
-    max-height: 390px;
+    max-height: 380px;
     overflow-y: auto;
     background: linear-gradient(180deg, #0b1d3a 0%, #071326 100%);
     border: 2px solid #d4af37;
     border-radius: 14px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.88);
-    z-index: 10000;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.92);
+    z-index: 99999 !important;
     display: none;
     text-align: left;
   }
@@ -294,18 +299,17 @@ function filterBook() {
     text-overflow: ellipsis;
   }
 
-  .b-res-badge {
+  .b-res-page {
     font-size: 11.5px;
     font-weight: bold;
     padding: 4px 10px;
     border-radius: 20px;
     white-space: nowrap;
     flex-shrink: 0;
+    background: #16376b;
+    color: #ffe680;
     border: 1px solid rgba(212, 175, 55, 0.5);
   }
-  .b-badge-commander { background: #7a1212; color: #ffe680; }
-  .b-badge-admin     { background: #1e4d2b; color: #ffe680; }
-  .b-badge-room      { background: #16376b; color: #ffffff; }
 
   #bookSearchResults::-webkit-scrollbar { width: 6px; }
   #bookSearchResults::-webkit-scrollbar-track { background: #071326; }
@@ -313,36 +317,26 @@ function filterBook() {
 </style>
 
 <script>
-  // ฟังก์ชันค้นหารวมทุกกลุ่มและแสดงลิสต์รายการในหน้าสมุด
+  // ฟังก์ชันค้นหาเฉพาะรายชื่อภายในห้องปัจจุบันเท่านั้น
   window.filterBook = function () {
     const input = document.getElementById("bookSearch");
     const dropdown = document.getElementById("bookSearchResults");
     if (!input || !dropdown) return;
 
-    const rawData = typeof allMembersData !== "undefined" ? allMembersData : [];
-    if (rawData.length === 0) {
-      dropdown.innerHTML = '<div style="padding: 16px; text-align: center; color: #ffe680;">⏳ กำลังโหลดข้อมูลรายชื่อ...</div>';
+    const currentRoomData = typeof groupMembers !== "undefined" ? groupMembers : [];
+    if (currentRoomData.length === 0) {
+      dropdown.innerHTML = '<div style="padding: 16px; text-align: center; color: #ffe680;">⏳ กำลังโหลดข้อมูลรายชื่อในห้องนี้...</div>';
       dropdown.style.display = "block";
       return;
     }
 
     const keyword = input.value.trim().toLowerCase();
-    const groupOrder = { commander: 1, admin: 2, room1: 3, room2: 4, room3: 5, room4: 6 };
-    const groupLabels = {
-      commander: "ผู้บังคับบัญชา",
-      admin: "นักเรียนปกครอง",
-      room1: "ห้อง ๑",
-      room2: "ห้อง ๒",
-      room3: "ห้อง ๓",
-      room4: "ห้อง ๔"
-    };
 
-    // ตัดยศด้านหน้าออกเพื่อเทียบอักษรตัวแรกของชื่อจริง (เช่น พิมพ์ "อ" จะเจอ "องอาจ" ทันที)
     const stripRank = (fullName) => {
       return (fullName || "").replace(/^(ว่าที่\s*)?(น\.อ\.|น\.ท\.|น\.ต\.|ร\.อ\.|ร\.ท\.|ร\.ต\.|พ\.จ\.อ\.|พ\.จ\.ท\.|พ\.จ\.ต\.|จ\.อ\.|จ\.ท\.|จ\.ต\.)(หญิง)?\s*/g, "").trim();
     };
 
-    const filtered = rawData
+    const filtered = currentRoomData
       .filter((m) => {
         if (!keyword) return true;
         const name = (m.name || "").toLowerCase();
@@ -350,14 +344,12 @@ function filterBook() {
         const nickname = (m.nickname || "").toLowerCase();
         const no = (m.no || "").toString().toLowerCase();
         const unit = (m.unit || "").toLowerCase();
-        const groupName = (m.groupName || groupLabels[m.group] || "").toLowerCase();
         return (
           name.includes(keyword) ||
           pureName.includes(keyword) ||
           nickname.includes(keyword) ||
           no.includes(keyword) ||
-          unit.includes(keyword) ||
-          groupName.includes(keyword)
+          unit.includes(keyword)
         );
       })
       .sort((a, b) => {
@@ -367,35 +359,31 @@ function filterBook() {
           if (aStarts && !bStarts) return -1;
           if (!aStarts && bStarts) return 1;
         }
-        const orderA = groupOrder[a.group] || 99;
-        const orderB = groupOrder[b.group] || 99;
-        if (orderA !== orderB) return orderA - orderB;
         return (a.no || "").toString().localeCompare((b.no || "").toString(), undefined, { numeric: true });
       });
 
     if (filtered.length === 0) {
       dropdown.innerHTML =
-        '<div class="b-summary-bar"><span>ผลการค้นหา "' + input.value + '"</span><span>0 รายการ</span></div>' +
-        '<div style="padding: 18px; text-align: center; color: #b0c4de;">❌ ไม่พบรายชื่อหรือหมายเลขที่ค้นหา</div>';
+        '<div class="b-summary-bar"><span>ผลการค้นหาในห้องนี้ "' + input.value + '"</span><span>0 รายการ</span></div>' +
+        '<div style="padding: 18px; text-align: center; color: #b0c4de;">❌ ไม่พบรายชื่อหรือหมายเลขในห้องนี้</div>';
     } else {
-      const headerText = keyword ? 'ผลการค้นหา "' + input.value + '"' : 'รายชื่อรวมทั้งหมด (ทุกกลุ่ม/ทุกห้อง)';
-      let html = '<div class="b-summary-bar"><span>⚓ ' + headerText + '</span><span>พบ ' + filtered.length + ' นาย</span></div>';
+      const headerText = keyword ? 'ผลการค้นหาในห้องนี้ "' + input.value + '"' : 'รายชื่อสมาชิกทั้งหมดในห้องนี้';
+      let html = '<div class="b-summary-bar"><span>⚓ ' + headerText + '</span><span>' + filtered.length + ' นาย</span></div>';
 
       filtered.forEach((m) => {
-        const gCode = m.group || "room1";
-        const gLabel = m.groupName || groupLabels[gCode] || gCode;
-        const badgeClass = gCode === "commander" ? "b-badge-commander" : gCode === "admin" ? "b-badge-admin" : "b-badge-room";
         const nickText = m.nickname ? '<span class="b-res-nick">(' + m.nickname + ')</span>' : '';
         const unitText = m.unit ? '<div class="b-res-unit">' + m.unit + '</div>' : '';
+        const idx = currentRoomData.findIndex((item) => String(item.no) === String(m.no));
+        const pageNum = idx !== -1 ? Math.floor(idx / 2) + 1 : 1;
 
         html +=
-          '<div class="b-result-item" onclick="jumpToMember(\'' + gCode + '\', \'' + (m.no || "") + '\')">' +
+          '<div class="b-result-item" onclick="jumpToMemberInRoom(\'' + (m.no || "") + '\')">' +
             '<div class="b-res-no">' + (m.no || "-") + '</div>' +
             '<div class="b-res-info">' +
               '<div class="b-res-name">' + (m.name || "-") + nickText + '</div>' +
               unitText +
             '</div>' +
-            '<div class="b-res-badge ' + badgeClass + '">' + gLabel + '</div>' +
+            '<div class="b-res-page">แผ่นที่ ' + pageNum + '</div>' +
           '</div>';
       });
 
@@ -405,30 +393,17 @@ function filterBook() {
     dropdown.style.display = "block";
   };
 
-  // ฟังก์ชันพลิกหน้าสมุดไปหาบุคคลที่คลิกเลือกทันที (ข้ามห้องได้อัตโนมัติ)
-  window.jumpToMember = function (targetGroup, targetMemberNo) {
+  // ฟังก์ชันพลิกหน้าสมุดไปหาบุคคลที่เลือกภายในห้องนี้ทันที
+  window.jumpToMemberInRoom = function (targetMemberNo) {
     const dropdown = document.getElementById("bookSearchResults");
     if (dropdown) dropdown.style.display = "none";
 
-    if (typeof allMembersData === "undefined" || typeof renderBook !== "function") {
-      window.location.href = 'book.html?group=' + encodeURIComponent(targetGroup) + '&no=' + encodeURIComponent(targetMemberNo);
-      return;
-    }
+    if (typeof groupMembers === "undefined" || typeof renderBook !== "function") return;
 
-    // 1. อัปเดตหัวข้อชื่อห้องด้านบนของสมุด
-    const titleBanner = document.getElementById("roomTitle");
-    if (titleBanner && typeof groupTitles !== "undefined") {
-      titleBanner.innerText = groupTitles[targetGroup] || "ทำเนียบรุ่นพันจ่านักเรียน";
-    }
-
-    // 2. กรองสมาชิกเฉพาะห้องของบุคคลที่เลือก แล้วหาเลขหน้าคู่ (Spread) ของคนนั้น
-    groupMembers = allMembersData.filter((m) => m && m.group === targetGroup);
     filteredList = [...groupMembers];
-
     const foundIndex = filteredList.findIndex((m) => String(m.no) === String(targetMemberNo));
     currentSpread = foundIndex !== -1 ? Math.floor(foundIndex / 2) : 0;
 
-    // 3. สั่งเปิดหน้าสมุดทันที
     renderBook();
   };
 
@@ -441,5 +416,6 @@ function filterBook() {
     }
   });
 </script>
+
 </body>
 </html>
