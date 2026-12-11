@@ -272,13 +272,13 @@ function logoutSystem() {
     }
 }
 </script>
-<!-- สร้างปุ่ม "กลับหน้าแรก" มุมบนซ้ายให้ดีไซน์คู่กับปุ่ม "ออกจากระบบ" และบันทึกสถานะล็อกอิน -->
+<!-- สร้างปุ่ม "กลับหน้าแรก" มุมบนซ้ายให้ขนาดกรอบ ไอคอน และตัวอักษรเท่ากับปุ่ม "ออกจากระบบ" เป๊ะ 100% -->
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    // 1. บันทึกสถานะว่าผ่านการกรอกรหัสผ่านเข้าสู่ระบบแล้ว (เพื่อปลดล็อกเมนูหน้าแรก)
+    // 1. บันทึกสถานะว่าผ่านการกรอกรหัสผ่านเข้าสู่ระบบแล้ว
     sessionStorage.setItem("pnj70_unlocked", "true");
 
-    // 2. ค้นหาปุ่ม "ออกจากระบบ" มุมขวาบน เพื่อก๊อปปี้ดีไซน์และตำแหน่งให้สมดุลกัน
+    // 2. ค้นหาปุ่ม "ออกจากระบบ" มุมขวาบน
     const allElements = document.querySelectorAll("a, button");
     let logoutBtn = null;
 
@@ -288,15 +288,23 @@ function logoutSystem() {
       }
     });
 
-    // 3. สร้างปุ่ม "กลับหน้าแรก" มุมซ้ายบน
+    // 3. สร้างปุ่ม "กลับหน้าแรก" พร้อมไอคอนเวกเตอร์สไตล์เดียวกับปุ่มออกจากระบบ
     const homeBtn = document.createElement("a");
     homeBtn.href = "index.html";
-    homeBtn.innerHTML = " กลับหน้าแรก";
+    homeBtn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>กลับหน้าแรก</span>
+    `;
 
     if (logoutBtn) {
-      // คัดลอกคลาสดีไซน์เดิมของปุ่มออกจากระบบมาใช้ให้เหมือนกันเป๊ะ
-      homeBtn.className = logoutBtn.className;
+      // ดึงขนาดและสไตล์จริงของปุ่ม "ออกจากระบบ" มาวัดเพื่อทำให้เท่ากันเป๊ะ
       const computed = window.getComputedStyle(logoutBtn);
+      const rect = logoutBtn.getBoundingClientRect();
+
+      homeBtn.className = logoutBtn.className;
       homeBtn.style.position = computed.position === "fixed" ? "fixed" : "absolute";
       homeBtn.style.top = computed.top !== "auto" ? computed.top : "20px";
       homeBtn.style.left = computed.right !== "auto" ? computed.right : "25px";
@@ -304,41 +312,32 @@ function logoutSystem() {
       homeBtn.style.zIndex = "9999";
       homeBtn.style.textDecoration = "none";
 
-      // ใส่ไว้ในกล่องเดียวกับปุ่มออกจากระบบ (หรือใน body)
+      // บังคับขนาดกรอบ ความสูง ตัวอักษร และการจัดกึ่งกลางให้เท่ากับปุ่มขวาทุกพิกเซล
+      homeBtn.style.display = "inline-flex";
+      homeBtn.style.alignItems = "center";
+      homeBtn.style.justifyContent = "center";
+      homeBtn.style.gap = "8px";
+      homeBtn.style.boxSizing = "border-box";
+      if (rect.width > 0) homeBtn.style.minWidth = rect.width + "px";
+      if (rect.height > 0) homeBtn.style.height = rect.height + "px";
+      homeBtn.style.fontSize = computed.fontSize;
+      homeBtn.style.fontWeight = computed.fontWeight;
+      homeBtn.style.fontFamily = computed.fontFamily;
+      homeBtn.style.padding = computed.padding;
+
       if (logoutBtn.parentElement && logoutBtn.parentElement.tagName !== "BODY") {
         logoutBtn.parentElement.appendChild(homeBtn);
       } else {
         document.body.appendChild(homeBtn);
       }
-    } else {
-      // กรณีหาปุ่มต้นแบบไม่เจอ ให้สร้างสไตล์หรูหราสีแดง-ขอบทองคู่กันให้ทันที
-      homeBtn.style.cssText = `
-        position: fixed;
-        top: 20px;
-        left: 25px;
-        background: linear-gradient(135deg, #9e1b1b 0%, #6b0f0f 100%);
-        color: #ffe680;
-        border: 2px solid #d4af37;
-        padding: 8px 18px;
-        border-radius: 8px;
-        font-family: inherit;
-        font-size: 15px;
-        font-weight: bold;
-        text-decoration: none;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-        z-index: 9999;
-        transition: transform 0.2s ease;
-      `;
-      document.body.appendChild(homeBtn);
-    }
 
-    // 4. หากมีการกดปุ่ม "ออกจากระบบ" ให้ล็อกเมนูหน้าแรกกลับคืนดังเดิม
-    if (logoutBtn) {
+      // ล้างสิทธิ์ล็อกอินเมื่อกดออกจากระบบ
       logoutBtn.addEventListener("click", function () {
         sessionStorage.removeItem("pnj70_unlocked");
       });
     }
   });
 </script>
+
 </body>
 </html>
