@@ -523,18 +523,26 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
       '</svg>' +
       '<span>กลับหน้าแรก</span>';
 
-    if (logoutBtn) {
+       if (logoutBtn) {
       logoutBtn.style.setProperty("position", "absolute", "important");
+
       const computed = window.getComputedStyle(logoutBtn);
       const rect = logoutBtn.getBoundingClientRect();
 
+      // คัดลอกสีพื้นหลัง กรอบสีทอง และตัวอักษรจากปุ่มออกจากระบบมาใส่โดยตรง
       homeBtn.style.setProperty("position", "absolute", "important");
-      homeBtn.style.position = computed.position === "fixed" ? "fixed" : "absolute";
       homeBtn.style.top = computed.top !== "auto" ? computed.top : "20px";
       homeBtn.style.left = computed.right !== "auto" ? computed.right : "25px";
       homeBtn.style.right = "auto";
       homeBtn.style.zIndex = "9999";
       homeBtn.style.textDecoration = "none";
+
+      homeBtn.style.background = computed.background || "linear-gradient(135deg, #9e1b1b 0%, #6b0f0f 100%)";
+      homeBtn.style.border = computed.border || "2px solid #d4af37";
+      homeBtn.style.borderRadius = computed.borderRadius || "8px";
+      homeBtn.style.color = computed.color || "#ffe680";
+      homeBtn.style.boxShadow = computed.boxShadow || "0 4px 12px rgba(0,0,0,0.5)";
+
       homeBtn.style.display = "inline-flex";
       homeBtn.style.alignItems = "center";
       homeBtn.style.justifyContent = "center";
@@ -546,6 +554,7 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
       homeBtn.style.fontWeight = computed.fontWeight;
       homeBtn.style.fontFamily = computed.fontFamily;
       homeBtn.style.padding = computed.padding;
+      homeBtn.style.cursor = "pointer";
 
       if (logoutBtn.parentElement && logoutBtn.parentElement.tagName !== "BODY") {
         logoutBtn.parentElement.appendChild(homeBtn);
