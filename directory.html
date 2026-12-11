@@ -455,7 +455,7 @@ body { font-family:'Prompt','Sarabun',sans-serif; background:radial-gradient(cir
         '<div style="padding: 20px; text-align: center; color: #b0c4de;">❌ ไม่พบรายชื่อหรือหมายเลขที่ค้นหา</div>';
     } else {
       const headerText = keyword ? 'ผลการค้นหา "' + input.value + '"' : 'รายชื่อรวมทั้งหมด (ทุกกลุ่ม/ทุกห้อง)';
-      let html = '<div class="search-summary-bar"><span>⚓ ' + headerText + '</span><span>พบ ' + filtered.length + ' นาย</span></div>';
+      let html = '<div class="search-summary-bar"><span style="display: inline-flex; align-items: center; gap: 8px;"><img src="ธงiconค้นหา.png" alt="ตราสมอ" style="height: 24px; width: auto; border-radius: 4px; object-fit: contain;"> ' + headerText + '</span><span>พบ ' + filtered.length + ' นาย</span></div>';
 
       filtered.forEach((m) => {
         const gCode = m.group || "room1";
