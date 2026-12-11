@@ -279,7 +279,7 @@ function verifyPasscode() {
   initFirebaseAndLogin(pass);
 }
 </script>
-<!-- สคริปต์ล็อกเมนูมุมขวาบน บังคับให้กด "เข้าสู่เว็บไซต์" และใส่รหัสผ่านก่อน -->
+<!-- สคริปต์ล็อก/ปลดล็อกเมนูมุมขวาบนตามสถานะการเข้าสู่ระบบ -->
 <style>
   @keyframes pulseGold {
     0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.8); }
@@ -319,6 +319,15 @@ function verifyPasscode() {
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
+    // ตรวจสอบว่าเคยผ่านหน้า directory.html (ใส่รหัสผ่านแล้ว) หรือยัง
+    const isUnlocked = sessionStorage.getItem("pnj70_unlocked") === "true";
+
+    // ถ้าล็อกอินผ่านแล้ว ให้ปลดล็อกเมนู "หน้าแรก / เกี่ยวกับ / อื่นๆ" กดเข้าดูได้ตามปกติทันที!
+    if (isUnlocked) {
+      return;
+    }
+
+    // ถ้ายังไม่ใส่รหัสผ่าน ให้ล็อกเมนูมุมขวาบนไว้เหมือนเดิม
     const allLinks = document.querySelectorAll("a, button");
     let enterBtn = null;
 
@@ -326,13 +335,11 @@ function verifyPasscode() {
       const text = el.textContent.trim();
       const href = (el.getAttribute("href") || "").toLowerCase();
 
-      // หาปุ่ม "เข้าสู่เว็บไซต์"
       if (text.includes("เข้าสู่เว็บไซต์")) {
         enterBtn = el;
         return;
       }
 
-      // เช็กทั้งคำในเมนู (ใช้ includes เผื่อมีไอคอน) และชื่อไฟล์ปลายทาง
       const isTopMenu =
         text.includes("หน้าแรก") ||
         text.includes("เกี่ยวกับ") ||
@@ -343,7 +350,6 @@ function verifyPasscode() {
         href.includes("book.html");
 
       if (isTopMenu) {
-        // เปลี่ยนเมาส์ให้รู้ว่ากดข้ามไม่ได้ และดักจับการคลิกขั้นสูงสุด
         el.style.cursor = "not-allowed";
         el.addEventListener(
           "click",
@@ -351,11 +357,9 @@ function verifyPasscode() {
             e.preventDefault();
             e.stopPropagation();
 
-            // แสดงป้ายแจ้งเตือนมุมขวาบน
             const toast = document.getElementById("navy-lock-toast");
             toast.classList.add("show");
 
-            // เลื่อนจอและทำแสงสีทองกระพริบที่ปุ่ม "เข้าสู่เว็บไซต์"
             if (enterBtn) {
               enterBtn.scrollIntoView({ behavior: "smooth", block: "center" });
               enterBtn.classList.remove("highlight-enter-btn");

@@ -272,5 +272,73 @@ function logoutSystem() {
     }
 }
 </script>
+<!-- สร้างปุ่ม "กลับหน้าแรก" มุมบนซ้ายให้ดีไซน์คู่กับปุ่ม "ออกจากระบบ" และบันทึกสถานะล็อกอิน -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // 1. บันทึกสถานะว่าผ่านการกรอกรหัสผ่านเข้าสู่ระบบแล้ว (เพื่อปลดล็อกเมนูหน้าแรก)
+    sessionStorage.setItem("pnj70_unlocked", "true");
+
+    // 2. ค้นหาปุ่ม "ออกจากระบบ" มุมขวาบน เพื่อก๊อปปี้ดีไซน์และตำแหน่งให้สมดุลกัน
+    const allElements = document.querySelectorAll("a, button");
+    let logoutBtn = null;
+
+    allElements.forEach((el) => {
+      if (el.textContent.trim().includes("ออกจากระบบ")) {
+        logoutBtn = el;
+      }
+    });
+
+    // 3. สร้างปุ่ม "กลับหน้าแรก" มุมซ้ายบน
+    const homeBtn = document.createElement("a");
+    homeBtn.href = "index.html";
+    homeBtn.innerHTML = "🏠 กลับหน้าแรก";
+
+    if (logoutBtn) {
+      // คัดลอกคลาสดีไซน์เดิมของปุ่มออกจากระบบมาใช้ให้เหมือนกันเป๊ะ
+      homeBtn.className = logoutBtn.className;
+      const computed = window.getComputedStyle(logoutBtn);
+      homeBtn.style.position = computed.position === "fixed" ? "fixed" : "absolute";
+      homeBtn.style.top = computed.top !== "auto" ? computed.top : "20px";
+      homeBtn.style.left = computed.right !== "auto" ? computed.right : "25px";
+      homeBtn.style.right = "auto";
+      homeBtn.style.zIndex = "9999";
+      homeBtn.style.textDecoration = "none";
+
+      // ใส่ไว้ในกล่องเดียวกับปุ่มออกจากระบบ (หรือใน body)
+      if (logoutBtn.parentElement && logoutBtn.parentElement.tagName !== "BODY") {
+        logoutBtn.parentElement.appendChild(homeBtn);
+      } else {
+        document.body.appendChild(homeBtn);
+      }
+    } else {
+      // กรณีหาปุ่มต้นแบบไม่เจอ ให้สร้างสไตล์หรูหราสีแดง-ขอบทองคู่กันให้ทันที
+      homeBtn.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 25px;
+        background: linear-gradient(135deg, #9e1b1b 0%, #6b0f0f 100%);
+        color: #ffe680;
+        border: 2px solid #d4af37;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        z-index: 9999;
+        transition: transform 0.2s ease;
+      `;
+      document.body.appendChild(homeBtn);
+    }
+
+    // 4. หากมีการกดปุ่ม "ออกจากระบบ" ให้ล็อกเมนูหน้าแรกกลับคืนดังเดิม
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function () {
+        sessionStorage.removeItem("pnj70_unlocked");
+      });
+    }
+  });
+</script>
 </body>
 </html>
